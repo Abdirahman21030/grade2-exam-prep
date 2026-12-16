@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Grade 2 Term-2 Parent Answer Key (Jan 2027)</title>
+<style>
+
+@page {
+  size: A4 portrait;
+  margin: 15mm 18mm 17mm 18mm;
+  @bottom-center {
+    content: "Grade 2 Exam Prep (Jan 2027)  •  Page " counter(page) " of " counter(pages);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 9pt;
+    color: #555;
+  }
+}
+
+@page :first {
+  @bottom-center { content: none; }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #111;
+  background: #fff;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 11.2pt;
+  line-height: 1.5;
+}
+
+.ltr {
+  direction: ltr;
+  text-align: left;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+.rtl {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Geeza Pro', 'Al Bayan', 'Arial', sans-serif;
+  font-size: 12pt;
+  line-height: 1.68;
+}
+
+.page-break {
+  page-break-before: always;
+  break-before: page;
+}
+
+.avoid-break {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+h1, h2, h3, h4 {
+  margin: 0 0 6pt 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+p {
+  margin: 0 0 6pt 0;
+}
+
+ul, ol {
+  margin: 4pt 0 8pt 0;
+  padding-inline-start: 18pt;
+}
+
+li {
+  margin-bottom: 3pt;
+}
+
+/* Cover Page */
+.cover-frame {
+  border: 2.5pt solid #111;
+  padding: 18mm 14mm;
+  min-height: 258mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.cover-inner-border {
+  border: 0.8pt solid #555;
+  padding: 12mm 10mm;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.cover-school {
+  font-size: 13pt;
+  font-weight: 700;
+  letter-spacing: 1.5pt;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #111;
+  padding-bottom: 6pt;
+  display: inline-block;
+}
+
+.cover-title {
+  font-size: 26pt;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 14pt 0 8pt 0;
+}
+
+.cover-subtitle {
+  font-size: 14pt;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 10pt;
+}
+
+.cover-badge {
+  display: inline-block;
+  border: 1.5pt solid #111;
+  background: #f3f3f3;
+  padding: 6pt 16pt;
+  font-size: 11.5pt;
+  font-weight: 700;
+  margin: 8pt auto;
+}
+
+.cover-student-box {
+  border: 1.5pt solid #111;
+  padding: 12pt 16pt;
+  text-align: left;
+  margin-top: 14pt;
+  background: #fafafa;
+}
+
+.cover-field {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 10pt;
+  font-size: 11.5pt;
+  font-weight: 600;
+}
+
+.cover-field:last-child {
+  margin-bottom: 0;
+}
+
+.cover-field-line {
+  flex: 1;
+  border-bottom: 1pt solid #222;
+  margin-left: 8pt;
+  height: 14pt;
+}
+
+.cover-footer-note {
+  font-size: 10pt;
+  color: #333;
+  border-top: 1pt solid #bbb;
+  padding-top: 8pt;
+  margin-top: 12pt;
+}
+
+/* Section & Subject Banners */
+.part-banner {
+  border: 2pt solid #111;
+  background: #f2f2f2;
+  padding: 10pt 14pt;
+  margin-bottom: 12pt;
+  text-align: center;
+}
+
+.part-banner h2 {
+  font-size: 15pt;
+  margin: 0 0 3pt 0;
+}
+
+.part-banner p {
+  margin: 0;
+  font-size: 10.5pt;
+  color: #333;
+}
+
+.subject-header {
+  border: 2pt solid #111;
+  padding: 10pt 12pt;
+  margin-bottom: 10pt;
+  background: #f5f5f5;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.subject-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8pt;
+  border-bottom: 1pt solid #444;
+  padding-bottom: 5pt;
+  margin-bottom: 6pt;
+}
+
+.subject-title {
+  font-size: 16pt;
+  font-weight: 800;
+  margin: 0;
+}
+
+.exam-pill {
+  border: 1.2pt solid #111;
+  background: #fff;
+  padding: 2pt 8pt;
+  font-size: 9.5pt;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.subject-meta {
+  font-size: 10pt;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6pt;
+}
+
+.section-bar {
+  border-bottom: 1.8pt solid #111;
+  background: #efefef;
+  padding: 4pt 8pt;
+  font-size: 12pt;
+  font-weight: 700;
+  margin: 12pt 0 8pt 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.mock-header {
+  border: 1.8pt solid #111;
+  padding: 8pt 10pt;
+  margin-bottom: 10pt;
+  background: #f6f6f6;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.mock-header-title {
+  font-size: 13pt;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 6pt;
+  border-bottom: 1pt solid #777;
+  padding-bottom: 4pt;
+}
+
+.mock-meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10pt;
+  font-size: 10pt;
+  font-weight: 600;
+}
+
+/* Boxes & Tables */
+.note-box {
+  border: 1pt solid #333;
+  padding: 8pt 10pt;
+  margin-bottom: 9pt;
+  background: #fff;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.note-box-gray {
+  border: 1pt solid #222;
+  background: #f7f7f7;
+  padding: 8pt 10pt;
+  margin-bottom: 9pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.box-title {
+  font-weight: 700;
+  font-size: 11pt;
+  margin-bottom: 4pt;
+  border-bottom: 0.8pt dashed #666;
+  padding-bottom: 2pt;
+}
+
+.hint-box {
+  border: 1.2pt dashed #222;
+  background: #f9f9f9;
+  padding: 5pt 8pt;
+  margin: 5pt 0 8pt 0;
+  font-size: 10.5pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6pt 0 10pt 0;
+  font-size: 10.5pt;
+}
+
+th, td {
+  border: 0.9pt solid #222;
+  padding: 5pt 7pt;
+  vertical-align: top;
+}
+
+th {
+  background: #ececec;
+  font-weight: 700;
+}
+
+.q-block {
+  margin-bottom: 10pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.q-title {
+  font-weight: 700;
+  margin-bottom: 4pt;
+}
+
+.w-line {
+  border-bottom: 1pt solid #555;
+  height: 22pt;
+  margin-bottom: 3pt;
+  width: 100%;
+}
+
+.blank {
+  display: inline-block;
+  border-bottom: 1pt solid #222;
+  min-width: 70pt;
+  height: 13pt;
+  vertical-align: baseline;
+}
+
+.blank-xs {
+  display: inline-block;
+  border-bottom: 1pt solid #222;
+  min-width: 18pt;
+  height: 13pt;
+  vertical-align: baseline;
+}
+
+.blank-sm {
+  display: inline-block;
+  border-bottom: 1pt solid #222;
+  min-width: 34pt;
+  height: 13pt;
+  vertical-align: baseline;
+}
+
+.blank-lg {
+  display: inline-block;
+  border-bottom: 1pt solid #222;
+  min-width: 150pt;
+  height: 13pt;
+  vertical-align: baseline;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10pt;
+}
+
+.three-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8pt;
+}
+
+.mcq-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14pt;
+  margin-top: 2pt;
+  margin-bottom: 4pt;
+  padding-inline-start: 12pt;
+}
+
+.pill-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6pt;
+  margin: 6pt 0;
+}
+
+.word-chip {
+  border: 1pt solid #222;
+  padding: 3pt 9pt;
+  border-radius: 3pt;
+  font-weight: 600;
+  background: #fff;
+}
+
+/* Math H T O Grid */
+.math-grid-wrap {
+  display: flex;
+  gap: 14pt;
+  flex-wrap: wrap;
+  margin: 6pt 0;
+}
+
+.math-card {
+  border: 1pt solid #333;
+  padding: 6pt 8pt;
+  min-width: 105pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.hto-table {
+  width: auto;
+  margin: 4pt auto 0 auto;
+  font-family: 'Courier New', monospace;
+  font-size: 12pt;
+  font-weight: 700;
+}
+
+.hto-table th, .hto-table td {
+  width: 24pt;
+  height: 22pt;
+  text-align: center;
+  padding: 2pt;
+}
+
+.hto-table tr.carry-row td {
+  font-size: 9pt;
+  height: 16pt;
+  color: #555;
+  border-style: dashed;
+}
+
+.hto-table tr.ans-row td {
+  height: 26pt;
+  border-top: 1.8pt solid #111;
+  border-bottom: 1.8pt solid #111;
+}
+
+/* Arabic specific adjustments */
+.rtl .box-title {
+  font-size: 12.2pt;
+}
+
+.rtl .subject-title {
+  font-size: 17pt;
+}
+
+.rtl .section-bar {
+  font-size: 13pt;
+}
+
+.rtl table {
+  font-size: 11.5pt;
+}
+
+.quran-box {
+  border: 1.5pt solid #111;
+  background: #f9f9f9;
+  padding: 10pt 14pt;
+  text-align: center;
+  font-size: 14.5pt;
+  line-height: 2.1;
+  margin: 8pt 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.hadith-box {
+  border: 1.3pt solid #222;
+  background: #f9f9f9;
+  padding: 8pt 12pt;
+  font-size: 13pt;
+  line-height: 1.95;
+  margin: 6pt 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.drawing-box {
+  border: 1.4pt solid #111;
+  height: 120pt;
+  margin: 6pt 0;
+  padding: 6pt;
+  background: #fff;
+}
+
+.small-muted {
+  font-size: 9.2pt;
+  color: #444;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 12mm 15mm 14mm 15mm;
+  @bottom-center {
+    content: "Parent Answer Key (Grade 2 Jan 2027)  •  Page " counter(page) " of " counter(pages);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 9pt;
+    color: #555;
+  }
+}
+body { font-size: 9.6pt; line-height: 1.35; }
+.rtl { font-size: 11.2pt; line-height: 1.62; }
+.ak-banner {
+  border: 2pt solid #111;
+  background: #f2f2f2;
+  padding: 7pt 10pt;
+  text-align: center;
+  margin-bottom: 7pt;
+}
+.ak-subj {
+  border-top: 1.8pt solid #111;
+  border-bottom: 1pt solid #444;
+  background: #f5f5f5;
+  padding: 3pt 7pt;
+  font-weight: 800;
+  font-size: 10.8pt;
+  margin: 7pt 0 4pt 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+.ak-card {
+  border: 0.8pt solid #999;
+  padding: 4.5pt 8pt;
+  margin-bottom: 4.5pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+</style>
+</head>
+<body>
+
+<div class="ak-banner ltr">
+  <h1 style="font-size:16pt; margin:0 0 3pt 0;">CITY PRIVATE SCHOOL &mdash; GRADE 2 (TERM 2)</h1>
+  <div style="font-size:12pt; font-weight:700;">PARENT ANSWER KEY &amp; MARKING GUIDE (JANUARY 2027)</div>
+  <div style="font-size:9.5pt; color:#444; margin-top:3pt;">Covers all Practice Worksheets &amp; Mini Mock Tests (20 Marks each) across all 8 subjects.</div>
+</div>
+
+<!-- 1. MATH -->
+<div class="ak-subj ltr">1. MATHEMATICS (Exam: Mon 18/01/27)</div>
+<div class="ak-card ltr">
+  <strong>Section B &mdash; Practice Worksheets:</strong><br>
+  <strong>Q1:</strong> A) 3 + 3 + 3 + 3 = 12 lights; 4 &times; 3 = 12 lights. &nbsp;|&nbsp; B) 4 + 4 + 4 + 4 = 16 petals; 4 &times; 4 = 16 petals.<br>
+  <strong>Q2:</strong> a) 1 &nbsp; b) 0 &nbsp; c) product &nbsp; d) T &nbsp; e) F (4 &times; 0 = 0) &nbsp; f) T.<br>
+  <strong>Q3:</strong> a) 28 &nbsp; b) 27 &nbsp; c) 8 &nbsp; d) 5 &times; 5 = 25 &nbsp; e) 42 &nbsp; f) 24 eggs.<br>
+  <strong>Q4:</strong> Student B is correct (24 &times; 3 = 72). Student A forgot to add the carried 1 ten (from 4 &times; 3 = 12) to 2 &times; 3 = 6.<br>
+  <strong>Q5:</strong> a) 32 &times; 3 = 96 &nbsp; b) 46 &times; 2 = 92 &nbsp; c) 18 &times; 4 = 72 &nbsp; d) 24 &times; 7 = 168.<br>
+  <strong>Q6:</strong> a) 18 &times; 4 = 72 chairs &nbsp; b) 12 &times; 6 = 72 years &nbsp; c) 6 &times; 8 = 48 and 12 &times; 4 = 48 (or 16 &times; 3 = 48) &nbsp; d) 300 &times; 3 = 900.
+</div>
+<div class="ak-card ltr">
+  <strong>Section C &mdash; Mini Mock Test (20 Marks):</strong><br>
+  <strong>Part I:</strong> 1) 4 &times; 5 = 20 &nbsp; 2) 0 ; 15 &nbsp; 3) 6 ; 48.<br>
+  <strong>Part II:</strong> 1) T &nbsp; 2) F &nbsp; 3) T &nbsp; 4) T.<br>
+  <strong>Part III:</strong> 1) 69 &nbsp; 2) 95 &nbsp; 3) 136.<br>
+  <strong>Part IV:</strong> 1) 14 &times; 5 = 70 pencils &nbsp; 2) 200 &times; 2 = 400.
+</div>
+
+<!-- 2. FRENCH -->
+<div class="ak-subj ltr">2. FRENCH (Exam: Tue 19/01/27)</div>
+<div class="ak-card ltr">
+  <strong>Section B &mdash; Practice Worksheets:</strong><br>
+  <strong>Q1:</strong> a) ai &nbsp; b) as &nbsp; c) a &nbsp; d) avons &nbsp; e) avez &nbsp; f) ont.<br>
+  <strong>Q2:</strong> 1&rarr;B &nbsp; 2&rarr;D &nbsp; 3&rarr;A &nbsp; 4&rarr;C &nbsp; 5&rarr;F &nbsp; 6&rarr;H &nbsp; 7&rarr;E &nbsp; 8&rarr;G.<br>
+  <strong>Q3 (Intrus):</strong> a) un livre &nbsp; b) une gomme &nbsp; c) un stylo &nbsp; d) une fleur.<br>
+  <strong>Q4:</strong> a) J'ai une pomme. &nbsp; b) Nous avons des trousses. &nbsp; c) Il a un livre vert.<br>
+  <strong>Q5:</strong> 1) rouge &nbsp; 2) blanche &nbsp; 3) noir &nbsp; 4) bleue &nbsp; 5) verte &nbsp; 6) violette.<br>
+  <strong>Q6:</strong> a) un lit, une fenêtre, un canapé, une chaise. &nbsp; b) Drawing should label: <em>une porte, une fenêtre, une chaise</em>.
+</div>
+<div class="ak-card ltr">
+  <strong>Section C &mdash; Mini Mock Test (20 Marks):</strong><br>
+  <strong>Q1:</strong> 1) ai &nbsp; 2) avons &nbsp; 3) ont &nbsp; 4) soif &nbsp; 5) froid.<br>
+  <strong>Q2:</strong> 1) verte &nbsp; 2) blanche &nbsp; 3) noir &nbsp; 4) bleue &nbsp; 5) violette.<br>
+  <strong>Q3:</strong> 1) fatigué(e) &nbsp; 2) content(e) &nbsp; 3) malade &nbsp; 4) triste.<br>
+  <strong>Q4:</strong> 1) une porte &nbsp; 2) une fenêtre &nbsp; 3) une chaise &nbsp; 4) un lit &nbsp; 5) un canapé &nbsp; 6) un miroir.
+</div>
+
+<!-- 3. COMPUTER SCIENCE -->
+<div class="ak-subj ltr">3. COMPUTER SCIENCE (Exam: Wed 20/01/27)</div>
+<div class="ak-card ltr">
+  <strong>Section B &mdash; Practice Worksheets:</strong><br>
+  <strong>Q1:</strong> a) pattern &nbsp; b) Artificial &nbsp; c) Human Brain &nbsp; d) SIRI &nbsp; e) Face Recognition.<br>
+  <strong>Q2 (AI Devices):</strong> Google Home, SIRI, Alexa, Self-Driving Car, Face Recognition Lock.<br>
+  <strong>Q3 (Tux Paint Window):</strong> 1) Tools bar &nbsp; 2) Drawing Area / Canvas &nbsp; 3) Sub-toolbox &nbsp; 4) Up &amp; down arrows &nbsp; 5) Colours palette &nbsp; 6) Help area.<br>
+  <strong>Q4:</strong> a) F &nbsp; b) T &nbsp; c) F &nbsp; d) T &nbsp; e) T &nbsp; f) F.<br>
+  <strong>Q5:</strong> 1&rarr;C &nbsp; 2&rarr;A &nbsp; 3&rarr;E &nbsp; 4&rarr;B &nbsp; 5&rarr;D.
+</div>
+<div class="ak-card ltr">
+  <strong>Section C &mdash; Mini Mock Test (20 Marks):</strong><br>
+  <strong>Part I:</strong> 1) b (Patterns) &nbsp; 2) c (All Apple devices) &nbsp; 3) c (Explore tool) &nbsp; 4) a (Shapes tool).<br>
+  <strong>Part II:</strong> 1) Google Home / Alexa &nbsp; 2) Real Rainbow &nbsp; 3) Face Recognition.<br>
+  <strong>Part III:</strong> 1) Making a machine intelligent (to mimic the human brain). &nbsp; 2) A free drawing program for children. &nbsp; 3) Any two of: Tools bar, Drawing Area/Canvas, Sub-toolbox, Colours palette, Help area, Up &amp; down arrows.
+</div>
+
+<!-- 4. ENGLISH -->
+<div class="ak-subj ltr">4. ENGLISH (Exam: Fri 22/01/27)</div>
+<div class="ak-card ltr">
+  <strong>Section B &mdash; Practice Worksheets:</strong><br>
+  <strong>Q1:</strong> 1&rarr;B &nbsp; 2&rarr;E &nbsp; 3&rarr;A &nbsp; 4&rarr;C &nbsp; 5&rarr;D.<br>
+  <strong>Q2:</strong> Rhyming: a) night &nbsp; b) chills &nbsp; c) best &nbsp; d) ground. &nbsp;|&nbsp; Antonyms/Synonyms: a) bright &nbsp; b) friend &nbsp; c) big/huge/massive &nbsp; d) tiny/little.<br>
+  <strong>Q3:</strong> Sample sentences: a) It was a bright, sunny day. &nbsp; b) Bumoni has a big backyard full of banana trees. &nbsp; c) The moon was shining brightly.<br>
+  <strong>Q4:</strong> Extract A: 1) Bumoni's family &nbsp; 2) Citronella grass. &nbsp;|&nbsp; Extract B: 1) Because Owl was going home to sleep &nbsp; 2) No.<br>
+  <strong>Q5:</strong> a) They use leaves as plates and stems to make boats and bowls. &nbsp; b) No, the Earth moves around the sun and spins.
+</div>
+<div class="ak-card ltr">
+  <strong>Section C &mdash; Mini Mock Test (20 Marks):</strong><br>
+  <strong>Part I:</strong> 1) big / huge / massive &nbsp; 2) a) close &nbsp; b) night &nbsp; 3) a) side &nbsp; b) home &nbsp; 4) A large hole dug in the ground.<br>
+  <strong>Part II:</strong> a) Owl &nbsp; b) The Moon &nbsp; c) The Sun.<br>
+  <strong>Part III:</strong> 1) At the seashore. &nbsp; 2) Because Owl thought his house was too small and the moon wouldn't fit through the door. &nbsp; 3) Because there was not enough food in the national park. &nbsp; 4) The UAE uses the sun's light to make electricity.
+</div>
+
+<!-- 5. SCIENCE -->
+<div class="ak-subj ltr">5. SCIENCE (Exam: Mon 25/01/27)</div>
+<div class="ak-card ltr">
+  <strong>Section B &mdash; Practice Worksheets:</strong><br>
+  <strong>Q1:</strong> a) plants &nbsp; b) wind &nbsp; c) gills &nbsp; d) breeze &nbsp; e) weight &nbsp; f) space &nbsp; g) water vapour.<br>
+  <strong>Q2:</strong> a) (2) white marble &nbsp; b) (2) diamond &nbsp; c) (1) talc &nbsp; d) (2) graphite &nbsp; e) (1) iron.<br>
+  <strong>Q3:</strong> Diamond (Hard; jewellery &amp; cutting glass) &bull; Talc (Soft; talcum powder) &bull; Graphite (Soft; pencil lead) &bull; Silica (Hard; glass &amp; mirrors).<br>
+  <strong>Q4:</strong> a) Air takes up space/gives shape, and air has weight. &nbsp; b) Plant more trees; avoid burning waste/reduce smoke. &nbsp; c) Coal is soft so it would crumble/break, black/dirty, and burns easily.
+</div>
+<div class="ak-card ltr">
+  <strong>Section C &mdash; Mini Mock Test (20 Marks):</strong><br>
+  <strong>Part I:</strong> 1) b &nbsp; 2) a &nbsp; 3) a &nbsp; 4) b &nbsp; 5) a &nbsp; 6) b.<br>
+  <strong>Part II:</strong> 1) minerals &nbsp; 2) China clay &nbsp; 3) Slate &nbsp; 4) gemstones &nbsp; 5) wind &nbsp; 6) balloon.<br>
+  <strong>Part III:</strong> 1) Smoke and dust (or germs). &nbsp; 2) Wind turns the blades of a wind turbine to make electricity. &nbsp; 3) Chalk rubs off into powder (soft rock); granite does not change (hard rock). &nbsp; 4) Without sand there would be no silica to make glass windows and mirrors.
+</div>
+
+<!-- PART 2: ARABIC TRACK A -->
+<div class="page-break rtl" dir="rtl" lang="ar">
+  <div class="ak-subj">6. اللغة العربية — المسار (أ) (الامتحان: الخميس 14/01/2027)</div>
+  <div class="ak-card">
+    <strong>ثانياً — أوراق العمل:</strong><br>
+    <strong>1. التصنيف:</strong><br>
+    &bull; تاء مفتوحة: ذهبتْ &ndash; التوت &ndash; لعبتِ &ndash; البيت &nbsp;|&nbsp; &bull; تاء مربوطة: فاطمة &ndash; البقالة &ndash; الطفلة &ndash; حديقة &ndash; النافورة &nbsp;|&nbsp; &bull; هاء: لها &ndash; مياه &ndash; أخيه.<br>
+    <strong>2. الإكمال:</strong> أ) دول<strong>ة</strong> الإمارا<strong>ت</strong> &nbsp; ب) كتاب<strong>ه</strong> &nbsp; ج) زهر<strong>ة</strong> &nbsp; د) بنا<strong>ت</strong> &nbsp; هـ) منبّ<strong>ه</strong>.<br>
+    <strong>3. القصة:</strong> أ) 1. الإحباط &nbsp; 2. الظلام &nbsp;|&nbsp; ب) تعلمت أن الجزر يقوي النظر فصنعت وليمة من الجزر وأكلوا منه &nbsp;|&nbsp; ج) جمع.<br>
+    <strong>4. الاستفهام:</strong> أ) متى &nbsp; ب) أين &nbsp; ج) كيف &nbsp; د) ماذا &nbsp; هـ) مَنْ &nbsp; و) هل.
+  </div>
+  <div class="ak-card">
+    <strong>ثالثاً — الاختبار التجريبي (20 درجة):</strong><br>
+    <strong>السؤال الأول:</strong> 1) ✗ (تاء مربوطة) &nbsp; 2) ✓ &nbsp; 3) ✗ (ضحكت عليها ولم تساعدها) &nbsp; 4) ✓ &nbsp; 5) ✓.<br>
+    <strong>السؤال الثاني:</strong> 1) هَلْ &nbsp; 2) كَيْفَ &nbsp; 3) مزرعة الإشراق.<br>
+    <strong>السؤال الثالث:</strong> 1) أين &nbsp; 2) لماذا &nbsp; 3) مَن فازت بالجائزة؟ (أو: بماذا فازت أختك؟).<br>
+    <strong>السؤال الرابع:</strong> 1) حقيب<strong>ة</strong> &nbsp; 2) نبا<strong>ت</strong> &nbsp; 3) ميا<strong>ه</strong> &nbsp; 4) مجلّ<strong>ة</strong>.
+  </div>
+
+  <div class="ak-subj">7. الدراسات الاجتماعية — المسار (أ) (الامتحان: الجمعة 15/01/2027)</div>
+  <div class="ak-card">
+    <strong>ثانياً — أوراق العمل:</strong><br>
+    <strong>1. الفراغات:</strong> أ) بطاقة الهوية &nbsp; ب) الهوية الوطنية &nbsp; ج) جواز السفر &nbsp; د) الغميضة &nbsp; هـ) السنع &nbsp; و) الفوالة &nbsp; ز) خلاصة القيد.<br>
+    <strong>2. المواقف:</strong> (1) شهادة الميلاد &ndash; لا (تصرف خاطئ) &nbsp;|&nbsp; (2) انتهى الضيف من شرب القهوة.<br>
+    <strong>3. التصنيف:</strong> سلع أساسية (الطعام، الملابس) &bull; سلع غير أساسية (المثلجات) &bull; خدمات أساسية (الدفاع المدني، شبكات المياه) &bull; خدمات غير أساسية (المدن الترفيهية).
+  </div>
+  <div class="ak-card">
+    <strong>ثالثاً — الاختبار التجريبي (20 درجة):</strong><br>
+    <strong>السؤال الأول:</strong> 1) خوصة بوصة &nbsp; 2) الصقلة &nbsp; 3) غير الأساسية &nbsp; 4) الخدمات &nbsp; 5) المواصلات &nbsp; 6) الدفاع المدني.<br>
+    <strong>السؤال الثاني:</strong> 1) ✓ &nbsp; 2) ✓ &nbsp; 3) ✓ &nbsp; 4) ✗ (خوصة بوصة هي التي للفتيات فقط) &nbsp; 5) ✓.<br>
+    <strong>السؤال الثالث (مثال للخطوات):</strong> 1. الترحيب بالضيف وإدخاله المجلس &nbsp; 2. تقديم القهوة العربية والتمر (الفوالة) &nbsp; 3. توديعه بابتسامة وكلمات طيبة.<br>
+    <strong>السؤال الرابع:</strong> التعليم (أو الصحة / الطرق / الحدائق).
+  </div>
+
+  <div class="ak-subj">8. التربية الإسلامية — المسار (أ) (الامتحان: الخميس 21/01/2027)</div>
+  <div class="ak-card">
+    <strong>ثانياً — أوراق العمل:</strong><br>
+    <strong>1. سورة القدر:</strong> أ) القدر &nbsp; ب) العشر الأواخر &nbsp; ج) ألف شهر &nbsp; د) جبريل عليه السلام.<br>
+    <strong>2. السيدة فاطمة:</strong> أ) السيدة خديجة بنت خويلد &nbsp; ب) علي بن أبي طالب &nbsp; ج) سيدة نساء أهل الجنة &nbsp; د) بنته.<br>
+    <strong>3. فضل التلاوة:</strong> أ) 110 حسنات &nbsp; ب) 90 حسنة &nbsp;|&nbsp; ج) 1&rarr;ب (القرآن الكريم) &nbsp; 2&rarr;أ (تتضاعف الحسنة عشر مرات).
+  </div>
+  <div class="ak-card">
+    <strong>ثالثاً — الاختبار التجريبي (20 درجة):</strong><br>
+    <strong>السؤال الأول:</strong> 1) ✗ (خير من ألف شهر) &nbsp; 2) ✓ &nbsp; 3) ✓ &nbsp; 4) ✗ (لها أخوات: زينب ورقية وأم كلثوم) &nbsp; 5) ✗ &nbsp; 6) ✓.<br>
+    <strong>السؤال الثاني:</strong> 1) الشجاعة والصبر (أو طاعة الوالدين) &nbsp; 2) 23، 25، 29 &nbsp; 3) حسنة &ndash; أمثالها.<br>
+    <strong>السؤال الثالث:</strong><br>
+    1. قراءة القرآن الكريم، الدعاء (أو الصلاة).<br>
+    2. سبحان الله (33)، الحمد لله (33)، الله أكبر (34) قبل النوم.<br>
+    3. يكسب الأجر (كل حرف بعشر حسنات) / يكون مع الملائكة / يشفع له يوم القيامة / نور في الأرض.<br>
+    4. أحبهما وأطيعهما وأحترمهما وأساعدهما.
+  </div>
+</div>
+
+</body>
+</html>
