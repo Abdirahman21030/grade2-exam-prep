@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 428" width="760" height="428">
+  <defs>
+    <linearGradient id="skyF1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60A5FA"/><stop offset="65%" stop-color="#BAE6FD"/><stop offset="100%" stop-color="#FEF9C3"/>
+    </linearGradient>
+    <filter id="shF1" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#0F172A" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect width="760" height="428" fill="url(#skyF1)"/>
+  <!-- Sunny Eiffel Tower silhouette softly in background -->
+  <g fill="#94A3B8" opacity="0.45" transform="translate(565,58)">
+    <polygon points="0,240 28,240 46,60 54,60 72,240 100,240 60,0 40,0"/>
+    <rect x="20" y="150" width="60" height="14" rx="4"/>
+  </g>
+  <!-- Festive colorful balloons -->
+  <g filter="url(#shF1)">
+    <line x1="120" y1="120" x2="170" y2="250" stroke="#64748B" stroke-width="2.5"/>
+    <ellipse cx="120" cy="96" rx="34" ry="42" fill="#EF4444"/>
+    <line x1="190" y1="90" x2="210" y2="240" stroke="#64748B" stroke-width="2.5"/>
+    <ellipse cx="190" cy="68" rx="30" ry="38" fill="#FACC15"/>
+    <line x1="256" y1="130" x2="240" y2="248" stroke="#64748B" stroke-width="2.5"/>
+    <ellipse cx="256" cy="108" rx="28" ry="36" fill="#3B82F6"/>
+  </g>
+  <!-- Lush sunny park grass -->
+  <path d="M0,295 Q240,250 480,298 T760,278 L760,428 L0,428 Z" fill="#4ADE80"/>
+  <path d="M0,335 Q300,295 760,330 L760,428 L0,428 Z" fill="#22C55E"/>
+  <!-- Cheerful boy waving center-left -->
+  <g transform="translate(305,228)" filter="url(#shF1)">
+    <rect x="-34" y="28" width="68" height="84" rx="24" fill="#2563EB" stroke="#1E3A8A" stroke-width="4"/>
+    <circle cx="0" cy="-24" r="44" fill="#9A5F3D" stroke="#5C311A" stroke-width="4"/>
+    <path d="M-44,-36 Q0,-86 44,-36 Z" fill="#1E293B"/>
+    <circle cx="-15" cy="-24" r="6" fill="#0F172A"/><circle cx="15" cy="-24" r="6" fill="#0F172A"/>
+    <path d="M-16,-4 Q0,14 16,-4" stroke="#FFFFFF" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <!-- Waving hand -->
+    <circle cx="52" cy="12" r="16" fill="#9A5F3D" stroke="#5C311A" stroke-width="3"/>
+  </g>
+  <!-- Cute white rabbit -->
+  <g transform="translate(120,318)" filter="url(#shF1)">
+    <ellipse cx="-10" cy="-44" rx="10" ry="26" fill="#FFFFFF" stroke="#94A3B8" stroke-width="3"/>
+    <ellipse cx="10" cy="-44" rx="10" ry="26" fill="#FFFFFF" stroke="#94A3B8" stroke-width="3"/>
+    <ellipse cx="0" cy="0" rx="34" ry="30" fill="#FFFFFF" stroke="#94A3B8" stroke-width="3"/>
+    <circle cx="-10" cy="-6" r="4" fill="#0F172A"/><circle cx="10" cy="-6" r="4" fill="#0F172A"/>
+    <circle cx="0" cy="4" r="5" fill="#FB7185"/>
+  </g>
+  <!-- Friendly golden puppy -->
+  <g transform="translate(495,315)" filter="url(#shF1)">
+    <ellipse cx="-30" cy="-14" rx="14" ry="24" transform="rotate(20 -30 -14)" fill="#92400E"/>
+    <ellipse cx="30" cy="-14" rx="14" ry="24" transform="rotate(-20 30 -14)" fill="#92400E"/>
+    <ellipse cx="0" cy="0" rx="38" ry="34" fill="#D97706" stroke="#78350F" stroke-width="3"/>
+    <circle cx="-12" cy="-8" r="5" fill="#0F172A"/><circle cx="12" cy="-8" r="5" fill="#0F172A"/>
+    <ellipse cx="0" cy="8" rx="9" ry="6" fill="#0F172A"/>
+  </g>
+  <!-- Cute baby lion cub right -->
+  <g transform="translate(636,308)" filter="url(#shF1)">
+    <circle cx="0" cy="-6" r="48" fill="#B45309"/>
+    <circle cx="0" cy="-4" r="32" fill="#FBBF24" stroke="#92400E" stroke-width="3"/>
+    <circle cx="-11" cy="-10" r="4.5" fill="#0F172A"/><circle cx="11" cy="-10" r="4.5" fill="#0F172A"/>
+    <path d="M-10,6 Q0,16 10,6" stroke="#78350F" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
