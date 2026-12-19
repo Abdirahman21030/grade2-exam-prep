@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="isky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+    <radialGradient id="lglow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mosque" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#isky)"/>
+  <!-- Glowing Crescent Moon -->
+  <circle cx="495" cy="95" r="74" fill="url(#lglow)"/>
+  <circle cx="495" cy="95" r="46" fill="#FDE047"/>
+  <circle cx="472" cy="82" r="39" fill="#172554"/>
+  <!-- Twinkling golden stars -->
+  <g fill="#FEF08A">
+    <polygon points="88,65 92,76 104,76 94,83 98,94 88,87 78,94 82,83 72,76 84,76"/>
+    <polygon points="295,52 299,63 311,63 301,70 305,81 295,74 285,81 289,70 279,63 291,63"/>
+    <polygon points="410,120 413,128 422,128 415,133 418,141 410,136 402,141 405,133 398,128 407,128"/>
+    <circle cx="170" cy="48" r="3"/><circle cx="240" cy="112" r="2.8"/><circle cx="360" cy="88" r="3.2"/>
+    <circle cx="575" cy="60" r="3"/><circle cx="595" cy="150" r="2.6"/><circle cx="58" cy="148" r="3"/>
+  </g>
+  <!-- Hanging Lanterns -->
+  <g transform="translate(115,0)">
+    <line x1="0" y1="0" x2="0" y2="95" stroke="#FACC15" stroke-width="3"/>
+    <circle cx="0" cy="128" r="56" fill="url(#lglow)"/>
+    <polygon points="-22,102 22,102 16,152 -16,152" fill="#FEF08A" stroke="#CA8A04" stroke-width="3"/>
+    <polygon points="-14,102 0,80 14,102" fill="#CA8A04"/>
+    <rect x="-18" y="152" width="36" height="8" rx="3" fill="#CA8A04"/>
+  </g>
+  <g transform="translate(225,0)">
+    <line x1="0" y1="0" x2="0" y2="145" stroke="#FACC15" stroke-width="3"/>
+    <circle cx="0" cy="175" r="52" fill="url(#lglow)"/>
+    <polygon points="-19,150 19,150 14,195 -14,195" fill="#FEF08A" stroke="#CA8A04" stroke-width="3"/>
+    <polygon points="-12,150 0,130 12,150" fill="#CA8A04"/>
+    <rect x="-16" y="195" width="32" height="7" rx="3" fill="#CA8A04"/>
+  </g>
+  <g transform="translate(335,0)">
+    <line x1="0" y1="0" x2="0" y2="85" stroke="#FACC15" stroke-width="3"/>
+    <circle cx="0" cy="118" r="46" fill="url(#lglow)"/>
+    <polygon points="-18,95 18,95 13,138 -13,138" fill="#FEF08A" stroke="#CA8A04" stroke-width="3"/>
+    <polygon points="-11,95 0,76 11,95" fill="#CA8A04"/>
+    <rect x="-15" y="138" width="30" height="7" rx="3" fill="#CA8A04"/>
+  </g>
+  <!-- Peaceful White Mosque Silhouette -->
+  <g transform="translate(0,400)" fill="url(#mosque)">
+    <!-- Base wall -->
+    <rect x="0" y="-92" width="640" height="92"/>
+    <!-- Left Minaret -->
+    <rect x="65" y="-210" width="28" height="120"/>
+    <path d="M63,-210 L79,-250 L95,-210 Z"/>
+    <rect x="59" y="-175" width="40" height="8" rx="3"/>
+    <!-- Right Minaret -->
+    <rect x="545" y="-210" width="28" height="120"/>
+    <path d="M543,-210 L559,-250 L575,-210 Z"/>
+    <rect x="539" y="-175" width="40" height="8" rx="3"/>
+    <!-- Center Main Dome -->
+    <path d="M225,-92 Q225,-195 320,-205 Q415,-195 415,-92 Z"/>
+    <!-- Side Domes -->
+    <path d="M135,-92 Q135,-145 180,-150 Q225,-145 225,-92 Z"/>
+    <path d="M415,-92 Q415,-145 460,-150 Q505,-145 505,-92 Z"/>
+    <!-- Arched glowing doors/windows -->
+    <g fill="#FDE68A">
+      <path d="M300,-22 L300,-62 Q320,-80 340,-62 L340,-22 Z"/>
+      <path d="M168,-32 L168,-58 Q180,-70 192,-58 L192,-32 Z"/>
+      <path d="M448,-32 L448,-58 Q460,-70 472,-58 L472,-32 Z"/>
+    </g>
+    <!-- Gold finial -->
+    <circle cx="320" cy="-214" r="7" fill="#FACC15"/>
+  </g>
+</svg>

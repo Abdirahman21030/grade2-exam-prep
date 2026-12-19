@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="cssky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DBEAFE"/>
+      <stop offset="100%" stop-color="#F0FDF4"/>
+    </linearGradient>
+    <filter id="csh"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1E3A8A" flood-opacity="0.16"/></filter>
+  </defs>
+  <rect width="640" height="400" fill="url(#cssky)"/>
+  <!-- Cozy art room wall & floor -->
+  <rect y="295" width="640" height="105" fill="#FDE68A"/>
+  <line x1="0" y1="295" x2="640" y2="295" stroke="#D97706" stroke-width="5"/>
+  <!-- Floating shapes/stars background -->
+  <g fill="#FACC15" opacity="0.7">
+    <polygon points="90,72 95,86 110,86 98,95 102,109 90,100 78,109 82,95 70,86 85,86"/>
+    <polygon points="555,68 560,82 574,82 563,90 567,104 555,95 543,104 547,90 536,82 550,82"/>
+  </g>
+  <!-- Wooden Easel & Canvas with painted rainbow -->
+  <g transform="translate(345,58)" filter="url(#csh)">
+    <!-- Easel legs -->
+    <line x1="55" y1="225" x2="20" y2="310" stroke="#92400E" stroke-width="14" stroke-linecap="round"/>
+    <line x1="175" y1="225" x2="210" y2="310" stroke="#92400E" stroke-width="14" stroke-linecap="round"/>
+    <line x1="115" y1="210" x2="115" y2="315" stroke="#78350F" stroke-width="14" stroke-linecap="round"/>
+    <!-- Canvas frame -->
+    <rect x="0" y="0" width="230" height="225" rx="14" fill="#FFFFFF" stroke="#B45309" stroke-width="10"/>
+    <!-- Painted sky & rainbow -->
+    <rect x="8" y="8" width="214" height="209" rx="6" fill="#E0F2FE"/>
+    <g fill="none" stroke-width="12">
+      <path d="M26,155 A90,90 0 0,1 204,155" stroke="#EF4444"/>
+      <path d="M38,155 A78,78 0 0,1 192,155" stroke="#F59E0B"/>
+      <path d="M50,155 A66,66 0 0,1 180,155" stroke="#FACC15"/>
+      <path d="M62,155 A54,54 0 0,1 168,155" stroke="#22C55E"/>
+      <path d="M74,155 A42,42 0 0,1 156,155" stroke="#3B82F6"/>
+    </g>
+    <path d="M8,156 Q65,138 115,154 T222,148 L222,217 L8,217 Z" fill="#4ADE80"/>
+    <circle cx="52" cy="186" r="10" fill="#FB7185"/><circle cx="52" cy="186" r="4" fill="#FEF08A"/>
+    <circle cx="176" cy="182" r="10" fill="#A78BFA"/><circle cx="176" cy="182" r="4" fill="#FEF08A"/>
+    <circle cx="182" cy="48" r="16" fill="#FDE047"/>
+  </g>
+  <!-- Cute Cartoon Penguin Mascot wearing red beret -->
+  <g transform="translate(185,220)" filter="url(#csh)">
+    <!-- Feet -->
+    <ellipse cx="-32" cy="108" rx="24" ry="12" fill="#F97316"/>
+    <ellipse cx="32" cy="108" rx="24" ry="12" fill="#F97316"/>
+    <!-- Body -->
+    <ellipse cx="0" cy="24" rx="74" ry="86" fill="#0F172A"/>
+    <ellipse cx="4" cy="36" rx="50" ry="64" fill="#FFFFFF"/>
+    <!-- Flippers -->
+    <ellipse cx="-78" cy="22" rx="22" ry="44" transform="rotate(24 -78 22)" fill="#0F172A"/>
+    <ellipse cx="78" cy="8" rx="20" ry="46" transform="rotate(-48 78 8)" fill="#0F172A"/>
+    <!-- Eyes -->
+    <circle cx="-22" cy="-24" r="16" fill="#FFFFFF"/>
+    <circle cx="24" cy="-24" r="16" fill="#FFFFFF"/>
+    <circle cx="-18" cy="-24" r="8" fill="#0F172A"/>
+    <circle cx="28" cy="-24" r="8" fill="#0F172A"/>
+    <circle cx="-15" cy="-28" r="3" fill="#FFFFFF"/>
+    <circle cx="31" cy="-28" r="3" fill="#FFFFFF"/>
+    <!-- Happy beak -->
+    <polygon points="4,-12 -14,6 22,6" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+    <!-- Red Artist Beret -->
+    <ellipse cx="-4" cy="-66" rx="54" ry="20" transform="rotate(-10 -4 -66)" fill="#EF4444" stroke="#B91C1C" stroke-width="3"/>
+    <circle cx="-10" cy="-86" r="7" fill="#DC2626"/>
+    <!-- Giant Paintbrush held in right flipper -->
+    <g transform="translate(105,-22) rotate(52)">
+      <rect x="-7" y="0" width="14" height="92" rx="5" fill="#F59E0B"/>
+      <rect x="-9" y="-18" width="18" height="20" fill="#CBD5E1"/>
+      <path d="M-9,-18 Q0,-50 9,-18 Z" fill="#2563EB"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="scsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <linearGradient id="earth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A8A29E"/>
+      <stop offset="50%" stop-color="#78716C"/>
+      <stop offset="100%" stop-color="#44403C"/>
+    </linearGradient>
+    <filter id="ssh"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0C4A6E" flood-opacity="0.2"/></filter>
+  </defs>
+  <!-- Left Half: Chapter 9 AIR (Sky, Balloon, Wind, Pinwheel) -->
+  <rect x="0" y="0" width="320" height="400" fill="url(#scsky)"/>
+  <!-- Fluffy clouds & wind swirls -->
+  <g fill="#FFFFFF" opacity="0.9">
+    <circle cx="70" cy="70" r="24"/><circle cx="98" cy="58" r="30"/><circle cx="128" cy="70" r="22"/>
+    <rect x="68" y="70" width="62" height="22" rx="11"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round">
+    <path d="M22,225 Q90,210 140,225 T200,208"/>
+    <path d="M40,255 Q110,242 155,255"/>
+  </g>
+  <!-- Colorful Hot Air Balloon -->
+  <g transform="translate(155,140)" filter="url(#ssh)">
+    <line x1="-18" y1="68" x2="-12" y2="96" stroke="#78350F" stroke-width="3"/>
+    <line x1="18" y1="68" x2="12" y2="96" stroke="#78350F" stroke-width="3"/>
+    <rect x="-18" y="96" width="36" height="24" rx="5" fill="#B45309" stroke="#78350F" stroke-width="2.5"/>
+    <ellipse cx="0" cy="0" rx="64" ry="74" fill="#F43F5E"/>
+    <ellipse cx="0" cy="0" rx="40" ry="74" fill="#FACC15"/>
+    <ellipse cx="0" cy="0" rx="18" ry="74" fill="#3B82F6"/>
+    <path d="M-26,64 L26,64 L20,76 L-20,76 Z" fill="#F43F5E"/>
+  </g>
+  <!-- Spinning Pinwheel at bottom left -->
+  <g transform="translate(92,315)">
+    <rect x="-5" y="0" width="10" height="85" fill="#92400E"/>
+    <polygon points="0,0 -38,-22 0,-42" fill="#EF4444"/>
+    <polygon points="0,0 22,-38 42,0" fill="#22C55E"/>
+    <polygon points="0,0 38,22 0,42" fill="#3B82F6"/>
+    <polygon points="0,0 -22,38 -42,0" fill="#FACC15"/>
+    <circle r="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+  </g>
+  <!-- Right Half: Chapter 13 ROCKS OF THE EARTH (Layers, Diamonds, Gemstones) -->
+  <rect x="320" y="0" width="320" height="400" fill="#FEF3C7"/>
+  <!-- Layered earth rock bands -->
+  <path d="M320,120 Q430,90 520,125 T640,105 L640,400 L320,400 Z" fill="#D6D3D1"/>
+  <path d="M320,195 Q440,165 540,205 T640,185 L640,400 L320,400 Z" fill="url(#earth)"/>
+  <path d="M320,285 Q450,255 560,295 T640,275 L640,400 L320,400 Z" fill="#292524"/>
+  <!-- Divider seam -->
+  <line x1="320" y1="0" x2="320" y2="400" stroke="#FFFFFF" stroke-width="6"/>
+  <!-- Sparkling faceted Diamond -->
+  <g transform="translate(425,165)" filter="url(#ssh)">
+    <polygon points="-42,-16 42,-16 58,8 0,68 -58,8" fill="#67E8F9" stroke="#0E7490" stroke-width="3"/>
+    <polygon points="-42,-16 42,-16 24,8 -24,8" fill="#CFFAFE"/>
+    <polygon points="-24,8 24,8 0,68" fill="#22D3EE"/>
+  </g>
+  <!-- Purple Gemstone -->
+  <g transform="translate(555,220) rotate(12)" filter="url(#ssh)">
+    <polygon points="-26,-32 26,-32 42,0 0,48 -42,0" fill="#A855F7" stroke="#581C87" stroke-width="3"/>
+    <polygon points="-26,-32 26,-32 16,0 -16,0" fill="#E9D5FF"/>
+  </g>
+  <!-- Emerald Gemstone -->
+  <g transform="translate(415,315) rotate(-14)" filter="url(#ssh)">
+    <polygon points="-32,-18 32,-18 42,10 0,42 -42,10" fill="#10B981" stroke="#065F46" stroke-width="3"/>
+    <polygon points="-18,-18 18,-18 12,10 -12,10" fill="#A7F3D0"/>
+  </g>
+  <!-- Smooth pebbles & rocks -->
+  <ellipse cx="535" cy="342" rx="48" ry="26" fill="#9CA3AF" stroke="#374151" stroke-width="3"/>
+  <ellipse cx="570" cy="355" rx="30" ry="18" fill="#D1D5DB" stroke="#4B5563" stroke-width="2.5"/>
+  <!-- Sparkles around gems -->
+  <g fill="#FEF08A">
+    <polygon points="365,120 369,132 381,132 371,139 375,151 365,144 355,151 359,139 349,132 361,132"/>
+    <polygon points="510,145 513,153 522,153 515,158 518,166 510,161 502,166 505,158 498,153 507,153"/>
+  </g>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="60%" stop-color="#312E81"/>
+      <stop offset="100%" stop-color="#4338CA"/>
+    </linearGradient>
+    <radialGradient id="bookGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FEF08A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#14532D"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#night)"/>
+  <!-- Moon & twinkling stars -->
+  <circle cx="520" cy="82" r="46" fill="#FEF08A"/>
+  <circle cx="502" cy="70" r="38" fill="#1E1B4B"/>
+  <g fill="#FEF9C3">
+    <circle cx="80" cy="58" r="3.5"/><circle cx="150" cy="95" r="2.8"/><circle cx="240" cy="48" r="4"/>
+    <circle cx="330" cy="75" r="3"/><circle cx="420" cy="42" r="3.2"/><circle cx="585" cy="140" r="3"/>
+    <polygon points="190,62 194,74 206,74 196,81 200,93 190,86 180,93 184,81 174,74 186,74"/>
+    <polygon points="390,95 393,104 402,104 395,110 398,119 390,113 382,119 385,110 378,104 387,104"/>
+  </g>
+  <!-- Grassy farm hill -->
+  <path d="M0,310 Q200,268 420,305 T640,295 L640,400 L0,400 Z" fill="url(#ground)"/>
+  <!-- Tree trunk & branch on right with wise owl -->
+  <path d="M540,340 L540,120 Q560,115 575,120 L578,340 Z" fill="#78350F"/>
+  <path d="M545,180 Q440,165 375,195" stroke="#78350F" stroke-width="20" stroke-linecap="round" fill="none"/>
+  <g fill="#15803D">
+    <circle cx="545" cy="95" r="68"/><circle cx="605" cy="130" r="56"/><circle cx="485" cy="118" r="48"/>
+  </g>
+  <!-- Wise Owl perched on branch -->
+  <g transform="translate(445,135)">
+    <ellipse cx="0" cy="18" rx="34" ry="42" fill="#92400E"/>
+    <ellipse cx="0" cy="28" rx="22" ry="26" fill="#FDE68A"/>
+    <ellipse cx="-26" cy="20" rx="12" ry="24" fill="#78350F"/>
+    <ellipse cx="26" cy="20" rx="12" ry="24" fill="#78350F"/>
+    <polygon points="-24,-14 -30,-30 -10,-20" fill="#78350F"/>
+    <polygon points="24,-14 30,-30 10,-20" fill="#78350F"/>
+    <circle cx="-12" cy="-2" r="13" fill="#FFF" stroke="#451A03" stroke-width="2.5"/>
+    <circle cx="12" cy="-2" r="13" fill="#FFF" stroke="#451A03" stroke-width="2.5"/>
+    <circle cx="-10" cy="-2" r="5.5" fill="#1E293B"/>
+    <circle cx="10" cy="-2" r="5.5" fill="#1E293B"/>
+    <polygon points="0,4 -7,14 7,14" fill="#F59E0B"/>
+    <rect x="-18" y="54" width="10" height="8" rx="3" fill="#F59E0B"/>
+    <rect x="8" y="54" width="10" height="8" rx="3" fill="#F59E0B"/>
+  </g>
+  <!-- Book warm glow -->
+  <circle cx="240" cy="285" r="110" fill="url(#bookGlow)"/>
+  <!-- Adorable little chicken Pippa wearing glasses -->
+  <g transform="translate(185,260)">
+    <!-- Legs -->
+    <line x1="-14" y1="54" x2="-18" y2="82" stroke="#EA580C" stroke-width="6" stroke-linecap="round"/>
+    <line x1="14" y1="54" x2="18" y2="82" stroke="#EA580C" stroke-width="6" stroke-linecap="round"/>
+    <!-- Body -->
+    <ellipse cx="0" cy="18" rx="48" ry="44" fill="#FFFBEB" stroke="#FDE68A" stroke-width="3"/>
+    <!-- Wing holding book -->
+    <ellipse cx="38" cy="22" rx="18" ry="12" transform="rotate(-15 38 22)" fill="#FEF3C7"/>
+    <!-- Head -->
+    <circle cx="-8" cy="-32" r="32" fill="#FFFBEB" stroke="#FDE68A" stroke-width="3"/>
+    <!-- Red comb -->
+    <circle cx="-18" cy="-64" r="10" fill="#EF4444"/>
+    <circle cx="-6" cy="-68" r="11" fill="#EF4444"/>
+    <circle cx="6" cy="-62" r="9" fill="#EF4444"/>
+    <!-- Round glasses -->
+    <circle cx="-18" cy="-32" r="11" fill="none" stroke="#1E293B" stroke-width="3.2"/>
+    <circle cx="6" cy="-32" r="11" fill="none" stroke="#1E293B" stroke-width="3.2"/>
+    <line x1="-7" y1="-32" x2="-5" y2="-32" stroke="#1E293B" stroke-width="3"/>
+    <circle cx="-16" cy="-32" r="4" fill="#1E293B"/>
+    <circle cx="8" cy="-32" r="4" fill="#1E293B"/>
+    <!-- Beak -->
+    <polygon points="22,-32 38,-25 22,-19" fill="#F97316"/>
+  </g>
+  <!-- Open glowing picture book -->
+  <g transform="translate(238,268) rotate(-8)">
+    <path d="M0,45 Q38,32 76,46 Q114,32 152,45 L152,6 Q114,-8 76,6 Q38,-8 0,6 Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="4"/>
+    <line x1="76" y1="6" x2="76" y2="46" stroke="#FCD34D" stroke-width="3"/>
+    <line x1="14" y1="18" x2="62" y2="18" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+    <line x1="14" y1="30" x2="54" y2="30" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="114" cy="24" r="11" fill="#FB923C"/>
+  </g>
+  <!-- Bright orange carrot beside Pippa -->
+  <g transform="translate(95,305) rotate(22)">
+    <polygon points="0,0 24,0 12,56" fill="#F97316" stroke="#C2410C" stroke-width="2"/>
+    <path d="M12,0 Q4,-18 2,-22 M12,0 Q12,-22 14,-26 M12,0 Q22,-18 25,-18" stroke="#22C55E" stroke-width="5" stroke-linecap="round" fill="none"/>
+  </g>
+  <!-- Flowers -->
+  <g transform="translate(430,350)"><circle r="8" fill="#F43F5E"/><circle r="3.5" fill="#FEF08A"/></g>
+  <g transform="translate(520,362)"><circle r="9" fill="#38BDF8"/><circle r="4" fill="#FEF08A"/></g>
+</svg>

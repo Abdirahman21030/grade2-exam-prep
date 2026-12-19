@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="ensky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#FEF9C3"/>
+    </linearGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#ensky)"/>
+  <!-- Bright sun -->
+  <circle cx="535" cy="75" r="44" fill="#FDE047"/>
+  <!-- Soft clouds -->
+  <g fill="#FFFFFF" opacity="0.9">
+    <circle cx="150" cy="70" r="24"/><circle cx="178" cy="60" r="32"/><circle cx="208" cy="70" r="22"/>
+    <rect x="148" y="70" width="62" height="22" rx="11"/>
+  </g>
+  <!-- Lush green backyard hills -->
+  <path d="M0,255 Q210,200 420,255 T640,235 L640,400 L0,400 Z" fill="#86EFAC"/>
+  <path d="M0,295 Q200,255 410,300 T640,285 L640,400 L0,400 Z" fill="#22C55E"/>
+  <!-- Sparkling blue river -->
+  <path d="M235,400 Q260,340 315,315 T445,270 L505,270 Q420,335 375,400 Z" fill="url(#river)"/>
+  <g stroke="#E0F2FE" stroke-width="3" stroke-linecap="round">
+    <path d="M295,365 Q315,360 335,365"/><path d="M350,322 Q370,318 388,322"/>
+  </g>
+  <!-- Tall Banana Trees on left -->
+  <g transform="translate(105,315)">
+    <rect x="-12" y="-175" width="24" height="175" rx="8" fill="#84CC16" stroke="#4D7C0F" stroke-width="2.5"/>
+    <g fill="#16A34A">
+      <path d="M0,-175 Q-78,-230 -100,-155 Q-45,-175 0,-165 Z"/>
+      <path d="M0,-175 Q-25,-250 38,-225 Q18,-182 0,-165 Z"/>
+      <path d="M0,-175 Q85,-225 112,-148 Q50,-175 0,-165 Z"/>
+      <path d="M0,-175 Q-82,-145 -68,-102 Q-28,-145 0,-165 Z"/>
+    </g>
+    <!-- Yellow Banana Bunches -->
+    <g fill="#FACC15" stroke="#CA8A04" stroke-width="2">
+      <path d="M10,-150 Q38,-142 36,-112 Q18,-118 8,-142 Z"/>
+      <path d="M22,-145 Q52,-135 50,-105 Q32,-112 20,-138 Z"/>
+    </g>
+    <!-- Purple banana blossom -->
+    <ellipse cx="26" cy="-98" rx="9" ry="15" fill="#9333EA"/>
+  </g>
+  <g transform="translate(225,295)">
+    <rect x="-9" y="-130" width="18" height="130" rx="6" fill="#84CC16" stroke="#4D7C0F" stroke-width="2"/>
+    <g fill="#15803D">
+      <path d="M0,-130 Q-58,-172 -78,-115 Q-32,-132 0,-122 Z"/>
+      <path d="M0,-130 Q20,-185 72,-142 Q32,-140 0,-122 Z"/>
+    </g>
+    <path d="M8,-112 Q32,-104 28,-80 Q14,-86 6,-106 Z" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
+  </g>
+  <!-- Two Friendly Gentle Elephants peeking from forest edge -->
+  <g transform="translate(475,260)">
+    <!-- Larger elephant -->
+    <ellipse cx="0" cy="0" rx="56" ry="44" fill="#94A3B8" stroke="#475569" stroke-width="3"/>
+    <ellipse cx="52" cy="-10" rx="34" ry="30" fill="#94A3B8" stroke="#475569" stroke-width="3"/>
+    <ellipse cx="32" cy="-18" rx="22" ry="26" fill="#CBD5E1" stroke="#475569" stroke-width="2.5"/>
+    <path d="M78,-4 Q102,22 86,44" stroke="#94A3B8" stroke-width="18" stroke-linecap="round" fill="none"/>
+    <circle cx="66" cy="-18" r="4.5" fill="#1E293B"/>
+    <path d="M62,-4 Q72,4 80,-2" stroke="#1E293B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <rect x="-34" y="34" width="18" height="36" rx="6" fill="#94A3B8"/>
+    <rect x="10" y="34" width="18" height="36" rx="6" fill="#94A3B8"/>
+  </g>
+  <g transform="translate(565,305) scale(0.68)">
+    <!-- Baby elephant -->
+    <ellipse cx="0" cy="0" rx="52" ry="40" fill="#94A3B8" stroke="#475569" stroke-width="3"/>
+    <ellipse cx="-44" cy="-8" rx="30" ry="26" fill="#94A3B8" stroke="#475569" stroke-width="3"/>
+    <ellipse cx="-26" cy="-16" rx="18" ry="22" fill="#CBD5E1" stroke="#475569" stroke-width="2.5"/>
+    <path d="M-70,0 Q-92,22 -76,40" stroke="#94A3B8" stroke-width="16" stroke-linecap="round" fill="none"/>
+    <circle cx="-56" cy="-14" r="4.5" fill="#1E293B"/>
+  </g>
+  <!-- Citronella grass tufts -->
+  <g stroke="#047857" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M35,370 Q20,335 12,320 M35,370 Q35,328 38,312 M35,370 Q52,338 62,326"/>
+    <path d="M180,382 Q165,345 155,332 M180,382 Q182,340 185,324 M180,382 Q196,348 205,336"/>
+  </g>
+</svg>

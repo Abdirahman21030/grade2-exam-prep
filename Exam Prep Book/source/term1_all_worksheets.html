@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Grade 2 — Term 1 All Worksheets</title>
+<style>
+@page {
+  size: A4 portrait;
+  margin: 15mm 16mm 17mm 16mm;
+  @bottom-center {
+    content: "Grade 2 — Term 1 All Worksheets  •  Page " counter(page) " of " counter(pages);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 9pt;
+    color: #333;
+  }
+}
+
+@page :right {
+  margin-left: 19mm;
+  margin-right: 14mm;
+}
+
+@page :left {
+  margin-left: 14mm;
+  margin-right: 19mm;
+}
+
+@page :first {
+  @bottom-center { content: none; }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #000;
+  background: #fff;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 11.2pt;
+  line-height: 1.48;
+}
+
+.page-break {
+  page-break-before: always;
+  break-before: page;
+}
+
+.avoid-break {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.rtl {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Geeza Pro', 'Al Bayan', Arial, sans-serif;
+  font-size: 13pt;
+  line-height: 1.65;
+}
+
+.ltr {
+  direction: ltr;
+  text-align: left;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 11.2pt;
+  line-height: 1.48;
+}
+
+/* Cover Page (fits Page 1) */
+.cover-frame {
+  border: 2pt solid #000;
+  padding: 12mm 11mm;
+  height: 256mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #fff;
+}
+
+.cover-inner {
+  border: 0.8pt solid #555;
+  padding: 10mm 9mm;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.cover-school {
+  font-size: 12pt;
+  font-weight: 700;
+  letter-spacing: 1.2pt;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #000;
+  padding-bottom: 5pt;
+  display: inline-block;
+}
+
+.cover-title {
+  font-size: 23pt;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 12pt 0 6pt 0;
+  color: #000;
+}
+
+.cover-subtitle {
+  font-size: 13pt;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 8pt;
+}
+
+.cover-badge {
+  display: inline-block;
+  border: 1.2pt solid #000;
+  background: #f2f2f2;
+  padding: 5pt 14pt;
+  font-size: 10.5pt;
+  font-weight: 700;
+  margin: 6pt auto;
+}
+
+.cover-rules {
+  border: 1pt dashed #444;
+  background: #fafafa;
+  padding: 9pt 12pt;
+  text-align: left;
+  font-size: 10pt;
+  line-height: 1.42;
+  margin: 8pt 0;
+}
+
+.cover-student-box {
+  border: 1.2pt solid #000;
+  padding: 10pt 14pt;
+  text-align: left;
+  background: #fff;
+}
+
+.cover-field {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 8pt;
+  font-size: 10.8pt;
+  font-weight: 600;
+}
+
+.cover-field:last-child { margin-bottom: 0; }
+.cover-field-line {
+  flex: 1;
+  border-bottom: 1pt dotted #333;
+  margin-left: 8pt;
+  height: 12pt;
+}
+
+/* Table of Contents (Page 2) */
+.toc-header {
+  border-bottom: 2pt solid #000;
+  padding-bottom: 5pt;
+  margin-bottom: 9pt;
+}
+
+.toc-header h2 {
+  margin: 0;
+  font-size: 15pt;
+  font-weight: 800;
+}
+
+.toc-header p {
+  margin: 2pt 0 0 0;
+  font-size: 9.8pt;
+  color: #333;
+}
+
+table.bw-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 4pt 0 8pt 0;
+  font-size: 9.8pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+table.bw-table th, table.bw-table td {
+  border: 0.8pt solid #333;
+  padding: 4.5pt 6.5pt;
+  vertical-align: top;
+}
+
+table.bw-table th {
+  background: #f2f2f2;
+  font-weight: 700;
+  color: #000;
+}
+
+.rtl table.bw-table {
+  font-size: 11.5pt;
+  text-align: right;
+}
+
+/* Subject Header Banner */
+.subject-banner {
+  border: 1.8pt solid #000;
+  background: #f2f2f2;
+  padding: 7pt 10pt;
+  margin-bottom: 8pt;
+  page-break-after: avoid;
+  break-after: avoid;
+  direction: ltr;
+  text-align: left;
+}
+
+.subject-kicker {
+  font-size: 9pt;
+  font-weight: 800;
+  letter-spacing: 1pt;
+  text-transform: uppercase;
+  color: #222;
+  margin-bottom: 2pt;
+}
+
+.subject-name {
+  font-size: 15.5pt;
+  font-weight: 800;
+  color: #000;
+  margin: 0 0 2pt 0;
+}
+
+.subject-sub {
+  font-size: 9.5pt;
+  color: #333;
+  margin: 0;
+}
+
+/* Worksheet Header */
+.ws-header {
+  border-top: 1.5pt solid #000;
+  border-bottom: 1pt solid #444;
+  background: #f7f7f7;
+  padding: 5pt 8pt;
+  margin: 10pt 0 6pt 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.ws-title {
+  font-size: 12.2pt;
+  font-weight: 800;
+  margin: 0;
+  color: #000;
+}
+
+.rtl .ws-title {
+  font-size: 14pt;
+}
+
+.ws-ref {
+  font-size: 8.6pt;
+  color: #444;
+  margin-top: 1pt;
+  direction: ltr;
+  text-align: left;
+}
+
+/* Section Heading */
+.sec-heading {
+  font-size: 11pt;
+  font-weight: 700;
+  border-bottom: 0.8pt dashed #666;
+  padding-bottom: 2pt;
+  margin: 7pt 0 5pt 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.rtl .sec-heading {
+  font-size: 12.6pt;
+}
+
+/* Passage & Word Bank */
+.passage-box {
+  border: 1pt solid #333;
+  border-left: 3pt solid #000;
+  background: #fafafa;
+  padding: 6.5pt 9pt;
+  margin: 4pt 0 7pt 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.rtl .passage-box {
+  border-left: 1pt solid #333;
+  border-right: 3pt solid #000;
+}
+
+.word-bank {
+  border: 1pt dashed #444;
+  background: #f7f7f7;
+  padding: 4.5pt 8pt;
+  margin: 3pt 0 6pt 0;
+  font-weight: 600;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.svg-wrap {
+  text-align: center;
+  margin: 4pt 0 6pt 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+/* Questions */
+.q-item {
+  margin-bottom: 7pt;
+  padding-bottom: 4pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.q-text {
+  font-weight: 600;
+  color: #000;
+  margin: 0;
+}
+
+.so-hint {
+  direction: ltr !important;
+  unicode-bidi: isolate;
+  text-align: left !important;
+  font-family: 'Helvetica Neue', Arial, sans-serif !important;
+  font-size: 9.2pt !important;
+  font-style: italic;
+  line-height: 1.35 !important;
+  color: #333;
+  border-left: 1.5pt solid #666;
+  padding-left: 6pt;
+  margin: 2pt 0 4pt 0;
+}
+
+.mcq-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5pt 14pt;
+  margin: 3pt 0 2pt 0;
+  font-size: 10.6pt;
+}
+
+.rtl .mcq-options {
+  font-size: 12.2pt;
+}
+
+.opt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4pt;
+}
+
+.opt-box {
+  display: inline-block;
+  width: 9pt;
+  height: 9pt;
+  border: 1pt solid #000;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.tf-line {
+  display: inline-block;
+  margin-top: 2pt;
+  font-size: 10.2pt;
+  color: #222;
+}
+
+.write-line {
+  height: 8.5mm;
+  border-bottom: 0.9pt dotted #555;
+  width: 100%;
+}
+
+/* Answer Key Styling */
+.ak-q-row {
+  border-bottom: 0.6pt solid #ddd;
+  padding: 4pt 0;
+  margin-bottom: 3pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.ak-q {
+  font-size: 9.8pt;
+  color: #333;
+  margin: 0 0 1.5pt 0;
+}
+
+.rtl .ak-q {
+  font-size: 11.4pt;
+}
+
+.ak-ans {
+  font-size: 10.8pt;
+  font-weight: 700;
+  color: #000;
+  padding-inline-start: 8pt;
+}
+
+.rtl .ak-ans {
+  font-size: 12.4pt;
+}
+
+/* Odd-Page Duplex Padding Page */
+.rough-notes-page {
+  border: 1pt dashed #666;
+  padding: 10mm 10mm;
+  height: 256mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  direction: ltr;
+  text-align: left;
+}
+
+.rough-notes-header {
+  border-bottom: 1.2pt solid #000;
+  padding-bottom: 5pt;
+  margin-bottom: 8pt;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.rough-line {
+  height: 10.2mm;
+  border-bottom: 0.8pt dotted #777;
+  width: 100%;
+}
+</style>
+</head>
+<body>
+
+<div class="cover-frame">
+  <div class="cover-inner">
+    <div>
+      <div class="cover-school">City Private School — Grade 2 (Arabs Track A + French)</div>
+      <div class="cover-title">GRADE 2 — TERM 1<br>ALL WORKSHEETS BOOK</div>
+      <div class="cover-subtitle">Complete All-Worksheets Student Workbook</div>
+      <div class="cover-badge">TERM 1 — HALF-YEARLY EXAM  •  A4 BLACK &amp; WHITE DUPLEX EDITION</div>
+    </div>
+
+    <div class="cover-rules">
+        <strong>Duplex Printing &amp; Workbook Guide:</strong><br>
+        • <b>All School Worksheets Only:</b> Contains all 42 worksheets (325 questions) across 8 subjects (Arabs Track A + French).<br>
+        • <b>Somali Support Under Every Question:</b> Short <i>Af-Soomaali</i> instructions guide the student without giving away answers.<br>
+        • <b>Double-Sided (Duplex) Ready:</b> Black &amp; White A4 portrait. Every subject begins on an <b>odd page (Page 3, 5, 7...)</b> so subjects never mix when flipped!<br>
+        • <b>Uniform Grade-2 Fonts:</b> Consistent readable typography (11.2pt English/French, 13pt Arabic RTL) + dotted writing lines.
+        </div>
+
+    <div class="cover-student-box">
+      <div class="cover-field">Student Name: <span class="cover-field-line"></span></div>
+      <div class="cover-field">Grade &amp; Section: <span class="cover-field-line"></span></div>
+      <div class="cover-field">Subjects Covered: &nbsp; <b>1. Arabic A &nbsp;|&nbsp; 2. Islamic A &nbsp;|&nbsp; 3. UAE SST A &nbsp;|&nbsp; 4. English &nbsp;|&nbsp; 5. Math &nbsp;|&nbsp; 6. Science &nbsp;|&nbsp; 7. CS &nbsp;|&nbsp; 8. French</b></div>
+    </div>
+  </div>
+</div>
+
+<div class="page-break">
+  <div class="toc-header">
+    <h2>Table of Contents — Term 1 All Worksheets</h2>
+    <p>Duplex Print Map: Every subject starts on an odd-numbered page so subjects can be printed back-to-back cleanly without mixing.</p>
+  </div>
+  <table class="bw-table">
+    <thead>
+      <tr>
+        <th style="width:14%;">#</th>
+        <th style="width:45%;">Subject</th>
+        <th style="width:17%;text-align:center;">Contents</th>
+        <th style="width:16%;text-align:center;">Pages (Odd Start)</th>
+        <th style="width:8%;text-align:center;">Done</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><b>Subject 1</b></td><td><span dir='auto'>اللغة العربية — المسار (أ)  |  Arabic A</span></td><td style='text-align:center;'>6 WS (58 Q)</td><td style='text-align:center;'><b>Page 3 – 12</b></td><td style='text-align:center;'>□</td></tr><tr><td><b>Subject 2</b></td><td><span dir='auto'>التربية الإسلامية — المسار (أ)  |  Islamic Education A</span></td><td style='text-align:center;'>6 WS (47 Q)</td><td style='text-align:center;'><b>Page 13 – 20</b></td><td style='text-align:center;'>□</td></tr><tr><td><b>Subject 3</b></td><td><span dir='auto'>الدراسات الاجتماعية — المسار (أ)  |  UAE Social Studies A</span></td><td style='text-align:center;'>4 WS (36 Q)</td><td style='text-align:center;'><b>Page 21 – 26</b></td><td style='text-align:center;'>□</td></tr><tr><td><b>Subject 4</b></td><td><span dir='auto'>English  |  اللغة الإنجليزية</span></td><td style='text-align:center;'>8 WS (69 Q)</td><td style='text-align:center;'><b>Page 27 – 38</b></td><td style='text-align:center;'>□</td></tr><tr><td><b>Subject 5</b></td><td><span dir='auto'>Mathematics  |  الرياضيات</span></td><td style='text-align:center;'>6 WS (39 Q)</td><td style='text-align:center;'><b>Page 39 – 44</b></td><td style='text-align:center;'>□</td></tr><tr><td><b>Subject 6</b></td><td><span dir='auto'>Science  |  العلوم</span></td><td style='text-align:center;'>5 WS (39 Q)</td><td style='text-align:center;'><b>Page 45 – 52</b></td><td style='text-align:center;'>□</td></tr><tr><td><b>Subject 7</b></td><td><span dir='auto'>Computer Science  |  الحاسوب</span></td><td style='text-align:center;'>3 WS (19 Q)</td><td style='text-align:center;'><b>Page 53 – 56</b></td><td style='text-align:center;'>□</td></tr><tr><td><b>Subject 8</b></td><td><span dir='auto'>French (2nd Language)  |  اللغة الفرنسية</span></td><td style='text-align:center;'>4 WS (18 Q)</td><td style='text-align:center;'><b>Page 57 – 60</b></td><td style='text-align:center;'>□</td></tr>
+    </tbody>
+  </table>
+  
+  <p style="font-size:9pt;color:#444;margin-top:8pt;">
+    <b>Printing Tip:</b> Select <i>Paper Size: A4</i>, <i>Color: Black &amp; White / Grayscale</i>, <i>Print on Both Sides: Flip on Long Edge</i>, <i>Scale: 100%</i>.
+  </p>
+</div>
+
+<div class="page-break"><div class="subject-banner">
+  <div class="subject-kicker">SUBJECT 1 OF 8</div>
+  <div class="subject-name">اللغة العربية — المسار (أ)  |  Arabic A</div>
+  <div class="subject-sub">Term 1 Half-Yearly — All School Worksheets (قصة مسعودة، أقسام الكلام، اللام الشمسية والقمرية، ما أطيب التفاح، خويلد والبطاطا، بيت وسط العاصفة والتنوين وحروف العطف)</div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 1: ورقة عمل 1: قصة مسعودة السلحفاة</div>  <div class="ws-ref">School Source: قصة مسعودة الصف الثاني.pdf</div></div>
+<div class="sec-heading">السؤال الأول: اقرأ الفقرة ثم اختر الإجابة الصحيحة</div>
+<div class="passage-box">فَرِحَتْ مَسْعُودَةُ لِأَنَّهَا سَتَذْهَبُ إِلَى البَقَّالَةِ كُلَّ يَوْمِ عَطْلَةٍ صَيْفِيَّةٍ لِشِرَاءِ مَا لَذَّ وَطَابَ مِنَ الطَّعَامِ. وَعِنْدَمَا جَاءَ وَقْتُ الذَّهَابِ، ذَهَبَتْ إِلَى أَبِيهَا لِأَخْذِ النُّقُودِ، لَكِنَّهُ سَأَلَهَا عَمَّا تَرْغَبُ فِي شِرَائِهِ وَطَلَبَ مِنْهَا أَلَّا تَشْتَرِيَ رَقَائِقَ البَطَاطِسِ المُقَرْمِشَةَ بِاللَّوْنِ الأَصْفَرِ، بَلْ تَشْتَرِيَ مَا يُفِيدُهَا.</div>
+<div class="q-item"><p class="q-text">1. مَن هُمْ شَخْصِيَّاتُ القِصَّةِ؟</p><div class="so-hint">Af-Soomaali: Dooro dadka / jilayaasha ku jira sheekada.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>أ- مَسْعُودَة</span></span><span class="opt-chip"><span class="opt-box"></span><span>ب- مَسْعُودَة وَأَبُوهَا</span></span><span class="opt-chip"><span class="opt-box"></span><span>ت- مَسْعُودَة وَأَبُوهَا وَالبَائِع</span></span></div></div>
+<div class="q-item"><p class="q-text">2. طَلَبَ وَالِدُ مَسْعُودَةَ أَلَّا تَشْتَرِيَ لَهُ رَقَائِقَ بِاللَّوْنِ ............</p><div class="so-hint">Af-Soomaali: Dooro midabka chips-ka uu aabbaheed u diiday inay iibsato.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>أ- الأَخْضَر</span></span><span class="opt-chip"><span class="opt-box"></span><span>ب- الأَصْفَر</span></span><span class="opt-chip"><span class="opt-box"></span><span>ت- الأَحْمَر</span></span></div></div>
+<div class="q-item"><p class="q-text">3. مَعْنَى «دُونَ جَدْوَى»: ............</p><div class="so-hint">Af-Soomaali: Dooro macnaha saxda ah ee ereyga «دُونَ جَدْوَى» (waxtar la'aan).</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>أ- دُونَ رَغْبَة</span></span><span class="opt-chip"><span class="opt-box"></span><span>ب- دُونَ مَعْرِفَة</span></span><span class="opt-chip"><span class="opt-box"></span><span>ت- دُونَ فَائِدَة</span></span></div></div>
+<div class="sec-heading">السؤال الثاني: صِلِ الكَلِمَةَ فِي العَمُودِ الأَوَّلِ بِمَا يُنَاسِبُهَا مِنَ العَمُودِ الثَّانِي</div>
+<table class="bw-table"><thead><tr><th>العَمُود الأَوَّل</th><th>العَمُود الثَّانِي (المَعَانِي)</th></tr></thead><tbody><tr><td>1. قَضَمْتُ</td><td>أ- قِطَعٌ مُنْبَسِطَةٌ رَقِيقَةٌ</td></tr><tr><td>2. رَقَائِق</td><td>ب- شَهِيَّةٌ</td></tr><tr><td>3. لَذِيذَة</td><td>ت- مَضَغْتُ بِأَسْنَانِي قِطْعَةً</td></tr></tbody></table>
+<div class="q-item"><p class="q-text">1. مَعْنَى «قَضَمْتُ»:</p><div class="so-hint">Af-Soomaali: Ku qor macnaha «قضمت» (waan qaniinay/ruugay).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. مَعْنَى «رَقَائِق»:</p><div class="so-hint">Af-Soomaali: Ku qor macnaha «رقائق» (jabab khafiif ah).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. مَعْنَى «لَذِيذَة»:</p><div class="so-hint">Af-Soomaali: Ku qor macnaha «لذيذة» (macaan / dhadhan fiican).</div><div class="write-line"></div></div>
+<div class="sec-heading">السؤال الثالث: ضَعْ عَلَامَةَ (✔) أَمَامَ العِبَارَةِ الصَّحِيحَةِ وَعَلَامَةَ (✖) أَمَامَ العِبَارَةِ الخَاطِئَةِ</div>
+<div class="q-item"><p class="q-text">1. أَحَبَّتْ مَسْعُودَةُ أَوْرَاقَ الخَسِّ المُقَرْمِشَةَ وَأَصَابِعَ الجَزَرِ النَّاعِمَةَ وَحَلَقَاتِ البَصَلِ الطَّازَجَةِ.</p><div class="so-hint">Af-Soomaali: Calaamadee Run (✔) ama Been (✖) — Masuudah ma jeclayd khudaartaas?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">2. حَزِنَتْ مَسْعُودَةُ بِمَجِيءِ العُطْلَةِ الصَّيْفِيَّةِ.</p><div class="so-hint">Af-Soomaali: Calaamadee Run (✔) ama Been (✖) — Ma waxay ka naxday fasaxa xagaaga?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="sec-heading">السؤال الرابع: أَجِبْ عَمَّا يَأْتِي</div>
+<div class="q-item"><p class="q-text">1. لِمَاذَا فَرِحَتْ مَسْعُودَةُ عِنْدَمَا جَاءَتِ العُطْلَةُ الصَّيْفِيَّةُ؟</p><div class="so-hint">Af-Soomaali: Qor sababta Masuudah ay ugu faraxday fasaxa xagaaga.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. أَيْنَ سَتَذْهَبُ مَسْعُودَةُ؟</p><div class="so-hint">Af-Soomaali: Qor halka ay Masuudah aadi doonto.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. مَتَى سَتَذْهَبُ مَسْعُودَةُ إِلَى البَقَّالَةِ؟</p><div class="so-hint">Af-Soomaali: Qor goorta ay Masuudah dukaanka aadi doonto.</div><div class="write-line"></div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 2: ورقة عمل 2: أقسام الكلام (الاسم والفعل والحرف)</div>  <div class="ws-ref">School Source: WORK SHEET أقسام الكلام جديد.pdf</div></div>
+<div class="sec-heading">السؤال الأول: اِقْرَأِ الفِقْرَةَ الآتِيَةَ ثُمَّ اسْتَخْرِجْ مَا يَلِي</div>
+<div class="passage-box">ذَهَبَ أَمِيرٌ إِلَى حَدِيقَةِ الحَيَوَانِ، وَشَاهَدَ الفِيلَ الضَّخْمَ يَعِيشُ فِي القَفَصِ. وَعِنْدَمَا حَاوَلَ أَمِيرٌ الاقْتِرَابَ مِنَ الفِيلِ صَاحَ وَالِدُهُ: احْتَرِسْ!</div>
+<div class="q-item"><p class="q-text">1. اسْمُ إِنْسَانٍ مِنَ الفِقْرَةِ:</p><div class="so-hint">Af-Soomaali: Ka soo saar qoraalka magac qof.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. فِعْلٌ مِنَ الفِقْرَةِ:</p><div class="so-hint">Af-Soomaali: Ka soo saar qoraalka fal (ficil).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. حَرْفٌ مِنَ الفِقْرَةِ:</p><div class="so-hint">Af-Soomaali: Ka soo saar qoraalka xaraf xidhiidhiye (sida إلى، في، من).</div><div class="write-line"></div></div>
+<div class="sec-heading">السؤال الثاني: صَنِّفِ الكَلِمَاتِ الآتِيَةَ فِي مَكَانِهَا الصَّحِيحِ</div>
+<div class="word-bank">Word Bank: مَدْرَسَة  •  يَكْتُبُ  •  الإِمَارَات  •  فِي  •  ضَحِكَ  •  عَلَى</div>
+<table class="bw-table"><thead><tr><th>اسْم</th><th>فِعْل</th><th>حَرْف</th></tr></thead><tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody></table>
+<div class="q-item"><p class="q-text">صَنِّفِ الكَلِمَاتِ المَوْجُودَةَ فِي الصُّنْدُوقِ إِلَى (اسْم / فِعْل / حَرْف):</p><div class="so-hint">Af-Soomaali: U kala saar ereyada sanduuqa Magac (اسم), Ficil (فعل), iyo Xaraf (حرف) shaxda sare.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="sec-heading">السؤال الثالث والرابع: أَكْمِلِ العِبَارَاتِ الآتِيَةِ وَعَبِّرْ عَنِ الصُّورَةِ</div>
+<div class="q-item"><p class="q-text">1. يَنْقَسِمُ الكَلَامُ إِلَى ................ وَ ................ وَ ................ .</p><div class="so-hint">Af-Soomaali: Buuxi saddexda qaybood ee hadalka Carabiga.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. تُوجَدُ إِمَارَةُ عَجْمَان ................ دَوْلَةِ الإِمَارَاتِ. (حَرْف)</p><div class="so-hint">Af-Soomaali: Ku buuxi xaraf ku habboon meesha bannaan.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. يُدَافِعُ الجُنْدِيُّ عَنْ ................ بِشَجَاعَةٍ. (اسْم)</p><div class="so-hint">Af-Soomaali: Ku buuxi magac ku habboon meesha bannaan.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">4. ................ المَرِيضُ الدَّوَاءَ. (فِعْل)</p><div class="so-hint">Af-Soomaali: Ku buuxi fal/ficil ku habboon meesha bannaan.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">5. عَبِّرْ عَن صُورَةِ بِنْتٍ تَضَعُ كِتَابًا فِي الحَقِيبَةِ بِجُمْلَةٍ تَحْتَوِي عَلَى أَقْسَامِ الكَلِمَةِ:</p><div class="so-hint">Af-Soomaali: Qor jumlad ka kooban Magac, Ficil iyo Xaraf oo ku saabsan gabadh buug shandad gelinaysa.</div><div class="write-line"></div><div class="write-line"></div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 3: ورقة عمل 3: اللام الشمسية واللام القمرية</div>  <div class="ws-ref">School Source: ورقة عمل اللام الشمسية و اللام القمرية (1).pdf</div></div>
+<div class="sec-heading">السؤال الأول: اِقْرَأِ الفِقْرَةَ ثُمَّ اسْتَخْرِجْ مَا يَلِي</div>
+<div class="passage-box">يَعْرِفُ النَّمْلُ بِالجِدِّ وَالنَّشَاطِ، يَعْمَلُ طُولَ الصَّيْفِ وَالخَرِيفِ لِيَجْمَعَ قُوتَهُ، وَمِنْ عَادَتِهِ أَنْ يُخَزِّنَ مَا يَجْمَعُهُ مِنَ الطَّعَامِ حَتَّى يَأْكُلَهُ فِي فَصْلِ الشِّتَاءِ.</div>
+<div class="q-item"><p class="q-text">1. كَلِمَتَيْنِ تَحْتَوِيَانِ عَلَى لَامٍ شَمْسِيَّةٍ:</p><div class="so-hint">Af-Soomaali: Ka soo saar qoraalka laba erey oo leh Laam Shamsiyah (الشمسية).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. كَلِمَتَيْنِ تَحْتَوِيَانِ عَلَى لَامٍ قَمَرِيَّةٍ:</p><div class="so-hint">Af-Soomaali: Ka soo saar qoraalka laba erey oo leh Laam Qamariyah (القمرية).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. اسْتَخْرِجْ مِنَ الفِقْرَةِ: حَرْفًا، وَاسْمًا، وَفِعْلًا:</p><div class="so-hint">Af-Soomaali: Ka soo saar qoraalka hal xaraf, hal magac, iyo hal ficil.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="sec-heading">السؤال الثاني: ضَعْ عَلَامَةَ (✔) أَوْ (✖)</div>
+<div class="q-item"><p class="q-text">1. اللَّامُ الشَّمْسِيَّةُ هِيَ اللَّامُ الَّتِي تُكْتَبُ وَلَا تُنْطَقُ وَيَكُونُ الحَرْفُ الَّذِي بَعْدَهَا مُشَدَّدًا.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Laam Shamsiyah waa la qoraa lagumase dhawaaqo, xarafka ku xigana shaddah buu leeyahay.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">2. اللَّامُ فِي كَلِمَةِ (السَّمَاء) لَامٌ قَمَرِيَّةٌ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Ereyga (السماء) ma Laam Qamariyah baa?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">3. اللَّامُ القَمَرِيَّةُ هِيَ اللَّامُ الَّتِي تُكْتَبُ وَتُنْطَقُ وَتَكُونُ سَاكِنَةً.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Laam Qamariyah waa la qoraa waana lagu dhawaaqaa (sukun bay leedahay).</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="sec-heading">السؤال الثالث والرابع: مَيِّزِ اللَّامَ الشَّمْسِيَّةَ وَالقَمَرِيَّةَ فِي الجُمَلِ وَعَبِّرْ بِجُمْلَةٍ</div>
+<div class="q-item"><p class="q-text">1. ضَعْ دَائِرَةً حَوْلَ الكَلِمَةِ الَّتِي تَحْتَوِي عَلَى لَامٍ شَمْسِيَّةٍ وَخَطًّا تَحْتَ القَمَرِيَّةِ: «ذَهَبَ الوَلَدُ إِلَى الحَدِيقَةِ.»</p><div class="so-hint">Af-Soomaali: Goobo geli ereyga Laam Shamsiyah leh, xariiqna hoos mari kan Laam Qamariyah leh.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. «الشَّمْسُ سَاطِعَةٌ اليَوْمَ.» (شَمْسِيَّة أمْ قَمَرِيَّة؟)</p><div class="so-hint">Af-Soomaali: Kala sheeg labada erey ee AL leh midka Shamsiyah ah iyo midka Qamariyah ah.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. «الشَّارِقَةُ وَأُمُّ القَيْوَيْنِ مِنْ مُدُنِ دَوْلَةِ الإِمَارَاتِ.» (صَنِّفِ الكَلِمَاتِ)</p><div class="so-hint">Af-Soomaali: U kala saar ereyada AL leh Laam Shamsiyah iyo Laam Qamariyah.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">4. اكْتُبْ جُمْلَةً تَصِفُ بِهَا بَيْتًا مُسْتَخْدِمًا كَلِمَاتٍ تَحْتَوِي عَلَى اللَّامِ الشَّمْسِيَّةِ وَاللَّامِ القَمَرِيَّةِ:</p><div class="so-hint">Af-Soomaali: Qor jumlad leh ereyo Laam Shamsiyah iyo Laam Qamariyah ku jiraan.</div><div class="write-line"></div><div class="write-line"></div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 4: ورقة عمل 4: نشيد ما أطيب التفاح</div>  <div class="ws-ref">School Source: ورقة عمل ما أطيب التفاح.pdf</div></div>
+<div class="sec-heading">السؤال الأول: أَكْمِلْ أَبْيَاتَ النَّشِيدِ بِمَا يُنَاسِبُهَا مِنَ الكَلِمَاتِ بَيْنَ القَوْسَيْنِ</div>
+<div class="word-bank">Word Bank: خَدُّهُ  •  عِطْرُ  •  التُّفَّاح  •  المِصْبَاح  •  العَنْبَر</div>
+<div class="q-item"><p class="q-text">1. مَا أَطْيَبَ ....................! ثِمَارُهُ المُضِيئَةُ كَالنُّورِ فِي ....................</p><div class="so-hint">Af-Soomaali: Ku buuxi labada erey ee ka maqan baytka 1aad adigoo ka qaadanaya sanduuqa sare.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. هَلْ .................... أَحْمَرُ كَالوَرْدِ أَمْ أَصْفَرُ؟ طَعْمٌ لَهُ سُكَّرٌ .................... بِهِ يُنْثَرُ كَالمِسْكِ وَ ....................</p><div class="so-hint">Af-Soomaali: Ku buuxi saddexda erey ee ka maqan baytka 2aad adigoo ka qaadanaya sanduuqa sare.</div><div class="write-line"></div></div>
+<div class="sec-heading">السؤال الثاني والثالث والرابع والخامس: اسْتَخْرِجْ وَاخْتَرْ وَأَجِبْ</div>
+<div class="q-item"><p class="q-text">1. اسْتَخْرِجْ مِنَ النَّشِيدِ: (مُرَادِفُ يَنْتَشِرُ) - (حَرْفُ جَرٍّ) - (جَمْعُ تُفَّاحَةٍ) - (فِعْلٌ).</p><div class="so-hint">Af-Soomaali: Ka soo saar gabayga: erey micnihiisu yahay 'faafo/firdhiyo', xaraf jar ah, wadarta 'tufaax', iyo hal ficil.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. مَا مَعْنَى كَلِمَةِ «المِسْك»؟</p><div class="so-hint">Af-Soomaali: Dooro macnaha saxda ah ee ereyga «المسك».</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>أ- الرَّائِحَةُ الكَرِيهَةُ</span></span><span class="opt-chip"><span class="opt-box"></span><span>ب- الطِّيبُ وَالرَّائِحَةُ الزَّكِيَّةُ</span></span><span class="opt-chip"><span class="opt-box"></span><span>ت- رَائِحَةُ الوَرْدِ</span></span></div></div>
+<div class="q-item"><p class="q-text">3. طَعْمُ التُّفَّاحِ فِي النَّشِيدِ:</p><div class="so-hint">Af-Soomaali: Dooro dhadhanka tufaaxa sida gabaygu sheegay.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>أ- حَامِضٌ</span></span><span class="opt-chip"><span class="opt-box"></span><span>ب- حُلْوٌ</span></span><span class="opt-chip"><span class="opt-box"></span><span>ت- مُرٌّ</span></span></div></div>
+<div class="q-item"><p class="q-text">4. مَا الفِكْرَةُ الرَّئِيسِيَّةُ لِلنَّشِيدِ؟</p><div class="so-hint">Af-Soomaali: Qor fikradda ugu weyn ee gabaygan.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">5. مَا أَشْهَرُ ثَمَرَةٍ تَقُومُ بِزِرَاعَتِهَا دَوْلَةُ الإِمَارَاتِ؟</p><div class="so-hint">Af-Soomaali: Sheeg midhaha ugu caansan ee lagu beero dalka Imaaraadka.</div><div class="write-line"></div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 5: ورقة عمل 5: قصة خويلد والبطاطا</div>  <div class="ws-ref">School Source: WORK SHEET قصة خويلد والبطاطا.1 docx.pdf</div></div>
+<div class="sec-heading">أَوَّلًا: اِقْرَأِ الفِقْرَةَ ثُمَّ أَجِبْ</div>
+<div class="passage-box">لَقَدْ كَانَ خُوَيْلِدٌ الخُلْدُ يَعِيشُ مُرْتَاحًا تَحْتَ مَنْزِلِ عَائِلَةِ السَّيِّدِ أَبَاظَةَ الَّذِي يَزْرَعُ البَطَاطَا، يَتَغَذَّى عَلَى ثِمَارِهَا الَّتِي تَمُدُّهُ بِالطَّاقَةِ، وَفِي أَحَدِ الأَيَّامِ خَرَجَ خُوَيْلِدٌ مِنْ جُحْرِهِ فَلَمْ يَجِدْ أَحَدًا، فَقَدْ غَادَرَتْ عَائِلَةُ السَّيِّدِ أَبَاظَةَ، وَلَمْ يَبْقَ أَحَدٌ غَيْرُهُ.</div>
+<div class="q-item"><p class="q-text">1. اسْتَخْرِجْ مِنَ الفِقْرَةِ: مَعْنَى «حُفْرَةٍ تَعِيشُ بِهَا بَعْضُ الحَيَوَانَاتِ»:</p><div class="so-hint">Af-Soomaali: Ka soo saar qoraalka ereyga macnihiisu yahay 'godka xooluhu ku nool yihiin'.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. ضِدُّ كَلِمَةِ «فَوْقَ»:</p><div class="so-hint">Af-Soomaali: Ka soo saar liddi-ga ereyga «فوق» (kor).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. اسْمًا مِنَ الفِقْرَةِ:</p><div class="so-hint">Af-Soomaali: Ka soo saar hal magac.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">4. حَرْفًا مِنَ الفِقْرَةِ:</p><div class="so-hint">Af-Soomaali: Ka soo saar hal xaraf.</div><div class="write-line"></div></div>
+<div class="sec-heading">ثَانِيًا: حَوِّطِ الإِجَابَةَ الصَّحِيحَةَ وَضَعْ (✔) أَوْ (✖)</div>
+<div class="q-item"><p class="q-text">1. ضِدُّ كَلِمَةِ «قَلِيلًا»:</p><div class="so-hint">Af-Soomaali: Dooro liddiga ereyga «قليلاً» (yar).</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>حَيَاة</span></span><span class="opt-chip"><span class="opt-box"></span><span>وَفِيرًا</span></span><span class="opt-chip"><span class="opt-box"></span><span>الخُلْد</span></span></div></div>
+<div class="q-item"><p class="q-text">2. نَوْعُ النَّصِّ فِي قِصَّةِ خُوَيْلِد:</p><div class="so-hint">Af-Soomaali: Dooro nooca sheekada (dhab, taariikhi, ama khayaali).</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>خَيَالِيَّة</span></span><span class="opt-chip"><span class="opt-box"></span><span>تَارِيخِيَّة</span></span><span class="opt-chip"><span class="opt-box"></span><span>حَقِيقِيَّة</span></span></div></div>
+<div class="q-item"><p class="q-text">3. فِي دَوْلَةِ الإِمَارَاتِ تُسَمَّى البَطَاطَا بِالـ ............</p><div class="so-hint">Af-Soomaali: Dooro magaca bataatiga looga yaqaan Imaaraadka.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>بُطَاط</span></span><span class="opt-chip"><span class="opt-box"></span><span>بَطَاطِس</span></span><span class="opt-chip"><span class="opt-box"></span><span>بَطَاطَا</span></span></div></div>
+<div class="q-item"><p class="q-text">4. مَعْنَى كَلِمَةِ «خَرِيرُ المَاءِ»:</p><div class="so-hint">Af-Soomaali: Dooro macnaha «خرير الماء».</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>صَوْتٌ يَحْدُثُ مِنْ جَرَيَانِ المَاءِ</span></span><span class="opt-chip"><span class="opt-box"></span><span>صَوْتٌ يَحْدُثُ مِنْ شِدَّةِ العَوَاصِفِ</span></span><span class="opt-chip"><span class="opt-box"></span><span>صَوْتٌ يَحْدُثُ مِنْ ضَعْفِ المَاءِ</span></span></div></div>
+<div class="q-item"><p class="q-text">5. ضَعْ (✔) أَوْ (✖): كَانَ خُوَيْلِدٌ يَعِيشُ فِي عُشٍّ فَوْقَ الشَّجَرَةِ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Khuwailid ma buul geed saaran buu ku noolaa?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">6. ضَعْ (✔) أَوْ (✖): كَانَتْ ثَمَرَةُ البَطَاطَا تَمُدُّ خُوَيْلِدًا بِالطَّاقَةِ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Bataatigu tamar ma siinayay Khuwailid?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">7. ضَعْ (✔) أَوْ (✖): أَصْبَحَ الخُلْدُ خُوَيْلِدٌ مُزَارِعًا نَشِيطًا.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Khuwailid ma noqday beeraley firfircoon?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="sec-heading">ثَالِثًا: أَجِبْ عَنِ الأَسْئِلَةِ الآتِيَةِ</div>
+<div class="q-item"><p class="q-text">1. أَيْنَ يَعِيشُ خُوَيْلِدٌ؟</p><div class="so-hint">Af-Soomaali: Qor meesha uu Khuwailid ku nool yahay.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. عَلَى مَاذَا كَانَ يَتَغَذَّى الخُلْدُ خُوَيْلِدٌ؟</p><div class="so-hint">Af-Soomaali: Qor waxa uu Khuwailid cuni jiray.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. مَا المُشْكِلَةُ الَّتِي وَاجَهَتِ الخُلْدَ؟</p><div class="so-hint">Af-Soomaali: Qor dhibaatadii la kulantay Khuwailid.</div><div class="write-line"></div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 6: ورقة عمل 6: تدريبات الاختبار (الفعل الماضي والمضارع، التنوين، حروف العطف، بيت وسط العاصفة)</div>  <div class="ws-ref">School Source: دروس اختبار الفصل الأول (التنوين، حروف العطف، بيت وسط العاصفة، نشيد اسأل اسأل)</div></div>
+<div class="sec-heading">أَوَّلًا: الفِعْلُ المَاضِي وَالفِعْلُ المُضَارِعُ وَأَنْوَاعُ التَّنْوِينِ</div>
+<div class="q-item"><p class="q-text">1. حَوِّلِ الفِعْلَ المَاضِيَ إِلَى فِعْلٍ مُضَارِعٍ: (ذَهَبَ ← ..........) ، (شَرِبَ ← ..........) ، (كَتَبَ ← ..........)</p><div class="so-hint">Af-Soomaali: U beddel falalka tegtada ah (Past) fal joogto ah (Present).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. نَوِّنْ كَلِمَةَ «بَحْر» بِأَنْوَاعِ التَّنْوِينِ الثَّلَاثَةِ: تَنْوِينُ الفَتْحِ (..........) ، تَنْوِينُ الضَّمِّ (..........) ، تَنْوِينُ الكَسْرِ (..........)</p><div class="so-hint">Af-Soomaali: Ku qor ereyga «بحر» saddexda tanwiin (Fath, Damm, Kasr).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. نَوِّنْ كَلِمَةَ «نَحْلَة» بِتَنْوِينِ الفَتْحِ مَعَ مُرَاعَاةِ التَّاءِ المَرْبُوطَةِ: .......... (لِمَاذَا لَا نُضِيفُ أَلِفًا؟)</p><div class="so-hint">Af-Soomaali: Ku qor «نحلة» tanwiin fathah (xasuuso: Alif laguma daro Taa Marbuudah).</div><div class="write-line"></div></div>
+<div class="sec-heading">ثَانِيًا: حُرُوفُ العَطْفِ وَقِصَّةُ بَيْتٍ وَسْطَ العَاصِفَةِ وَنَشِيدُ اسْأَلْ اسْأَلْ</div>
+<div class="q-item"><p class="q-text">1. أَكْمِلْ بِحَرْفِ عَطْفٍ مُنَاسِبٍ (وَ - فَ - ثُمَّ): «دَخَلَ المُعَلِّمُ .......... التَّلَامِيذُ»، «زَرَعَ الفَلَّاحُ الحَبَّ .......... حَصَدَهُ».</p><div class="so-hint">Af-Soomaali: Ku buuxi xuruufta xidhiidhinta (و، ف، ثم) meelaha bannaan.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. مَا مَعْنَى كَلِمَةِ «هَزَمَ» فِي الجُمْلَةِ: «هَزَمَ الطَّالِبُ الكَسَلَ»؟</p><div class="so-hint">Af-Soomaali: Qor macnaha ereyga «هزم» (ka adkaaday).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. مَا مَعْنَى كَلِمَةِ «هَزِيمِ الرَّعْدِ»؟</p><div class="so-hint">Af-Soomaali: Qor macnaha «هزيم الرعد» (codka onkodka).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">4. فِي نَشِيدِ «اسْأَلْ اسْأَلْ»: بِمَاذَا تَتَعَلَّمُ وَتَعْرِفُ كُلَّ جَدِيدٍ؟</p><div class="so-hint">Af-Soomaali: Qor sida gabayga 'Is-al Is-al' ku sheegay in wax lagu barto.</div><div class="write-line"></div></div>
+</div></div>
+
+<div class="page-break rough-notes-page">
+  <div class="rough-notes-header">
+    <div><strong>اللغة العربية — المسار (أ)  |  Arabic A</strong> — Practice &amp; Rough Work</div>
+    <div style="font-size:9.5pt;color:#444;">مساحة للملاحظات والحل الإضافي  •  Term 1</div>
+  </div>
+  <p style="font-size:9.5pt;color:#444;margin:0 0 6pt 0;">
+    (Extra writing sheet kept for clean double-sided printing so the next subject starts on a fresh right-hand odd page.)
+  </p>
+  <div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div>
+</div>
+
+<div class="page-break"><div class="subject-banner">
+  <div class="subject-kicker">SUBJECT 2 OF 8</div>
+  <div class="subject-name">التربية الإسلامية — المسار (أ)  |  Islamic Education A</div>
+  <div class="subject-sub">Term 1 Half-Yearly — All School Worksheets &amp; Revision (آية الكرسي، الإيمان بالرسل، أحب الخير لأخي، الطهارة ونواقض الوضوء، أنا أصلي، علي بن أبي طالب)</div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 1: ورقة عمل 1: درس آية الكرسي (القرآن الكريم)</div>  <div class="ws-ref">School Source: ورقة عمل آية الكرسي.pdf</div></div>
+<div class="sec-heading">السؤال الأول: ضَعْ عَلَامَةَ (✔) أَوْ (✖)</div>
+<div class="q-item"><p class="q-text">1. آيَةُ الكُرْسِيِّ سَبَبٌ فِي دُخُولِ الجَنَّةِ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Aayatul Kursi ma waxay sabab u tahay gelitaanka Jannada?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">2. آيَةُ الكُرْسِيِّ أَعْظَمُ آيَةٍ فِي القُرْآنِ الكَرِيمِ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Aayatul Kursi ma aayadda ugu weyn Qur'aanka baa?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">3. اللهُ يَحْفَظُ الأَرْضَ فَقَطْ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Alle ma dhulka kaliya buu ilaaliyaa (mise samooyinka iyo dhulka labadaba)?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="sec-heading">السؤال الثاني والثالث: مَعَانِي المُفْرَدَاتِ وَأَسْمَاءُ اللهِ الحُسْنَى</div>
+<table class="bw-table"><thead><tr><th>الكَلِمَةُ فِي الآيَةِ</th><th>المَعْنَى المُنَاسِبُ (اخْتَرْ)</th></tr></thead><tbody><tr><td>1. الحَيُّ</td><td>أ- النُّعَاسُ</td></tr><tr><td>2. القَيُّومُ</td><td>ب- الَّذِي لَا يَمُوتُ</td></tr><tr><td>3. سِنَةٌ</td><td>ج- المُدَبِّرُ لِكُلِّ شَيْءٍ</td></tr><tr><td>4. يَشْفَعُ</td><td>د- يَطْلُبُ العَفْوَ وَالمَغْفِرَةَ مِنَ اللهِ لِغَيْرِهِ</td></tr><tr><td>5. لَا يَؤُودُهُ</td><td>هـ- لَا يَتْعَبُهُ وَلَا يُعْجِزُهُ</td></tr></tbody></table>
+<div class="q-item"><p class="q-text">1. صِلْ كُلَّ كَلِمَةٍ بِمَعْنَاهَا الصَّحِيحِ (1 إِلَى 5):</p><div class="so-hint">Af-Soomaali: U qor macnaha saxda ah mid kasta oo ka mid ah shanta erey ee shaxda sare.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. عَدِّدْ أَسْمَاءَ اللهِ الحُسْنَى المَذْكُورَةَ فِي آيَةِ الكُرْسِيِّ (5 أَسْمَاءٍ):</p><div class="so-hint">Af-Soomaali: Qor 5 ka mid ah magacyada Alle ee ku xusan Aayatul Kursi.</div><div class="write-line"></div><div class="write-line"></div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 2: ورقة عمل 2: درس الإيمان بالرسل عليهم السلام</div>  <div class="ws-ref">School Source: ورقة عمل درس الإيمان بالرسل.pdf</div></div>
+<div class="sec-heading">السؤال الأول: صِلْ بَيْنَ كُلِّ عِبَارَةٍ وَالرَّقْمِ المُنَاسِبِ (4 / 5 / 25)</div>
+<div class="q-item"><p class="q-text">1. الإِيمَانُ بِالرُّسُلِ هُوَ الرُّكْنُ ............ مِن أَرْكَانِ الإِيمَانِ.</p><div class="so-hint">Af-Soomaali: Qor tirada tiirka iimaanka ee Rusuusha lagu rumeeyo (4, 5, ama 25).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. عَدَدُ أُولِي العَزْمِ مِنَ الرُّسُلِ: ............</p><div class="so-hint">Af-Soomaali: Qor tirada Rusuusha Ulul-Cazmiga ah.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. عَدَدُ الرُّسُلِ المَذْكُورِينَ فِي القُرْآنِ الكَرِيمِ: ............</p><div class="so-hint">Af-Soomaali: Qor tirada Rusuusha lagu sheegay Qur'aanka Kariimka.</div><div class="write-line"></div></div>
+<div class="sec-heading">السؤال الثاني: ضَعْ (✔) أَوْ (✖)</div>
+<div class="q-item"><p class="q-text">1. أَرْسَلَ اللهُ سُبْحَانَهُ الرُّسُلَ لِيَدْعُوا النَّاسَ إِلَى عِبَادَةِ اللهِ وَحْدَهُ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Alle ma wuxuu u soo diray Rusuusha inay dadka ugu yeedhaan cibaadada Alle kaligiis?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">2. نَجَّى اللهُ تَعَالَى سَيِّدَنَا إِبْرَاهِيمَ وَمَنْ آمَنَ مَعَهُ مِنَ الغَرَقِ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Alle ma Nabi Ibraahim baa laga badbaadiyay qarqidda (mise Nabi Nuux)?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">3. أَمَرَ اللهُ سَيِّدَنَا نُوحًا عَلَيْهِ السَّلَامُ أَنْ يَحْمِلَ مَعَهُ فِي السَّفِينَةِ مِنْ كُلٍّ زَوْجَيْنِ اثْنَيْنِ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Nabi Nuux ma waxaa la faray inuu doonta ku qaado lammaane kasta labo-labo?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">4. خَاتَمُ الأَنْبِيَاءِ هُوَ سَيِّدُنَا نُوحٌ عَلَيْهِ السَّلَامُ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Nabiga ugu dambeeyay ma Nabi Nuux baa?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">5. مِنْ صِفَاتِ الرُّسُلِ عَلَيْهِمُ السَّلَامُ: الحِكْمَةُ (وَالصِّدْقُ وَالأَمَانَةُ).</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Xikmaddu ma ka mid tahay sifooyinka Rusuusha?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="sec-heading">السؤال الثالث والرابع: أَجِبْ</div>
+<div class="q-item"><p class="q-text">1. اكْتُبْ أَسْمَاءَ أُولِي العَزْمِ مِنَ الرُّسُلِ الخَمْسَةِ:</p><div class="so-hint">Af-Soomaali: Qor magacyada shanta Rasuul ee Ulul-Cazmiga ah.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. تَخَيَّلْ لَوْ أَنَّ اللهَ تَعَالَى لَمْ يُرْسِلْ لَنَا رُسُلًا، كَيْفَ سَتَكُونُ حَيَاةُ النَّاسِ؟</p><div class="so-hint">Af-Soomaali: Qor sida nolosha dadku noqon lahayd haddii Alle uusan soo diri lahayn Rusuul.</div><div class="write-line"></div><div class="write-line"></div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 3: ورقة عمل 3: درس أحب الخير لأخي</div>  <div class="ws-ref">School Source: ورقة عمل درس أحب الخير لأخي 2.pdf</div></div>
+<div class="sec-heading">الحَدِيثُ الشَّرِيفُ: عَنْ أَنَسِ بْنِ مَالِكٍ رَضِيَ اللهُ عَنْهُ عَنِ النَّبِيِّ ﷺ قَالَ: «لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ»</div>
+<div class="q-item"><p class="q-text">1. صَنِّفْ: حَزِنَ يَاسِرٌ لَمَّا رَأَى مَنْزِلَ صَدِيقِهِ أَجْمَلَ مِنْ مَنْزِلِهِ. (مُحِبٌّ لِأَخِيهِ / غَيْرُ مُحِبٍّ لِأَخِيهِ)</p><div class="so-hint">Af-Soomaali: Kala saar dhaqankan — Yaasir wuu murugooday markuu arkay guri saaxiibkii ka qurux badan. Miyaa mid jecel walaalkiis mise mid aan jeclayn?</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. صَنِّفْ: فَرِحَ رَاشِدٌ عِنْدَمَا سَاعَدَ زَمِيلَهُ فِي حَلِّ المَسَائِلِ الصَّعْبَةِ. (مُحِبٌّ لِأَخِيهِ / غَيْرُ مُحِبٍّ لِأَخِيهِ)</p><div class="so-hint">Af-Soomaali: Kala saar dhaqankan — Raashid wuu farxay markuu caawiyay saaxiibkii.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. ضَعْ (✔) أَوْ (✖): وَقَعَ صَدِيقُهُ عَلَى الأَرْضِ فَضَحِكُوا وَسَخِرُوا مِنْهُ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Ma sax baa in lagu qoslo saaxiib dhulka ku dhacay?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">4. ضَعْ (✔) أَوْ (✖): شَاهَدَ زَمِيلَهُ يُخْطِئُ فِي الوُضُوءِ فَعَلَّمَهُ الوُضُوءَ الصَّحِيحَ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Ma sax baa inaad barto saaxiibkaa waysada saxda ah?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">5. ضَعْ (✔) أَوْ (✖): أُحِبُّ لِصَدِيقِي الشَّرَّ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Ma sax baa 'Waxaan saaxiibkay la jecelahay xumaan'?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">6. أَكْمِلِ الفَرَاغَ: أَنَا أُحِبُّ لِزَمِيلِي مَا أُحِبُّ لِـ .................... .</p><div class="so-hint">Af-Soomaali: Buuxi ereyga ka maqan (naftayda).</div><div class="write-line"></div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 4: ورقة عمل 4: الطهارة ونواقض الوضوء</div>  <div class="ws-ref">School Source: ورقة عمل الطهارة ونواقض الوضوء -.pdf</div></div>
+<div class="sec-heading">السؤال الأول: اخْتَرِ الإِجَابَةَ الصَّحِيحَةَ</div>
+<div class="q-item"><p class="q-text">1. عِنْدَ دُخُولِ الخَلَاءِ نَدْخُلُ بِالرِّجْلِ ............</p><div class="so-hint">Af-Soomaali: Dooro lugta lagu galo musqusha.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>أ- اليُمْنَى</span></span><span class="opt-chip"><span class="opt-box"></span><span>ب- اليُسْرَى</span></span><span class="opt-chip"><span class="opt-box"></span><span>ج- اليُمْنَى أَوِ اليُسْرَى لَا فَرْقَ</span></span></div></div>
+<div class="q-item"><p class="q-text">2. مِنْ آدَابِ قَضَاءِ الحَاجَةِ ............</p><div class="so-hint">Af-Soomaali: Dooro mid ka mid ah asluubta musqusha.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>أ- يَسْتَتِرُ مِنَ النَّاسِ</span></span><span class="opt-chip"><span class="opt-box"></span><span>ب- الِاسْتِحْمَامُ</span></span><span class="opt-chip"><span class="opt-box"></span><span>ج- الوُضُوءُ</span></span></div></div>
+<div class="q-item"><p class="q-text">3. مِنْ مُبْطِلَاتِ الوُضُوءِ ............</p><div class="so-hint">Af-Soomaali: Dooro waxa jebiya waysada.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>أ- السَّهَرُ</span></span><span class="opt-chip"><span class="opt-box"></span><span>ب- البُكَاءُ</span></span><span class="opt-chip"><span class="opt-box"></span><span>ج- النَّوْمُ العَمِيقُ</span></span></div></div>
+<div class="q-item"><p class="q-text">4. نَقُولُ بَعْدَ الخُرُوجِ مِنَ الخَلَاءِ ............</p><div class="so-hint">Af-Soomaali: Dooro ducada la dhaho marka musqusha laga soo baxo.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>أ- سُبْحَانَ اللهِ</span></span><span class="opt-chip"><span class="opt-box"></span><span>ب- غُفْرَانَكَ</span></span><span class="opt-chip"><span class="opt-box"></span><span>ج- الحَمْدُ لِلَّهِ</span></span></div></div>
+<div class="sec-heading">السؤال الثاني والثالث: نَوَاقِضُ الوُضُوءِ وَدُعَاءُ الدُّخُولِ</div>
+<div class="q-item"><p class="q-text">1. اذْكُرْ ثَلَاثَةً مِنْ نَوَاقِضِ الوُضُوءِ (مُبْطِلَاتِهِ):</p><div class="so-hint">Af-Soomaali: Qor saddex waxyaabood oo jabiya waysada.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. اكْتُبْ دُعَاءَ دُخُولِ الخَلَاءِ:</p><div class="so-hint">Af-Soomaali: Qor ducada marka musqusha la gelayo.</div><div class="write-line"></div><div class="write-line"></div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 5: ورقة عمل 5: علي بن أبي طالب رَضِيَ اللهُ عَنْهُ</div>  <div class="ws-ref">School Source: 2ورقة عمل درس علي بن أبي طالب.pdf</div></div>
+<div class="sec-heading">السؤال الأول: ضَعْ (✔) أَوْ (✖)</div>
+<div class="q-item"><p class="q-text">1. عَلِيُّ بْنُ أَبِي طَالِبٍ رَضِيَ اللهُ عَنْهُ أَوَّلُ مَنْ أَسْلَمَ مِنَ الرِّجَالِ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Cali bin Abii Taalib ma ragga ayuu ugu horreeyay oo islaamay (mise wiilasha/dhalinyarada)?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">2. تَعَلَّمَ عَلِيُّ بْنُ أَبِي طَالِبٍ القِرَاءَةَ وَالكِتَابَةَ وَهُوَ صَغِيرٌ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Ma wuxuu bartay akhriska iyo qoraalka isagoo yar?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">3. مِنْ صِفَاتِ عَلِيِّ بْنِ أَبِي طَالِبٍ القَسْوَةُ وَالخَوْفُ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Ma naxariis-darro iyo cabsi baa sifooyinkiisa ahaa?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">4. عَاشَ عَلِيُّ بْنُ أَبِي طَالِبٍ فِي بَيْتِ النَّبِيِّ ﷺ مُنْذُ صِغَرِهِ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Ma wuxuu ku koray guriga Nabiga ﷺ isagoo yar?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">5. عَلِيُّ بْنُ أَبِي طَالِبٍ هُوَ أَحَدُ العَشَرَةِ المُبَشَّرِينَ بِالجَنَّةِ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Ma ka mid yahay tobankii Jannada loogu bishaareeyay?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="sec-heading">السؤال الثاني والثالث: اخْتَرْ وَأَجِبْ</div>
+<div class="q-item"><p class="q-text">1. تَزَوَّجَ عَلِيُّ بْنُ أَبِي طَالِبٍ بِالسَّيِّدَةِ ............ بِنْتِ النَّبِيِّ ﷺ رَضِيَ اللهُ عَنْهَا.</p><div class="so-hint">Af-Soomaali: Dooro magaca xaaskii Cali bin Abii Taalib (gabadhii Nabiga ﷺ).</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>رُقَيَّة</span></span><span class="opt-chip"><span class="opt-box"></span><span>زَيْنَب</span></span><span class="opt-chip"><span class="opt-box"></span><span>فَاطِمَة</span></span></div></div>
+<div class="q-item"><p class="q-text">2. عَلِيُّ بْنُ أَبِي طَالِبٍ هُوَ ............ النَّبِيِّ ﷺ.</p><div class="so-hint">Af-Soomaali: Dooro xidhiidhka qaraabo ee Cali iyo Nabiga ﷺ.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>ابْنُ خَالِ</span></span><span class="opt-chip"><span class="opt-box"></span><span>ابْنُ عَمِّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>ابْنُ خَالَةِ</span></span></div></div>
+<div class="q-item"><p class="q-text">3. لِمَاذَا طَلَبَ النَّبِيُّ ﷺ مِنْ عَلِيِّ بْنِ أَبِي طَالِبٍ أَنْ يَبْقَى فِي مَكَّةَ لَيْلَةَ الهِجْرَةِ؟</p><div class="so-hint">Af-Soomaali: Qor sababta Nabigu ﷺ uga codsaday Cali inuu Makkah ku hadho habeenkii Hijrada.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">4. اذْكُرْ بَعْضًا مِنْ أَبْنَاءِ عَلِيِّ بْنِ أَبِي طَالِبٍ رَضِيَ اللهُ عَنْهُ (3 أَبْنَاء):</p><div class="so-hint">Af-Soomaali: Qor saddex ka mid ah wiilasha Cali bin Abii Taalib.</div><div class="write-line"></div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 6: ورقة عمل 6: مراجعة منتصف العام الشاملة + درس أنا أصلي</div>  <div class="ws-ref">School Source: مراجعة التربية الإسلامية الصف الثاني الفصل الاول 2026 2027 .pdf</div></div>
+<div class="sec-heading">أَوَّلًا: دَرْسُ أَنَا أُصَلِّي — ضَعْ (✔) أَوْ (✖)</div>
+<div class="q-item"><p class="q-text">1. عِنْدَمَا أَسْجُدُ أَقُولُ: سُبْحَانَ رَبِّيَ الأَعْلَى مَرَّتَيْنِ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Sujuudda ma laba jeer baa la yidhaahdaa 'Subhaana Rabbiyal A'laa' (mise saddex)?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">2. دُعَاءُ الِاسْتِفْتَاحِ يَكُونُ فِي نِهَايَةِ الصَّلَاةِ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Ducada furitaanku ma dhammaadka salaadda bay ku jirtaa?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">3. صَلَاةُ الفَجْرِ ثَلَاثُ رَكَعَاتٍ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Salaadda Subax ma saddex rakco baa?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">4. يَسْتَقْبِلُ المُسْلِمُ القِبْلَةَ أَثْنَاءَ الصَّلَاةِ وَلَا يَلْتَفِتُ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Qofka tukanaaya Qiblada buu u jeestaa mana soo jeedsado.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">5. أَدْعُو فِي سُجُودِي أَنْ يَحْفَظَ اللهُ بَلَدِي.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Sujuudda dhexdeeda waan u duceyn karnaa dalkeenna.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">6. يَجِبُ قِرَاءَةُ سُورَةِ النَّاسِ فِي كُلِّ رَكْعَةٍ مِنَ الصَّلَاةِ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Ma waajib baa in Suuratul Naas lagu akhriyo rakco kasta (mise Al-Faatixa)?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="sec-heading">ثَانِيًا: أَكْمِلِ الفَرَاغَاتِ بِمَا يُنَاسِبُهَا + فَوَائِدُ آيَةِ الكُرْسِيِّ</div>
+<div class="word-bank">Word Bank: تَكْبِيرَةُ الإِحْرَامِ  •  السَّلَامُ  •  الفَاتِحَةُ  •  الصَّلَاةُ الإِبْرَاهِيمِيَّةُ  •  ثَلَاثَ  •  أَسْجُدُ</div>
+<div class="q-item"><p class="q-text">1. نَقْرَأُ فِي الرَّكْعَةِ الأُولَى سُورَةَ ............ وَسُورَةً قَصِيرَةً أَوْ بَعْضًا مِنْ آيَاتِ القُرْآنِ الكَرِيمِ.</p><div class="so-hint">Af-Soomaali: Buuxi suuradda la akhriyo rakcada koowaad.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. تَبْدَأُ الصَّلَاةُ بِـ ............ وَتَنْتَهِي بِـ ............ .</p><div class="so-hint">Af-Soomaali: Buuxi waxa salaaddu ku bilaabato iyo waxay ku dhammaato.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. فِي الجُلُوسِ الأَخِيرِ أَقْرَأُ التَّشَهُّدَ وَ ............ .</p><div class="so-hint">Af-Soomaali: Buuxi waxa la akhriyo Attaxiyaadka dambe ka dib.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">4. عِنْدَمَا أَرْكَعُ أَقُولُ: سُبْحَانَ رَبِّيَ العَظِيمِ ............ مَرَّاتٍ، وَعِنْدَمَا ............ أَقُولُ: سُبْحَانَ رَبِّيَ الأَعْلَى ثَلَاثَ مَرَّاتٍ.</p><div class="so-hint">Af-Soomaali: Buuxi tirada rukuucda iyo xaaladda lagu dhaho 'Subhaana Rabbiyal A'laa'.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">5. مَا فَائِدَةُ قِرَاءَةِ آيَةِ الكُرْسِيِّ قَبْلَ النَّوْمِ وَبَعْدَ كُلِّ صَلَاةٍ؟</p><div class="so-hint">Af-Soomaali: Qor faa'iidada akhrinta Aayatul Kursi hurdada ka hor iyo salaad kasta ka dib.</div><div class="write-line"></div><div class="write-line"></div></div>
+</div></div>
+
+<div class="page-break rough-notes-page">
+  <div class="rough-notes-header">
+    <div><strong>التربية الإسلامية — المسار (أ)  |  Islamic Education A</strong> — Practice &amp; Rough Work</div>
+    <div style="font-size:9.5pt;color:#444;">مساحة للملاحظات والحل الإضافي  •  Term 1</div>
+  </div>
+  <p style="font-size:9.5pt;color:#444;margin:0 0 6pt 0;">
+    (Extra writing sheet kept for clean double-sided printing so the next subject starts on a fresh right-hand odd page.)
+  </p>
+  <div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div>
+</div>
+
+<div class="page-break"><div class="subject-banner">
+  <div class="subject-kicker">SUBJECT 3 OF 8</div>
+  <div class="subject-name">الدراسات الاجتماعية — المسار (أ)  |  UAE Social Studies A</div>
+  <div class="subject-sub">Term 1 Half-Yearly — All School Worksheets &amp; Revision Booklet (كوكبنا الأرضي، المهن والتعليم قديماً، اتحاد بلادي، المياه وهويتي الوطنية)</div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 1: ورقة عمل 1: كوكبنا الأرضي (الحركة اليومية والسنوية)</div>  <div class="ws-ref">School Source: ورقة عمل كوكبنا الأرضي.pdf</div></div>
+<div class="sec-heading">السؤال الأول والثاني: مكونات الأرض وصح أم خطأ</div>
+<div class="q-item"><p class="q-text">1. صِلْ مَا تَرَاهُ عَلَى الكُرَةِ الأَرْضِيَّةِ: اللَّوْنُ الأَزْرَقُ يُمَثِّلُ (..........) ، وَاللَّوْنُ الأَخْضَرُ وَالبُنِّيُّ يُمَثِّلُ (..........) ، وَالْغِلَافُ الَّذِي يَتَنَفَّسُ مِنْهُ الإِنْسَانُ يُسَمَّى (..........). [اليَابِسَة - المَاء - الهَوَاء]</p><div class="so-hint">Af-Soomaali: Buuxi saddexda qaybood ee dhulka (Biyaha, Dhulka qalalan, iyo Hawada).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. ضَعْ (✔) أَوْ (✖): تَدُورُ الأَرْضُ حَوْلَ نَفْسِهَا كُلَّ 24 سَاعَةٍ فَيَحْدُثُ اللَّيْلُ وَالنَّهَارُ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Dhulku wuxuu isku wareegaa 24 saacadoodba mar, taasoo keenta habeenka iyo maalinta.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">3. ضَعْ (✔) أَوْ (✖): الكَائِنَاتُ الحَيَّةُ لَا تَعِيشُ عَلَى كَوْكَبِ الأَرْضِ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Nooluhu kuma noola meeraha Dhulka.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">4. ضَعْ (✔) أَوْ (✖): يُسَمَّى كَوْكَبُ الأَرْضِ بِالكَوْكَبِ الأَصْفَرِ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Meeraha Dhulka waxaa loo yaqaan Meeraha Jaallaha ah (mise Meeraha Buluugga ah)?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">5. ضَعْ (✔) أَوْ (✖): كَوْكَبُ الأَرْضِ دَائِرِيُّ الشَّكْلِ (كُرَوِيٌّ).</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Meeraha Dhulku waa qaab wareegsan/kubbad oo kale.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="sec-heading">السؤال الثالث والرابع: اخْتَرِ الإِجَابَةَ الصَّحِيحَةَ</div>
+<div class="q-item"><p class="q-text">1. دَوَرَانُ الأَرْضِ حَوْلَ الشَّمْسِ يَنْتُجُ عَنْهُ ............</p><div class="so-hint">Af-Soomaali: Dooro waxa ka dhasha wareegga Dhulka ee Qorraxda.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>أ- اللَّيْلُ وَالنَّهَارُ</span></span><span class="opt-chip"><span class="opt-box"></span><span>ب- الفُصُولُ الأَرْبَعَةُ</span></span><span class="opt-chip"><span class="opt-box"></span><span>ج- كُسُوفُ الشَّمْسِ</span></span></div></div>
+<div class="q-item"><p class="q-text">2. دَوَرَانُ الأَرْضِ حَوْلَ نَفْسِهَا يَنْتُجُ عَنْهُ ............</p><div class="so-hint">Af-Soomaali: Dooro waxa ka dhasha wareegga Dhulka ee naftiisa.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>أ- خُسُوفُ القَمَرِ</span></span><span class="opt-chip"><span class="opt-box"></span><span>ب- الفُصُولُ الأَرْبَعَةُ</span></span><span class="opt-chip"><span class="opt-box"></span><span>ج- اللَّيْلُ وَالنَّهَارُ</span></span></div></div>
+<div class="q-item"><p class="q-text">3. يُسَمَّى كَوْكَبُ الأَرْضِ بِالكَوْكَبِ ............</p><div class="so-hint">Af-Soomaali: Dooro magaca midabka ee Meeraha Dhulka loo yaqaan.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>أ- الأَصْفَرِ</span></span><span class="opt-chip"><span class="opt-box"></span><span>ب- الأَزْرَقِ</span></span><span class="opt-chip"><span class="opt-box"></span><span>ج- الأَخْضَرِ</span></span></div></div>
+<div class="q-item"><p class="q-text">4. يُمَثِّلُ اللَّوْنُ الأَزْرَقُ فِي الكُرَةِ الأَرْضِيَّةِ ............ وَاللَّوْنُ الأَخْضَرُ يُمَثِّلُ ............</p><div class="so-hint">Af-Soomaali: Qor waxa midabka buluugga ah iyo kan cagaaran ku matalaan dhulka.</div><div class="write-line"></div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 2: ورقة عمل 2: المهن والتعليم قديماً</div>  <div class="ws-ref">School Source: ورق عمل المهن والتعليم قديما.pdf</div></div>
+<div class="sec-heading">السؤال الأول: ضَعْ (✔) أَوْ (✖)</div>
+<div class="q-item"><p class="q-text">1. كَانَ المُطَوَّعُ يُعَلِّمُ الأَوْلَادَ القُرْآنَ فِي الكُتَّابِ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Macallinka (المطوع) wuxuu wiilasha Qur'aanka ku bari jiray dugsiga qadiimka ah (الكتاب).</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">2. المُطَوَّعَةُ تُعَلِّمُ البَنَاتِ الأَخْلَاقَ وَالقُرْآنَ فِي بَيْتِهَا.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Macallimadda (المطوعة) waxay hablaha Qur'aanka iyo akhlaaqda ku bari jirtay gurigeeda.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">3. صَيْدُ السَّمَكِ هُوَ المِهْنَةُ الأَسَاسِيَّةُ لِأَهْلِ الجِبَالِ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Kalluumaysigu ma wuxuu ahaa shaqada koowaad ee dadka buuraha deggan?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">4. أَهْلُ المَنَاطِقِ الدَّاخِلِيَّةِ يَشْتَهِرُونَ بِالزِّرَاعَةِ وَالرَّعْيِ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Dadka dhulka gudaha deggan waxay caan ku ahaayeen beeraha iyo xoolo-dhaqashada.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="sec-heading">السؤال الثاني والثالث والرابع: صِلْ وَفَكِّرْ ثُمَّ أَجِبْ</div>
+<table class="bw-table"><thead><tr><th>العَمُود (أ)</th><th>العَمُود (ب) — المِهْنَةُ القَدِيمَةُ</th></tr></thead><tbody><tr><td>1. أَهْلُ الجِبَالِ</td><td>أ- الغَوْصُ وَالصَّيْدُ</td></tr><tr><td>2. أَهْلُ الدَّاخِلِ</td><td>ب- صِنَاعَةُ الفَخَّارِ</td></tr><tr><td>3. أَهْلُ السَّاحِلِ</td><td>ج- الزِّرَاعَةُ وَالرَّعْيُ</td></tr></tbody></table>
+<div class="q-item"><p class="q-text">1. صِلْ كُلَّ بِيئَةٍ بِمِهْنَتِهَا المُنَاسِبَةِ (أَهْلُ الجِبَالِ / الدَّاخِلِ / السَّاحِلِ):</p><div class="so-hint">Af-Soomaali: Isku beeg deegaan kasta iyo shaqada ay dadkiisu qaban jireen waagii hore.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. تَخَيَّلْ أَنَّكَ تَعِيشُ فِي المَنَاطِقِ الدَّاخِلِيَّةِ، مَا هِيَ المِهَنُ الَّتِي سَتُمَارِسُهَا لِتَأْمِينِ غِذَائِكَ كَمَا فَعَلَ الأَجْدَادُ؟</p><div class="so-hint">Af-Soomaali: Qor labada shaqo ee dadka dhulka gudaha ku nool ay qaban jireen.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. لَوْ كُنْتَ تَعِيشُ قَدِيمًا فِي قَرْيَةٍ بِجِوَارِ البَحْرِ، أَيَّ الأَدَوَاتِ سَتَخْتَارُ؟ (الشَّبَكَةُ وَالقَارِبُ / الفَأْسُ وَالمِحْرَاثُ) وَلِمَاذَا؟</p><div class="so-hint">Af-Soomaali: Dooro qalabka dadka badda ku ag nool adeegsadaan iyo sababta.</div><div class="write-line"></div><div class="write-line"></div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 3: ورقة عمل 3: اتحاد بلادي والخطوات التاريخية</div>  <div class="ws-ref">School Source: ورقة عمل إتحاد بلادي.pdf</div></div>
+<div class="sec-heading">السؤال الأول والثاني: صَحْ أَمْ خَطَأْ وَتَصْنِيفُ الإِنْجَازَاتِ</div>
+<div class="q-item"><p class="q-text">1. ضَعْ (✔) أَوْ (✖): الشَّيْخُ زَايِد بْنُ سُلْطَان آل نَهْيَان أَوَّلُ مَنْ فَكَّرَ فِي الِاتِّحَادِ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Sheekh Zaayid ma wuxuu ahaa qofkii ugu horreeyay ee ku fakaray midowga Imaaraadka?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">2. ضَعْ (✔) أَوْ (✖): اجْتِمَاعُ عَرْقُوبِ السَّدِيرَةِ هُوَ ثَانِي خُطُوَاتِ قِيَامِ الِاتِّحَادِ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Shirkii Arquub Al-Sadiirah ma tallaabadii labaad buu ahaa (mise tii koowaad)?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">3. ضَعْ (✔) أَوْ (✖): الشَّيْخُ مُحَمَّد بْنُ رَاشِد آل مَكْتُوم هُوَ حَاكِمُ دُبَيّ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Sheekh Maxamed bin Raashid waa xaakimka Dubai.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">4. ضَعْ (✔) أَوْ (✖): المَدَارِسُ مِنَ الخِدْمَاتِ الصِّحِّيَّةِ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Iskuulladu ma waxay ka tirsan yihiin adeegyada caafimaadka (mise waxbarashada)?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">5. صَنِّفِ الإِنْجَازَاتِ التَّالِيَةَ (تَعْلِيمِيَّة / صِحِّيَّة / عُمْرَانِيَّة / عَسْكَرِيَّة): بِنَاءُ المَدَارِسِ وَالجَامِعَاتِ - إِنْشَاءُ المُسْتَشْفَيَاتِ - تَعْبِيدُ الطُّرُقِ وَبِنَاءُ الجُسُورِ - تَأْسِيسُ القُوَّاتِ المُسَلَّحَةِ.</p><div class="so-hint">Af-Soomaali: U kala saar afarta guulood: Waxbarasho, Caafimaad, Dhisme/Waddooyin, iyo Ciidan.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="sec-heading">السؤال الثالث والرابع: تَرْتِيبُ خُطُوَاتِ قِيَامِ الِاتِّحَادِ وَأَكْمِلِ الفَرَاغَ</div>
+<div class="q-item"><p class="q-text">1. رَتِّبْ خُطُوَاتِ قِيَامِ الِاتِّحَادِ (1 إِلَى 4): [ قِيَامُ الِاتِّحَادِ  |  اجْتِمَاعُ دُبَيّ الأَوَّلُ  |  اجْتِمَاعُ عَرْقُوبِ السَّدِيرَةِ  |  اجْتِمَاعُ دُبَيّ الثَّانِي ]</p><div class="so-hint">Af-Soomaali: Sida ay u kala horreeyeen u qor 1 ilaa 4 tallaabooyinka midowga Imaaraadka.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. أَكْمِلْ بِـ (عَلَمَ / السِّلَاحِ): «إِذَا كُنْتَ تَعْمَلُ ضَابِطًا فِي القُوَّاتِ المُسَلَّحَةِ لِحِمَايَةِ وَطَنِكَ الغَالِي فَأَنْتَ بِحَاجَةٍ إِلَى ............ كَيْ تَرْفَعَ ............ بِلَادِكَ.»</p><div class="so-hint">Af-Soomaali: Buuxi labada erey ee meelaha bannaan (hubka iyo calanka).</div><div class="write-line"></div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 4: ورقة عمل 4: بوكليت نصف العام (الهوية الوطنية والتراث والمياه)</div>  <div class="ws-ref">School Source: بوكليت نصف العام.pdf + حل بوكليت نصف العام.pdf</div></div>
+<div class="sec-heading">السؤال الأول والثاني: المَفَاهِيمُ التُّرَاثِيَّةُ وَالمِهَنُ القَدِيمَةُ</div>
+<div class="word-bank">Word Bank: السَّنَع  •  الصَّقْلَة  •  التَّرَابُط</div>
+<div class="q-item"><p class="q-text">1. لُعْبَةٌ تُرَاثِيَّةٌ قَدِيمَةٌ كَانَ يَلْعَبُهَا الأَطْفَالُ: ............</p><div class="so-hint">Af-Soomaali: Dooro magaca ciyaar dhaqameedka carruurta (صقلة).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. التَّعَاوُنُ بَيْنَ أَفْرَادِ المُجْتَمَعِ: ............</p><div class="so-hint">Af-Soomaali: Dooro ereyga macnihiisu yahay iskaashiga bulshada (الترابط).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. السُّلُوكُ وَالآدَابُ الحَسَنَةُ الَّتِي نَلْتَزِمُ بِهَا: ............</p><div class="so-hint">Af-Soomaali: Dooro ereyga macnihiisu yahay dhaqanka iyo asluubta wanaagsan (السنع).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">4. ضَعْ (✔) أَوْ (✖): كَانَتِ النِّسَاءُ قَدِيمًا يَصْنَعْنَ التَّلِّي.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Haweenku waagii hore waxay samayn jireen dharka 'Talli'.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">5. ضَعْ (✔) أَوْ (✖): الصَّقْلَةُ مِنَ الأَلْعَابِ الحَدِيثَةِ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — 'Al-Saqlah' ma ciyaar casri ah baa?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">6. ضَعْ (✔) أَوْ (✖): صِنَاعَةُ الخُوصِ مِنَ المِهَنِ الحَدِيثَةِ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Farsamada caleenta timirta (الخوص) ma shaqo casri ah baa?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="q-item"><p class="q-text">7. ضَعْ (✔) أَوْ (✖): الغَوْصُ عَلَى اللُّؤْلُؤِ مِنَ المِهَنِ القَدِيمَةِ.</p><div class="so-hint">Af-Soomaali: Sax ama Qalad — Quusidda luulka waxay ahayd shaqo qadiimi ah.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>✔ True / صَحّ</span></span><span class="opt-chip"><span class="opt-box"></span><span>✖ False / خَطَأ</span></span></div></div>
+<div class="sec-heading">السؤال الثالث والرابع: تَصْنِيفُ أَنْوَاعِ المِيَاهِ وَأَكْمِلِ العِبَارَاتِ</div>
+<div class="word-bank">Word Bank: الفَضَاء  •  عَرْقُوب السَّدِيرَة  •  صِنَاعَة السُّفُن  •  مُحَمَّد بْن رَاشِد  •  المِيَاه</div>
+<div class="q-item"><p class="q-text">1. صَنِّفْ أَنْوَاعَ المِيَاهِ فِي الإِمَارَاتِ إِلَى (مِيَاهٍ سَطْحِيَّةٍ) وَ (مِيَاهٍ جَوْفِيَّةٍ): [البِحَار - الأَنْهَار - الأَوْدِيَة - الآبَار - العُيُون وَاليَنَابِيع]</p><div class="so-hint">Af-Soomaali: U kala saar ilaha biyaha: Biyaha dusha sare (سطحية) iyo Biyaha dhulka hoostiisa (جوفية).</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. أَوَّلُ اجْتِمَاعٍ لِقِيَامِ الِاتِّحَادِ كَانَ فِي مَنْطِقَةِ ............</p><div class="so-hint">Af-Soomaali: Buuxi meesha uu ka dhacay shirkii 1aad ee midowga.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. نَائِبُ رَئِيسِ الدَّوْلَةِ الحَالِي الشَّيْخُ ............</p><div class="so-hint">Af-Soomaali: Buuxi magaca Madaxweyne Ku-xigeenka hadda.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">4. المَكَانُ الَّذِي تُوجَدُ فِيهِ الأَرْضُ وَالشَّمْسُ وَالقَمَرُ ............</p><div class="so-hint">Af-Soomaali: Buuxi halka ay ku yaallaan dhulka, qorraxda iyo dayaxu (Hawada Sare).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">5. مِنَ المِهَنِ القَدِيمَةِ لِلْأَجْدَادِ ............</p><div class="so-hint">Af-Soomaali: Buuxi shaqo qadiimi ah.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">6. أُغْلِقُ صُنْبُورَ المَاءِ لِأُسَاهِمَ فِي تَوْفِيرِ ............</p><div class="so-hint">Af-Soomaali: Buuxi waxa la badbaadiyo marka qasabadda la xidho.</div><div class="write-line"></div></div>
+</div></div>
+
+<div class="page-break rough-notes-page">
+  <div class="rough-notes-header">
+    <div><strong>الدراسات الاجتماعية — المسار (أ)  |  UAE Social Studies A</strong> — Practice &amp; Rough Work</div>
+    <div style="font-size:9.5pt;color:#444;">مساحة للملاحظات والحل الإضافي  •  Term 1</div>
+  </div>
+  <p style="font-size:9.5pt;color:#444;margin:0 0 6pt 0;">
+    (Extra writing sheet kept for clean double-sided printing so the next subject starts on a fresh right-hand odd page.)
+  </p>
+  <div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div>
+</div>
+
+<div class="page-break"><div class="subject-banner">
+  <div class="subject-kicker">SUBJECT 4 OF 8</div>
+  <div class="subject-name">English  |  اللغة الإنجليزية</div>
+  <div class="subject-sub">Term 1 Half-Yearly — All 8 School Worksheets (Reading Comp. 1 &amp; 2, Grateful Gull, Singular/Plural, Countable/Uncountable, Pronouns, Sentence Completion, Revision WS)</div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 1: Worksheet 1: Reading Comprehension 01 (The Wise Bird)</div>  <div class="ws-ref">School Source: READING COMPREHENSION WORKSHEET 01 .pdf</div></div>
+<div class="sec-heading">Read the passage carefully and answer the questions below</div>
+<div class="passage-box"><b>The Wise Bird</b><br>One day, a tired man was resting under a tree when he heard a bird singing sweetly. He was so pleased with the song that the next night he set a trap for it and caught it. “Now that I have caught you,” he cried, “you will always sing to me.” “We birds never sing in a cage,” said the bird. “But let me go free, and I’ll tell you three things which will be of great use to you.” The man set the bird free, and it flew up to a branch of a tree and said: “Never believe a captive’s promise; that’s one thing. Then again: Keep what you have. And the third piece of advice is: Do not feel sad about what is lost forever.” Saying this, the bird flew away happily.</div>
+<div class="q-item"><p class="q-text">1. Why did the man catch the bird?</p><div class="so-hint">Af-Soomaali: Dooro sababta ninku shimbirta u qabtay.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>a) He wanted to eat it.</span></span><span class="opt-chip"><span class="opt-box"></span><span>b) He liked its sweet song and wanted it to sing for him.</span></span><span class="opt-chip"><span class="opt-box"></span><span>c) He wanted to sell it.</span></span><span class="opt-chip"><span class="opt-box"></span><span>d) He was afraid of it.</span></span></div></div>
+<div class="q-item"><p class="q-text">2. How did the bird escape?</p><div class="so-hint">Af-Soomaali: Dooro sidii ay shimbirtu ku baxsaday.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>a) It broke the cage and flew away.</span></span><span class="opt-chip"><span class="opt-box"></span><span>b) It ran away when the man slept.</span></span><span class="opt-chip"><span class="opt-box"></span><span>c) It asked the man to set it free and promised advice.</span></span><span class="opt-chip"><span class="opt-box"></span><span>d) It flew away when the trap opened.</span></span></div></div>
+<div class="q-item"><p class="q-text">3. What was the first thing the bird told the man?</p><div class="so-hint">Af-Soomaali: Dooro waanadii koowaad ee shimbirtu u sheegtay.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>a) Never believe a captive's promise</span></span><span class="opt-chip"><span class="opt-box"></span><span>b) Keep what you have</span></span><span class="opt-chip"><span class="opt-box"></span><span>c) Do not feel sad</span></span><span class="opt-chip"><span class="opt-box"></span><span>d) Always trust everyone</span></span></div></div>
+<div class="q-item"><p class="q-text">4. What did the bird do after giving advice?</p><div class="so-hint">Af-Soomaali: Dooro waxa shimbirtu samaysay markay talada bixisay.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>a) It stayed with the man</span></span><span class="opt-chip"><span class="opt-box"></span><span>b) It flew away happily</span></span><span class="opt-chip"><span class="opt-box"></span><span>c) It went back into the cage</span></span><span class="opt-chip"><span class="opt-box"></span><span>d) It cried</span></span></div></div>
+<div class="q-item"><p class="q-text">5. Where was the man resting when he heard the bird?</p><div class="so-hint">Af-Soomaali: Qor meesha ninku ku nasanayay markuu maqlay shimbirta.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">6. What did the bird say about birds in cages?</p><div class="so-hint">Af-Soomaali: Qor waxay shimbirtu tidhi oo ku saabsan shimbiraha qafiska ku jira.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">7. Why is it important to respect the freedom of animals and birds?</p><div class="so-hint">Af-Soomaali: Qor sababta ay muhiim u tahay in la ixtiraamo xorriyadda xayawaanka iyo shimbiraha.</div><div class="write-line"></div><div class="write-line"></div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 2: Worksheet 2: Lesson 1 — The Grateful Gull (Story Chart)</div>  <div class="ws-ref">School Source: LESSON1 - GRATEFUL GULL WORKSHEET.pdf</div></div>
+<div class="sec-heading">Activity: Read the story 'The Grateful Gull' and complete the story chart</div>
+<div class="q-item"><p class="q-text">1. Who is the story about?</p><div class="so-hint">Af-Soomaali: Qor cidda ay sheekadu ku saabsan tahay.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. What happened first? (To the gull)</p><div class="so-hint">Af-Soomaali: Qor waxa markii hore ku dhacay shimbirta (gull).</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. Who helped whom first?</p><div class="so-hint">Af-Soomaali: Qor cidda markii hore caawisay cidda kale.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">4. What happened next? (With Betty's father)</p><div class="so-hint">Af-Soomaali: Qor waxa xigay ee dhacay markii dambana (aabaha).</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">5. Who helped whom next?</p><div class="so-hint">Af-Soomaali: Qor cidda caawisay aabaha.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">6. Complete the moral: From Betty and her mother we learned __________; from the gull we learned __________.</p><div class="so-hint">Af-Soomaali: Buuxi casharka aan ka barannay Betty/hooyadeed iyo shimbirta.</div><div class="write-line"></div><div class="write-line"></div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 3: Worksheet 3: Common Nouns — Singular and Plural</div>  <div class="ws-ref">School Source: Common Nouns-Singular and Plural-WORKSHEET.pdf</div></div>
+<div class="sec-heading">Write the singular and plural forms in the table below</div>
+<table class="bw-table"><thead><tr><th>No.</th><th>Singular (One)</th><th>Plural (More than one)</th></tr></thead><tbody><tr><td>1.</td><td>a cat</td><td>a) three ______________</td></tr><tr><td>2.</td><td>a ______________ (car)</td><td>b) four ______________</td></tr><tr><td>3.</td><td>a ______________ (book)</td><td>c) many ______________</td></tr><tr><td>4.</td><td>a ______________ (bus)</td><td>d) two ______________</td></tr><tr><td>5.</td><td>a box</td><td>e) three ______________</td></tr><tr><td>6.</td><td>a ______________ (chair)</td><td>f) two ______________</td></tr><tr><td>7.</td><td>a ______________ (tree)</td><td>g) many ______________</td></tr><tr><td>8.</td><td>a ______________ (cup)</td><td>h) three ______________</td></tr></tbody></table>
+<div class="q-item"><p class="q-text">Write the missing singular and plural words for rows 1 to 8 above (remember -es for bus/box):</p><div class="so-hint">Af-Soomaali: Qor kalmada keliga ah (singular) iyo wadarteeda (plural) sadar kasta oo 1 ilaa 8 ah.</div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 4: Worksheet 4: Grammar — Countable and Uncountable Nouns</div>  <div class="ws-ref">School Source: COUNTABLE AND UNCOUNTABLE NOUNS WORKSHEET.pdf</div></div>
+<div class="sec-heading">I. Circle the Correct Word</div>
+<div class="q-item"><p class="q-text">1. I have two ( apple / apples ) in my bag.</p><div class="so-hint">Af-Soomaali: Goobo geli ereyga saxda ah.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>apple</span></span><span class="opt-chip"><span class="opt-box"></span><span>apples</span></span></div></div>
+<div class="q-item"><p class="q-text">2. She drinks ( milk / milks ) every morning.</p><div class="so-hint">Af-Soomaali: Goobo geli ereyga saxda ah.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>milk</span></span><span class="opt-chip"><span class="opt-box"></span><span>milks</span></span></div></div>
+<div class="q-item"><p class="q-text">3. He has three ( pen / pens ) on his desk.</p><div class="so-hint">Af-Soomaali: Goobo geli ereyga saxda ah.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>pen</span></span><span class="opt-chip"><span class="opt-box"></span><span>pens</span></span></div></div>
+<div class="q-item"><p class="q-text">4. There is ( sand / sands ) on the beach.</p><div class="so-hint">Af-Soomaali: Goobo geli ereyga saxda ah.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>sand</span></span><span class="opt-chip"><span class="opt-box"></span><span>sands</span></span></div></div>
+<div class="q-item"><p class="q-text">5. I eat ( rice / rices ) for lunch.</p><div class="so-hint">Af-Soomaali: Goobo geli ereyga saxda ah.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>rice</span></span><span class="opt-chip"><span class="opt-box"></span><span>rices</span></span></div></div>
+<div class="sec-heading">II. Sort the Words Into the Correct Column</div>
+<div class="word-bank">Word Bank: egg  •  juice  •  chair  •  sugar  •  flower  •  water  •  ball  •  air  •  book  •  rice  •  cat  •  milk  •  pen  •  sand  •  apple</div>
+<table class="bw-table"><thead><tr><th>Countable Nouns (✔)</th><th>Uncountable Nouns (✖)</th></tr></thead><tbody><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr></tbody></table>
+<div class="q-item"><p class="q-text">Write each word from the box into the Countable or Uncountable column above:</p><div class="so-hint">Af-Soomaali: U kala saar ereyada sanduuqa ku yaalla kuwa la tirin karo (Countable) iyo kuwa aan la tirin karin (Uncountable).</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="sec-heading">III. Fill in the Blanks &amp; IV. Correct the Mistake</div>
+<div class="word-bank">Word Bank: books  •  water  •  flowers  •  sugar  •  eggs  •  milk  •  balls  •  rice</div>
+<div class="q-item"><p class="q-text">1. I have four __________ in my bag.   |   2. She poured __________ into the glass.</p><div class="so-hint">Af-Soomaali: Ka soo qaado ereyada saxda ah sanduuqa sare oo ku buuxi meelaha bannaan.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. There are three __________ in the garden.   |   4. He added __________ to the tea.</p><div class="so-hint">Af-Soomaali: Ka soo qaado ereyada saxda ah sanduuqa sare oo ku buuxi meelaha bannaan.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">5. I can see two __________ on the table.   |   6. The baby drinks __________ every morning.</p><div class="so-hint">Af-Soomaali: Ka soo qaado ereyada saxda ah sanduuqa sare oo ku buuxi meelaha bannaan.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">7. We kicked the __________ in the playground.   |   8. Mother cooked __________ for dinner.</p><div class="so-hint">Af-Soomaali: Ka soo qaado ereyada saxda ah sanduuqa sare oo ku buuxi meelaha bannaan.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">9. Correct the mistakes: (a) I drink two milks every day.  (b) She has three rices for lunch.  (c) I have one sugars in my tea.</p><div class="so-hint">Af-Soomaali: Sax khaladaadka ku jira saddexdan jumladood oo dib u qor iyagoo sax ah.</div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 5: Worksheet 5: Reading Comprehension 02 (Freddie Frog &amp; Betty Bee)</div>  <div class="ws-ref">School Source: READING -WORKSHEET 2.pdf</div></div>
+<div class="sec-heading">A. Read this passage and answer the questions</div>
+<div class="passage-box">Freddie Frog was very lazy. He hated to jump and swim like the other frogs. At night, when all the frogs met and croaked together, Freddie would shout, “BE QUIET.” During the day, he would sit on his lily pad with his eyes closed and tongue sticking out. If an insect sat on his tongue by mistake, he would swallow it. One day, naughty Betty Bee played a trick on him. She sat on Freddie’s tongue. Sleepy Freddie thought Betty Bee was a big tasty fly and quickly closed his mouth. “AAAAH!” shouted Freddie, as Betty Bee stung him and flew away. Freddie learnt his lesson.</div>
+<div class="q-item"><p class="q-text">1. Complete the last line of the story on your own: He ______________________________.</p><div class="so-hint">Af-Soomaali: Dhammaystir jumladda u dambaysa sheekada adigoo qoraya wuxuu Freddie bartay.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. Why did Freddie shout at the other frogs?</p><div class="so-hint">Af-Soomaali: Qor sababta uu Freddie ugu qayliyay rahyada kale.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. Write what the other frogs in the pond do in a day (unlike lazy Freddie):</p><div class="so-hint">Af-Soomaali: Qor waxa ay rahyada kale sameeyaan maalintii/habeenkii.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">4. Write the opposites of these words from the passage: a. hate × ______  b. quiet × ______  c. big × ______</p><div class="so-hint">Af-Soomaali: Qor liddiga saddexdan erey (hate, quiet, big).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">5. Name 3 animals and the sounds they make (e.g., frogs croak, bees buzz):</p><div class="so-hint">Af-Soomaali: Qor 3 xayawaan iyo codadka ay sameeyaan.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">6. Instead of shouting 'BE QUIET', how can you say the same thing in a nice and gentle way?</p><div class="so-hint">Af-Soomaali: Qor qaab edeb iyo naxariis leh oo lagu dhaho 'Aamus' (tusaale: Fadlan codka hoos u dhig).</div><div class="write-line"></div><div class="write-line"></div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 6: Worksheet 6: Pronouns Worksheet (Subject &amp; Object Pronouns)</div>  <div class="ws-ref">School Source: G 02 PRONOUN WORKSHEET.pdf</div></div>
+<div class="sec-heading">A. Complete the sentences with the correct word from the box</div>
+<div class="word-bank">Word Bank: They  •  You  •  We  •  It  •  She</div>
+<div class="q-item"><p class="q-text">1. Varun and I are out in the park. __________ are playing with friends.</p><div class="so-hint">Af-Soomaali: Ku buuxi magac-u-yaalka saxda ah (annaga).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. Sumi is in Nagpur this week. __________ is visiting her grandparents.</p><div class="so-hint">Af-Soomaali: Ku buuxi magac-u-yaalka saxda ah (iyada).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. Listen carefully, children. __________ must all come to school on Saturday.</p><div class="so-hint">Af-Soomaali: Ku buuxi magac-u-yaalka saxda ah (idinka).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">4. The sun is high in the sky. __________ is shining brightly.</p><div class="so-hint">Af-Soomaali: Ku buuxi magac-u-yaalka saxda ah (shidda/wax).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">5. My parents are in the kitchen. __________ are making dosas.</p><div class="so-hint">Af-Soomaali: Ku buuxi magac-u-yaalka saxda ah (iyaga).</div><div class="write-line"></div></div>
+<div class="sec-heading">B. Choose the correct word to complete each sentence</div>
+<div class="q-item"><p class="q-text">1. I am hurt. Will you take __________ to the hospital? ( I / me )</p><div class="so-hint">Af-Soomaali: Dooro ereyga saxda ah.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>I</span></span><span class="opt-chip"><span class="opt-box"></span><span>me</span></span></div></div>
+<div class="q-item"><p class="q-text">2. Neeta and Sameera need some help. Please help __________. ( them / they )</p><div class="so-hint">Af-Soomaali: Dooro ereyga saxda ah.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>them</span></span><span class="opt-chip"><span class="opt-box"></span><span>they</span></span></div></div>
+<div class="q-item"><p class="q-text">3. Rahul is hungry. I will make __________ a sandwich. ( him / he )</p><div class="so-hint">Af-Soomaali: Dooro ereyga saxda ah.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>him</span></span><span class="opt-chip"><span class="opt-box"></span><span>he</span></span></div></div>
+<div class="q-item"><p class="q-text">4. Our teacher has asked __________ to stay after class today. ( we / us )</p><div class="so-hint">Af-Soomaali: Dooro ereyga saxda ah.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>we</span></span><span class="opt-chip"><span class="opt-box"></span><span>us</span></span></div></div>
+<div class="q-item"><p class="q-text">5. Anika is a new student. We should talk to __________. ( her / she )</p><div class="so-hint">Af-Soomaali: Dooro ereyga saxda ah.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>her</span></span><span class="opt-chip"><span class="opt-box"></span><span>she</span></span></div></div>
+<div class="q-item"><p class="q-text">6. I missed the bus. Will you please take __________ to school? ( I / me )</p><div class="so-hint">Af-Soomaali: Dooro ereyga saxda ah.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>I</span></span><span class="opt-chip"><span class="opt-box"></span><span>me</span></span></div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 7: Worksheet 7: Sentence Completion (My Best Friend)</div>  <div class="ws-ref">School Source: Sentence Completion Worksheet.pdf</div></div>
+<div class="sec-heading">Write about your best friend by completing these sentences</div>
+<div class="q-item"><p class="q-text">1. What is the name of your best friend?  My best friend's name is __________.</p><div class="so-hint">Af-Soomaali: Qor magaca saaxiibkaa ugu dhow.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. Where do you meet your best friend?  I meet my best friend __________.</p><div class="so-hint">Af-Soomaali: Qor meesha aad kula kulanto saaxiibkaa.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. What is your best friend good at?  My best friend is good at __________.</p><div class="so-hint">Af-Soomaali: Qor waxa uu saaxiibkaa ku fiican yahay.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">4. What do you like to do together?  We like to __________.</p><div class="so-hint">Af-Soomaali: Qor waxa aad wada samaysaan.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">5. Why is your best friend special to you?  My best friend is special because __________.</p><div class="so-hint">Af-Soomaali: Qor sababta uu saaxiibkaa muhiim kuugu yahay.</div><div class="write-line"></div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 8: Worksheet 8: Half-Yearly Examination Revision Worksheet (Reading, Grammar, Writing, Literature)</div>  <div class="ws-ref">School Source: G 02 ENG HY REVISION WORKSHEET 2026-27 (2).pdf</div></div>
+<div class="sec-heading">Section A — Reading Comprehension (Meera's Tiny Seed)</div>
+<div class="passage-box">One morning, Meera found a small seed in her garden. She wondered what kind of plant it would become. She dug a little hole in the soil and carefully placed the seed inside. Then, she covered it with soil and gave it some water. Every morning, Meera checked the spot before going to school. For many days, nothing happened. Meera did not give up. She continued to water the soil and made sure the seed received enough sunlight. After a week, a tiny green shoot appeared. Meera was very excited. Soon, the little shoot had become a healthy plant with bright green leaves. Meera smiled proudly and said, “With patience and care, even a tiny seed can grow into something beautiful.”</div>
+<div class="q-item"><p class="q-text">1. Where did Meera find the seed?</p><div class="so-hint">Af-Soomaali: Dooro meesha Meera ka heshay iniinta.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A. in her classroom</span></span><span class="opt-chip"><span class="opt-box"></span><span>B. in her garden</span></span><span class="opt-chip"><span class="opt-box"></span><span>C. near the park</span></span><span class="opt-chip"><span class="opt-box"></span><span>D. on the road</span></span></div></div>
+<div class="q-item"><p class="q-text">2. What did Meera do first after finding the seed?</p><div class="so-hint">Af-Soomaali: Dooro waxa ay Meera marka hore samaysay.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A. She threw it away.</span></span><span class="opt-chip"><span class="opt-box"></span><span>B. She gave it to her friend.</span></span><span class="opt-chip"><span class="opt-box"></span><span>C. She planted it in the soil.</span></span><span class="opt-chip"><span class="opt-box"></span><span>D. She took it to school.</span></span></div></div>
+<div class="q-item"><p class="q-text">3. Why did Meera continue to water the soil?</p><div class="so-hint">Af-Soomaali: Dooro sababta ay waraabinta u sii waday.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A. She wanted the seed to grow.</span></span><span class="opt-chip"><span class="opt-box"></span><span>B. She wanted to make mud.</span></span><span class="opt-chip"><span class="opt-box"></span><span>C. She wanted to clean the garden.</span></span><span class="opt-chip"><span class="opt-box"></span><span>D. She wanted to find another seed.</span></span></div></div>
+<div class="q-item"><p class="q-text">4. What appeared after a week?</p><div class="so-hint">Af-Soomaali: Dooro waxa soo baxay toddobaad ka dib.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A. a flower</span></span><span class="opt-chip"><span class="opt-box"></span><span>B. a fruit</span></span><span class="opt-chip"><span class="opt-box"></span><span>C. a tiny green shoot</span></span><span class="opt-chip"><span class="opt-box"></span><span>D. a large tree</span></span></div></div>
+<div class="q-item"><p class="q-text">5. Which quality does Meera show in the story?</p><div class="so-hint">Af-Soomaali: Dooro dabeecadda wanaagsan ee Meera muujisay (dulqaad).</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A. laziness</span></span><span class="opt-chip"><span class="opt-box"></span><span>B. patience</span></span><span class="opt-chip"><span class="opt-box"></span><span>C. anger</span></span><span class="opt-chip"><span class="opt-box"></span><span>D. carelessness</span></span></div></div>
+<div class="q-item"><p class="q-text">6. What do seeds need to grow?</p><div class="so-hint">Af-Soomaali: Dooro waxa iniintu u baahan tahay si ay u korto.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A. water and sunlight</span></span><span class="opt-chip"><span class="opt-box"></span><span>B. toys and books</span></span><span class="opt-chip"><span class="opt-box"></span><span>C. sand and stones</span></span><span class="opt-chip"><span class="opt-box"></span><span>D. food and clothes</span></span></div></div>
+<div class="q-item"><p class="q-text">7. What happened to the little shoot?</p><div class="so-hint">Af-Soomaali: Dooro waxa ku dhacay geedkii yaraa.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A. It disappeared</span></span><span class="opt-chip"><span class="opt-box"></span><span>B. It became a healthy plant</span></span><span class="opt-chip"><span class="opt-box"></span><span>C. It was taken to school</span></span><span class="opt-chip"><span class="opt-box"></span><span>D. It turned into a flower immediately</span></span></div></div>
+<div class="q-item"><p class="q-text">8. What is the main lesson of the story?</p><div class="so-hint">Af-Soomaali: Dooro casharka ugu weyn ee sheekadan.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A. Plants do not need care</span></span><span class="opt-chip"><span class="opt-box"></span><span>B. We should give up when things take time</span></span><span class="opt-chip"><span class="opt-box"></span><span>C. Patience and care can help things grow</span></span><span class="opt-chip"><span class="opt-box"></span><span>D. Seeds should be kept inside a box</span></span></div></div>
+<div class="q-item"><p class="q-text">9. What did Meera do to help the seed grow?</p><div class="so-hint">Af-Soomaali: Qor waxay Meera samaysay si iniintu u korto.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">10. Why do you think Meera felt proud when she saw the plant?</p><div class="so-hint">Af-Soomaali: Qor sababta ay Meera u faantay markay aragtay geedka.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="sec-heading">Section B — Grammar &amp; Writing (Pronouns, Articles, Countable, Prepositions, School Bag)</div>
+<div class="word-bank">Word Bank: above  •  on  •  in  •  behind  •  under</div>
+<div class="q-item"><p class="q-text">11. Use the correct pronoun: a) Mother gave the pencils to ____ (we/us). b) ____ are reading a story (They/Them). c) Ahmed has a bike; ____ rides it daily (He/Him). d) The cat is sleeping; ____ is on the mat (Me/It).</p><div class="so-hint">Af-Soomaali: Ku buuxi magac-u-yaalka saxda ah afarta meelood ee bannaan.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">12. Complete with a, an, or the: a) He has ___ cat.  b) ___ sun is bright.  c) Riya has ___ umbrella.  d) Father bought ___ new car.</p><div class="so-hint">Af-Soomaali: Ku buuxi (a, an, ama the) afarta meelood.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">13. Which sentence is correct?</p><div class="so-hint">Af-Soomaali: Dooro jumladda naxwe ahaan saxda ah.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A. The flowers are beautiful.</span></span><span class="opt-chip"><span class="opt-box"></span><span>B. The flowers beautiful are.</span></span><span class="opt-chip"><span class="opt-box"></span><span>C. Beautiful the flowers are.</span></span><span class="opt-chip"><span class="opt-box"></span><span>D. The flowers is beautiful.</span></span></div></div>
+<div class="q-item"><p class="q-text">14. Write Countable (C) or Uncountable (U): a) three apples ____  b) some rice ____  c) some water ____  d) some sugar ____</p><div class="so-hint">Af-Soomaali: Ku qor (C) haddii la tirin karo ama (U) haddii aan la tirin karin.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">15. Complete with (above, on, in, behind, under): a) Bird flying ____ the tree. b) Cat ____ the box. c) Apple ____ the box. d) Dog sleeping ____ the table.</p><div class="so-hint">Af-Soomaali: Ku buuxi ereyada booska sheega (above, in, on, under).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">16. Describe your school bag (write 4 sentences about its colour/size, material, what you keep inside, and how you keep it clean):</p><div class="so-hint">Af-Soomaali: Qor 4 jumladood oo ku saabsan shandaddaada dugsiga (midabka, waxa ku jira, iyo sidaad u nadiifiso).</div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="sec-heading">Section C — Literature (Grateful Gull, Fairy, Cuckoo Bird, No One Can See Me)</div>
+<div class="word-bank">Word Bank: brightly  •  whispered  •  curious  •  wings</div>
+<div class="q-item"><p class="q-text">17. What happened to the gull? Why was she unable to fly?</p><div class="so-hint">Af-Soomaali: Qor waxa ku dhacay shimbirta iyo sababta ay u duuli kari wayday.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">18. What does the speaker want to know about the flowers? (If I Could Be a Fairy Now)</p><div class="so-hint">Af-Soomaali: Qor waxa gabayaagu rabo inuu ogaado oo ubaxyadu ka hadlaan.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">19. Complete using the word bank: a) The butterfly opened its ______.  b) The girl ______ secrets to her friend.  c) The sun was shining ______ in the sky.  d) The ______ child checked the box.</p><div class="so-hint">Af-Soomaali: Ka soo qaado ereyada sanduuqa sare oo ku buuxi afarta jumladood.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">20. Poem 'Have You Seen the Cuckoo Bird': "The cuckoo on our champak tree / Is hidden from our sight / Because the leaves are thick and close / But how he sings at night!"  (i) Which two words rhyme?  (ii) How does the speaker know the Cuckoo is there?</p><div class="so-hint">Af-Soomaali: (i) Qor labada erey ee isku qaafiyadda ah (ii) Qor sida uu ku ogaaday in shimbirtu geedka saaran tahay.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">21. Story 'No One Can See Me': In a lovely garden, a small green cricket hopped happily in the green grass, while the mouse was afraid and hiding from a cat.  (a) Where did the cricket live?  (b) Why was the mouse afraid?  (c) Why was the cricket sure no one could find him?</p><div class="so-hint">Af-Soomaali: Qor meesha cricket-ku ku noolaa, sababta jiirku u cabsanayay, iyo sababta cricket-ku u aaminsanaa inaan la arkayn.</div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">22. "Mother will know what to do." — (i) Who said these words?  (ii) What did Mother do?</p><div class="so-hint">Af-Soomaali: Qor qofka hadalkan yidhi iyo waxa hooyadu samaysay.</div><div class="write-line"></div><div class="write-line"></div></div>
+</div></div>
+
+<div class="page-break rough-notes-page">
+  <div class="rough-notes-header">
+    <div><strong>English  |  اللغة الإنجليزية</strong> — Practice &amp; Rough Work</div>
+    <div style="font-size:9.5pt;color:#444;">مساحة للملاحظات والحل الإضافي  •  Term 1</div>
+  </div>
+  <p style="font-size:9.5pt;color:#444;margin:0 0 6pt 0;">
+    (Extra writing sheet kept for clean double-sided printing so the next subject starts on a fresh right-hand odd page.)
+  </p>
+  <div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div>
+</div>
+
+<div class="page-break"><div class="subject-banner">
+  <div class="subject-kicker">SUBJECT 5 OF 8</div>
+  <div class="subject-name">Mathematics  |  الرياضيات</div>
+  <div class="subject-sub">Term 1 Half-Yearly — All 6 School Worksheets &amp; Revision Booklet (Week 1–2, Unit 1 Place Value, Unit 2 Addition, Unit 3 Subtraction, Unit 4 Bigger Numbers)</div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 1: Worksheet 1: Place Value, Face Value, Expanded Form &amp; Comparison (Week 1)</div>  <div class="ws-ref">School Source: Week 1-Worksheet.pdf</div></div>
+<div class="sec-heading">Q1: Fill in the blanks &amp; Q2: Expanded / Standard Form</div>
+<div class="q-item"><p class="q-text">1. a) The place value of 5 in 352 is __________.   b) The face value of 5 in 352 is __________.   c) In 409, the digit 0 is in the __________ place.</p><div class="so-hint">Af-Soomaali: Qor qiimaha booska (place value), qiimaha tirada (face value), iyo booska uu eberku ku jiro.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. Write expanded or standard form:  a) 624 = ____ + ____ + ____   b) 205 = ____ + ____ + ____   c) 700 + 90 + 7 = ____   d) 300 + 0 + 5 = ____</p><div class="so-hint">Af-Soomaali: Kala fidi tirada (boqol + toban + keli) ama isku soo ururi.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. Count and write from 599 to 609:  599, ____, ____, ____, ____, ____, ____, ____, ____, ____, 609</p><div class="so-hint">Af-Soomaali: Ku qor tirooyinka isku xiga ee u dhexeeya 599 ilaa 609.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">4. Compare using ( &lt; , &gt; , = ):  a) 578 [  ] 75   b) 457 [  ] 578   c) 563 [  ] 521   d) 731 [  ] 736   e) 348 [  ] 348</p><div class="so-hint">Af-Soomaali: Isbarbardhig tirooyinka adigoo ku qoraya calaamadaha (&lt; ka yar, &gt; ka weyn, = la mid).</div><div class="write-line"></div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 2: Worksheet 2: Ascending/Descending Order &amp; Forming Numbers (Week 2)</div>  <div class="ws-ref">School Source: Week 2-Worksheet.pdf</div></div>
+<div class="sec-heading">Q1: Ascending &amp; Descending Order and Q2: Greatest &amp; Smallest 3-Digit Numbers</div>
+<table class="bw-table"><thead><tr><th>Order Type</th><th>Numbers Given: 245, 120, 899, 435</th><th>Your Arranged Answer</th></tr></thead><tbody><tr><td>Ascending Order (Smallest → Greatest)</td><td>245, 120, 899, 435</td><td>______ , ______ , ______ , ______</td></tr><tr><td>Descending Order (Greatest → Smallest)</td><td>245, 120, 899, 435</td><td>______ , ______ , ______ , ______</td></tr></tbody></table>
+<div class="q-item"><p class="q-text">1. Write 245, 120, 899, 435 in (a) Ascending order and (b) Descending order in the table above.</p><div class="so-hint">Af-Soomaali: U habee tirooyinka yaryar ilaa weyn (Ascending) iyo weyn ilaa yar (Descending).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. Form the Greatest and Smallest 3-digit numbers using digits:  a) [ 8 ] [ 3 ] [ 6 ] → Greatest: ______  Smallest: ______   b) [ 1 ] [ 9 ] [ 4 ] → Greatest: ______  Smallest: ______</p><div class="so-hint">Af-Soomaali: Ka samee tirooyinka ugu weyn iyo ugu yar ee 3-god ah lambaradan la siiyay.</div><div class="write-line"></div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 3: Worksheet 3: Unit 1 — Place Value &amp; 3-Digit Numbers (Levels 1, 2 &amp; 3)</div>  <div class="ws-ref">School Source: Chapter 1 - WS.pdf</div></div>
+<div class="sec-heading">Level 1 &amp; Level 2 — Concepts, Expanded Form &amp; Ordering</div>
+<div class="q-item"><p class="q-text">1. Fill in the blanks:  a) The position of a digit in a number is called its __________.  b) The face value of a digit is always the __________.  c) In 345, 3 is in the __________ place.  d) The smallest 3-digit number is __________.</p><div class="so-hint">Af-Soomaali: Buuxi meelaha bannaan (place value, tirada lafteeda, hundreds, iyo 100).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. Level-2:  a) Place value of 7 in 176 = ______.   b) 600 + 40 + 2 = ______.   c) 624 = ___ hundreds + ___ tens + ___ ones.   d) 205 = ___ hundreds + ___ tens + ___ ones.</p><div class="so-hint">Af-Soomaali: Buuxi qiimaha booska iyo foomka la fidiyay.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. Arrange (a) 167, 176, 166, 177 and (b) 548, 584, 488, 485 in Ascending and Descending order:</p><div class="so-hint">Af-Soomaali: U habee labada kooxood midba yaryar-ilaa-weyn iyo weyn-ilaa-yar.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="sec-heading">Level 3, HOTS &amp; ASSET — Challenge Problems</div>
+<div class="q-item"><p class="q-text">4. a) The number with 5 hundreds, 0 tens and 8 ones is ______.  b) Digit 6 in 462 has place value ______, which is ______ times its face value.  c) Difference between greatest and smallest 3-digit numbers (999 − 100) = ______.</p><div class="so-hint">Af-Soomaali: Xisaabi saddexdan su'aalood ee xirfadda sare.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">5. Write number names:  a) 257 = ____________   b) 698 = ____________   c) 901 = ____________   d) 118 = ____________</p><div class="so-hint">Af-Soomaali: Qor magacyada tirooyinkan oo erayo Ingiriisi ah.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">6. HOTS: a) Next 5 odd numbers: 157, 159, ____, ____, ____, ____, ____.   b) Next 5 even numbers: 574, 576, ____, ____, ____, ____, ____.</p><div class="so-hint">Af-Soomaali: Qor 5 tiro oo kisi ah (odd) iyo 5 tiro oo lammaane ah (even) oo ku xiga.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">7. ASSET List [1. Tiger, 2. Elephant, 3. Giraffe, 4. Lion, 5. Zebra]:  a) 3rd animal: ______  b) 1st animal: ______  c) 5th animal: ______  d) 2nd animal: ______</p><div class="so-hint">Af-Soomaali: Ka eeg liiska xoolaha oo qor xayawaanka ku jira boosaska la weydiiyay.</div><div class="write-line"></div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 4: Worksheet 4: Addition Worksheet (Week 5)</div>  <div class="ws-ref">School Source: Addition worksheet-1 (2).pdf</div></div>
+<div class="sec-heading">Fill in the blanks &amp; Vertical Addition</div>
+<table class="bw-table"><thead><tr><th>(a)  T  |  O</th><th>(b)  T  |  O</th></tr></thead><tbody><tr><td>4  |  2</td><td>5  |  2</td></tr><tr><td>+ 1  |  6</td><td>+ 2  |  4</td></tr><tr><td>___ | ___</td><td>___ | ___</td></tr></tbody></table>
+<div class="q-item"><p class="q-text">1. 24 ones = ______ tens + ______ ones.</p><div class="so-hint">Af-Soomaali: U qaybi 24 tobanley (tens) iyo keli (ones).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. 50 + 30 = ______ + 20</p><div class="so-hint">Af-Soomaali: Hel tirada maqan ee labada dhinac isku mid ka dhigaysa (50+30=80).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. 99 + ______ = 100   |   4. 55 + 0 = ______</p><div class="so-hint">Af-Soomaali: Buuxi tirada 99 ka dhigta 100 iyo natiijada 55 + 0.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">5. Add vertically in the table above:  a) 42 + 16 = ______   b) 52 + 24 = ______</p><div class="so-hint">Af-Soomaali: Isku dar laba-godleyga kor ku qoran (keli-keli, toban-toban).</div><div class="write-line"></div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 5: Worksheet 5: Unit 3 — Subtraction Worksheet (Levels 1, 2, 3 &amp; HOTS)</div>  <div class="ws-ref">School Source: Ch 3 Subtraction_ WORKSHEET (1) (3).pdf</div></div>
+<div class="sec-heading">Level 1 &amp; Level 2 — Properties &amp; Subtraction (with/without regrouping)</div>
+<table class="bw-table"><thead><tr><th>L1 (a) 64 − 34</th><th>L1 (b) 76 − 31</th><th>L1 (c) 89 − 46</th><th>L2 (a) 72 − 39</th><th>L2 (b) 90 − 47</th><th>L2 (c) 41 − 26</th></tr></thead><tbody><tr><td>Ans: _____</td><td>Ans: _____</td><td>Ans: _____</td><td>Ans: _____</td><td>Ans: _____</td><td>Ans: _____</td></tr></tbody></table>
+<div class="q-item"><p class="q-text">1. Level 1 Blanks:  a) 100 − 1 = ______   b) 38 − 38 = ______   c) Subtracting 0 from any number gives the __________.</p><div class="so-hint">Af-Soomaali: Buuxi kala-goynta iyo sharciga eberka (same number).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. Level 2 Blanks:  a) ______ − 5 = 25   b) The answer in subtraction is called the __________.  c) Subtracting 1 from any number gives the __________.</p><div class="so-hint">Af-Soomaali: Hel tirada laga jaray 5, magaca jawaabta kala-goynta (difference), iyo tirada ka horreysa (predecessor).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. Solve the 6 vertical subtraction sums in the table above:</p><div class="so-hint">Af-Soomaali: Xisaabi lixda kala-goynood ee shaxda sare ku yaalla.</div><div class="write-line"></div></div>
+<div class="sec-heading">Level 3 &amp; HOTS — Word Problems</div>
+<div class="q-item"><p class="q-text">4. In a cricket match, Sunil scored 54 runs and Vikas scored 76 runs. What is the difference in the runs scored by these two?</p><div class="so-hint">Af-Soomaali: Ka jar 54 tirada 76 si aad u hesho farqiga u dhexeeya.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">5. 46 birds were sitting on a tree. If 18 of them flew away, how many birds are left on the tree?</p><div class="so-hint">Af-Soomaali: Ka jar 18 shimbir tiradii guud ee 46.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">6. HOTS: There are 95 chocolates in a box. Zoya takes 5; Omar takes 10; John takes 13; Shiva adds 28 in the box. How many chocolates are there now?</p><div class="so-hint">Af-Soomaali: Ka jar inta la qaatay (5 + 10 + 13) ka dibna ku dar 28.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">7. HOTS: Which subtraction gives 42 as the answer?</p><div class="so-hint">Af-Soomaali: Dooro xisaabta natiijadeedu tahay 42.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>a) 90 − 52</span></span><span class="opt-chip"><span class="opt-box"></span><span>b) 90 − 48</span></span><span class="opt-chip"><span class="opt-box"></span><span>c) 90 − 42</span></span><span class="opt-chip"><span class="opt-box"></span><span>d) 90 − 28</span></span></div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 6: Worksheet 6: Half-Yearly Math Revision Booklet (Units 1–4 Complete)</div>  <div class="ws-ref">School Source: G2 Math-Revision booklet CH (1-4).pdf</div></div>
+<div class="sec-heading">Unit 1 — Place Value &amp; Comparison Revision</div>
+<div class="q-item"><p class="q-text">1. Write in expanded form: A) 246 = __________   B) 583 = __________   C) 701 = __________</p><div class="so-hint">Af-Soomaali: Kala fidi saddexdan tiro (tusaale: 200 + 40 + 6).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. What comes after 678? ____   Before 720? ____   Between 34 and 36? ____</p><div class="so-hint">Af-Soomaali: Qor tirada xigta, ta ka horreysa, iyo ta u dhexaysa.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. Compare using &gt;, &lt; or = :  272 [ ] 281  |  620 [ ] 719  |  899 [ ] 900  |  385 [ ] 198</p><div class="so-hint">Af-Soomaali: Isbarbardhig adigoo gelinaya (&lt;, &gt;, ama =).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">4. Four shops sold 315, 351, 513 and 531 toys. Sara says 315 is the greatest because it has 3 digits. Is she correct? Arrange Ascending &amp; Descending.</p><div class="so-hint">Af-Soomaali: Sheeg haddii Saara sax tahay oo u habee kor-u-socod iyo hoos-u-socod.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">5. HOTS: I am a 3-digit number. My hundreds digit is 5, tens digit is 2, ones digit is 8. Who am I?</p><div class="so-hint">Af-Soomaali: Qor tirada 3-god ah ee leh 5 boqol, 2 toban, iyo 8 keli.</div><div class="write-line"></div></div>
+<div class="sec-heading">Unit 2 &amp; Unit 3 — Addition &amp; Subtraction Revision</div>
+<div class="q-item"><p class="q-text">6. Missing numbers: 1) 25 + ___ = 40   2) ___ + 15 = 35   3) 41 + ___ = 61   4) ___ + 24 = 54</p><div class="so-hint">Af-Soomaali: Hel tirooyinka ka maqan isku-darka.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">7. Solve vertically:  10 + 67 = ____   |   13 + 53 = ____   |   2 + 93 = ____   |   58 − 27 = ____   |   87 − 49 = ____</p><div class="so-hint">Af-Soomaali: Xisaabi shantan isku-dar iyo kala-goyn.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">8. Find the mistake: Sara solved 68 + 27 = 85. What is the correct answer and what mistake did she make?</p><div class="so-hint">Af-Soomaali: Qor jawaabta saxda ah ee 68 + 27 iyo khaladkii Saara samaysay.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">9. Word problems: (a) A library received 45 storybooks and 26 activity books. Total = ____  (b) 75 students in school, 39 went on a trip. Students left = ____</p><div class="so-hint">Af-Soomaali: Xisaabi (a) isku-darka buugaagta iyo (b) inta arday ee iskuulka ku hadhay.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">10. Section E: Rahul wrote 63 − 45 = 28. Is he correct? Write the correct answer and explain his mistake.</p><div class="so-hint">Af-Soomaali: Sax khaladka Rahul oo qor jawaabta saxda ah iyo sababta.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="sec-heading">Unit 4 — Addition &amp; Subtraction of Bigger 3-Digit Numbers</div>
+<div class="q-item"><p class="q-text">11. Quick MCQs: a) 125 + 214 = ___ (329/339/349)  b) Difference between 486 and 253 = ___ (223/233/243)  c) 456 ___ 123 = 333 (+ / −)  d) 425 + ___ = 678 (243/253/263)</p><div class="so-hint">Af-Soomaali: Dooro ama qor jawaabaha saxda ah ee afarta xisaabood.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">12. Mental &amp; Vertical: a) 200 + 300 = ____  b) 650 − 200 = ____  c) 325 + ____ = 400  d) 356 + 243 = ____  e) 695 − 352 = ____</p><div class="so-hint">Af-Soomaali: Xisaabi shantan isku-dar iyo kala-goyn.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">13. A school library has 245 storybooks and 179 science books. How many books altogether?</p><div class="so-hint">Af-Soomaali: Isku dar 245 iyo 179 si aad u hesho tirada guud.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">14. A shop had 625 pencils. It sold 287 pencils. How many pencils are left?</p><div class="so-hint">Af-Soomaali: Ka jar 287 qalin tiradii ahayd 625.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">15. Ali says 345 + 216 = 551. Riya says 345 + 216 = 561. Who is correct? Explain.</p><div class="so-hint">Af-Soomaali: Sheeg qofka saxda ah (Cali ama Riya) oo caddee sababta.</div><div class="write-line"></div><div class="write-line"></div></div>
+</div></div>
+<div class="page-break"><div class="subject-banner">
+  <div class="subject-kicker">SUBJECT 6 OF 8</div>
+  <div class="subject-name">Science  |  العلوم</div>
+  <div class="subject-sub">Term 1 Half-Yearly — All 5 School Worksheets (Ch. 1 Plants Around Us, Ch. 2 Plants Useful for Us, Ch. 6 Food, Ch. 3 Wild Animals, Half-Yearly Revision WS)</div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 1: Worksheet 1: Chapter 1 — Plants Around Us (incl. Sara's Pictograph)</div>  <div class="ws-ref">School Source: CH-1-WORKSHEET.pdf</div></div>
+<div class="sec-heading">Level 1 — MCQ &amp; Matching Plant Descriptions</div>
+<table class="bw-table"><thead><tr><th>S.No.</th><th>Plant Type</th><th>Descriptions to Match</th></tr></thead><tbody><tr><td>1.</td><td>Shrubs</td><td>A. Small and weak plants with soft green stems.</td></tr><tr><td>2.</td><td>Herbs</td><td>B. Big and tall plants with a woody trunk.</td></tr><tr><td>3.</td><td>Trees</td><td>C. Plants with thorns like a cactus.</td></tr><tr><td>4.</td><td>Thorny Plants</td><td>D. Small plants with woody stems and many branches.</td></tr></tbody></table>
+<div class="q-item"><p class="q-text">1. Which type of plants have a hard and woody stem called a trunk?</p><div class="so-hint">Af-Soomaali: Dooro dhirta leh jirridda adag ee loo yaqaan trunk.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A) Shrubs</span></span><span class="opt-chip"><span class="opt-box"></span><span>B) Herbs</span></span><span class="opt-chip"><span class="opt-box"></span><span>C) Trees</span></span><span class="opt-chip"><span class="opt-box"></span><span>D) Climbers</span></span></div></div>
+<div class="q-item"><p class="q-text">2. Which of these plants needs the support of a wall or stick to grow straight?</p><div class="so-hint">Af-Soomaali: Dooro geedka u baahan derbi ama ul uu ku tiirsado si uu kor ugu baxo.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A) Tree</span></span><span class="opt-chip"><span class="opt-box"></span><span>B) Climber</span></span><span class="opt-chip"><span class="opt-box"></span><span>C) Herb</span></span><span class="opt-chip"><span class="opt-box"></span><span>D) Creeper</span></span></div></div>
+<div class="q-item"><p class="q-text">3. Plants that grow along the ground, like pumpkin, are called:</p><div class="so-hint">Af-Soomaali: Dooro dhirta dhulka ku fida sida bocorka.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A) Aquatic plants</span></span><span class="opt-chip"><span class="opt-box"></span><span>B) Shrubs</span></span><span class="opt-chip"><span class="opt-box"></span><span>C) Creepers</span></span><span class="opt-chip"><span class="opt-box"></span><span>D) Trees</span></span></div></div>
+<div class="q-item"><p class="q-text">4. Where would you typically find an aquatic plant like the Lotus?</p><div class="so-hint">Af-Soomaali: Dooro halka laga helo dhirta biyaha ku baxda sida Lotus.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A) In a desert</span></span><span class="opt-chip"><span class="opt-box"></span><span>B) On a mountain</span></span><span class="opt-chip"><span class="opt-box"></span><span>C) In water</span></span><span class="opt-chip"><span class="opt-box"></span><span>D) In a forest</span></span></div></div>
+<div class="q-item"><p class="q-text">5. Match Plant Type (1–4) with its correct Description (A–D) from the table above:</p><div class="so-hint">Af-Soomaali: Isku beeg nooca geedka iyo sifadiisa shaxda sare.</div><div class="write-line"></div></div>
+<div class="sec-heading">Level 2 (Bar Chart) &amp; Level 3 — Observe Sara's Plant Growth Chart</div>
+<div class="svg-wrap">
+<svg viewBox="0 0 420 175" width="380" xmlns="http://www.w3.org/2000/svg" style="border:1pt solid #444;background:#fff;margin:4pt 0;">
+  <text x="210" y="16" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#000">Sara's Plant Growth Over Days (Height in cm)</text>
+  <!-- Y axis grid -->
+  <line x1="55" y1="30" x2="55" y2="145" stroke="#111" stroke-width="1.2"/>
+  <line x1="55" y1="145" x2="395" y2="145" stroke="#111" stroke-width="1.2"/>
+  <text x="18" y="92" text-anchor="middle" font-size="9.5" transform="rotate(-90 18 92)" fill="#111">Height in cm</text>
+  <!-- Grid lines & labels: 0..7 -> y = 145 - val*15 -->
+  <line x1="55" y1="130" x2="395" y2="130" stroke="#ccc" stroke-width="0.7"/><text x="48" y="133" text-anchor="end" font-size="8.5">1</text>
+  <line x1="55" y1="115" x2="395" y2="115" stroke="#ccc" stroke-width="0.7"/><text x="48" y="118" text-anchor="end" font-size="8.5">2</text>
+  <line x1="55" y1="100" x2="395" y2="100" stroke="#ccc" stroke-width="0.7"/><text x="48" y="103" text-anchor="end" font-size="8.5">3</text>
+  <line x1="55" y1="85" x2="395" y2="85" stroke="#ccc" stroke-width="0.7"/><text x="48" y="88" text-anchor="end" font-size="8.5">4</text>
+  <line x1="55" y1="70" x2="395" y2="70" stroke="#ccc" stroke-width="0.7"/><text x="48" y="73" text-anchor="end" font-size="8.5">5</text>
+  <line x1="55" y1="55" x2="395" y2="55" stroke="#ccc" stroke-width="0.7"/><text x="48" y="58" text-anchor="end" font-size="8.5">6</text>
+  <line x1="55" y1="40" x2="395" y2="40" stroke="#ccc" stroke-width="0.7"/><text x="48" y="43" text-anchor="end" font-size="8.5">7</text>
+  <text x="48" y="148" text-anchor="end" font-size="8.5">0</text>
+  <!-- Bars: Day 1 = 0 cm, Day 2 = 2 cm, Day 3 = 4 cm, Day 4 = 6 cm, Day 5 = ? -->
+  <text x="90" y="159" text-anchor="middle" font-size="9">Day 1</text>
+  <rect x="142" y="115" width="26" height="30" fill="#d9d9d9" stroke="#111" stroke-width="1"/>
+  <text x="155" y="159" text-anchor="middle" font-size="9">Day 2</text>
+  <rect x="208" y="85" width="26" height="60" fill="#b8b8b8" stroke="#111" stroke-width="1"/>
+  <text x="221" y="159" text-anchor="middle" font-size="9">Day 3</text>
+  <rect x="274" y="55" width="26" height="90" fill="#8c8c8c" stroke="#111" stroke-width="1"/>
+  <text x="287" y="159" text-anchor="middle" font-size="9">Day 4</text>
+  <text x="353" y="159" text-anchor="middle" font-size="9">Day 5 (?)</text>
+</svg>
+</div>
+<div class="q-item"><p class="q-text">6. Look at Sara's chart: a) On which day was the plant tallest?  b) What was the height on Day 4?  c) On which day was it 2 cm?  d) Predict height on Day 5.</p><div class="so-hint">Af-Soomaali: Ka eeg jaantuska Saara oo ka jawaab afarta su'aalood (maalinta ugu dheer, dhererka Day 4, Day 2, iyo saadaasha Day 5).</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">7. Did the plant grow the same amount each day? How can you tell?</p><div class="so-hint">Af-Soomaali: Qor haddii geedku maalin walba isku si u korayay iyo sidaad ku ogaatay.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">8. Level 3: a) Why are some plants called 'seasonal plants'? Give an example.  b) Preeti collected a pea plant for her 'Climbers' homework. Did she choose correctly? Why?</p><div class="so-hint">Af-Soomaali: (a) Sharax dhirta xilliga ah (b) Sheeg haddii Preeti ku saxsanayd geedka digirta (Climber).</div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 2: Worksheet 2: Chapter 2 — Plants Are Useful for Us</div>  <div class="ws-ref">School Source: WORKSHEET -Ch-2 Plants are Useful for Us.pdf</div></div>
+<div class="sec-heading">Level 1 — Multiple Choice Questions</div>
+<div class="q-item"><p class="q-text">1. Why is turmeric applied to a small cut on the skin?</p><div class="so-hint">Af-Soomaali: Dooro sababta huruudda loo mariyo nabarka yar.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A. To add color</span></span><span class="opt-chip"><span class="opt-box"></span><span>B. To help prevent infection</span></span><span class="opt-chip"><span class="opt-box"></span><span>C. To make it disappear</span></span><span class="opt-chip"><span class="opt-box"></span><span>D. To make it smell nice</span></span></div></div>
+<div class="q-item"><p class="q-text">2. Why is black pepper added to food?</p><div class="so-hint">Af-Soomaali: Dooro sababta filfisha madow cuntada loogu daro.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A. For decoration</span></span><span class="opt-chip"><span class="opt-box"></span><span>B. To make it hard</span></span><span class="opt-chip"><span class="opt-box"></span><span>C. For flavor and health</span></span><span class="opt-chip"><span class="opt-box"></span><span>D. To make it sweet</span></span></div></div>
+<div class="q-item"><p class="q-text">3. If trees in a park are cut down, what happens to the birds?</p><div class="so-hint">Af-Soomaali: Dooro waxa shimbiraha ku dhaca haddii geedaha la jaro.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A. No place for nests</span></span><span class="opt-chip"><span class="opt-box"></span><span>B. Sleep on ground</span></span><span class="opt-chip"><span class="opt-box"></span><span>C. Eat more food</span></span><span class="opt-chip"><span class="opt-box"></span><span>D. Grow bigger wings</span></span></div></div>
+<div class="q-item"><p class="q-text">4. Paper mostly comes from which part of a plant?</p><div class="so-hint">Af-Soomaali: Dooro qaybta geedka ee waraaqda laga sameeyo.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A. Root</span></span><span class="opt-chip"><span class="opt-box"></span><span>B. Flower</span></span><span class="opt-chip"><span class="opt-box"></span><span>C. Wood (trunk)</span></span><span class="opt-chip"><span class="opt-box"></span><span>D. Fruit</span></span></div></div>
+<div class="q-item"><p class="q-text">5. Which tree gives natural gum to make glue?</p><div class="so-hint">Af-Soomaali: Dooro geedka bixiya xabagta dabiiciga ah.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A. Acacia tree</span></span><span class="opt-chip"><span class="opt-box"></span><span>B. Banana tree</span></span><span class="opt-chip"><span class="opt-box"></span><span>C. Coconut tree</span></span><span class="opt-chip"><span class="opt-box"></span><span>D. Mango tree</span></span></div></div>
+<div class="sec-heading">Level 2 &amp; Level 3 — Matching, Fill in Blanks &amp; Reading</div>
+<table class="bw-table"><thead><tr><th>Column A</th><th>Column B</th></tr></thead><tbody><tr><td>a) We eat this stem to get energy</td><td>1) Sunflower</td></tr><tr><td>b) A fruit that is also used as a vegetable</td><td>2) Cauliflower</td></tr><tr><td>c) This leafy vegetable is rich in iron</td><td>3) Potato</td></tr><tr><td>d) We eat the flower of this plant</td><td>4) Spinach</td></tr><tr><td>e) This seed is used to make oil</td><td>5) Tomato</td></tr></tbody></table>
+<div class="q-item"><p class="q-text">6. Match Column A (a–e) with Column B (1–5) from the table above:</p><div class="so-hint">Af-Soomaali: Isku beeg tiirka A iyo tiirka B.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">7. Fill in the blanks: a) Plants give us ________ to breathe.  b) We eat the ________ of potato and ginger.  c) Perfumes are made from ________.  d) We eat the ________ of cauliflower.  e) Rice and wheat are ________.</p><div class="so-hint">Af-Soomaali: Buuxi meelaha bannaan (oxygen, stems, flowers, flowers, grains/cereals).</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">8. Level 3: a) Name two spices used in the UAE.  b) Why do people use neem leaves?  c) How can we protect plants?</p><div class="so-hint">Af-Soomaali: Qor laba xawaash oo Imaaraadka laga isticmaalo, faa'iidada caleenta neem, iyo sida dhirta loo ilaaliyo.</div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 3: Worksheet 3: Chapter 6 — Food &amp; Healthy Habits</div>  <div class="ws-ref">School Source: WORKSHEET- chapter 6- FOOD-.pdf</div></div>
+<div class="sec-heading">Level 1 — MCQ, Level 2 — Blanks &amp; Matching, Level 3 — Comprehension</div>
+<div class="q-item"><p class="q-text">1. Which of these foods gives us the energy to run and play?</p><div class="so-hint">Af-Soomaali: Dooro cuntada tamarta bixisa ee aad ku ordo kuna ciyaarto.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A. Spinach</span></span><span class="opt-chip"><span class="opt-box"></span><span>B. Rice and Potato</span></span><span class="opt-chip"><span class="opt-box"></span><span>C. Water</span></span><span class="opt-chip"><span class="opt-box"></span><span>D. Salt</span></span></div></div>
+<div class="q-item"><p class="q-text">2. Protective foods are important because they:</p><div class="so-hint">Af-Soomaali: Dooro sababta cuntooyinka difaaca jidhku muhiim u yihiin.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A. Make us sleep</span></span><span class="opt-chip"><span class="opt-box"></span><span>B. Help our body fight diseases</span></span><span class="opt-chip"><span class="opt-box"></span><span>C. Make food sour</span></span><span class="opt-chip"><span class="opt-box"></span><span>D. Only for decoration</span></span></div></div>
+<div class="q-item"><p class="q-text">3. To grow taller and build strong muscles, a child should eat:</p><div class="so-hint">Af-Soomaali: Dooro cuntada jidhka dhista ee korriinka iyo muruqyada u fiican.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A. Clear candy</span></span><span class="opt-chip"><span class="opt-box"></span><span>B. Butter and oil</span></span><span class="opt-chip"><span class="opt-box"></span><span>C. Eggs, milk, and pulses</span></span><span class="opt-chip"><span class="opt-box"></span><span>D. Soda</span></span></div></div>
+<div class="q-item"><p class="q-text">4. A 'Balanced Diet' is a meal that contains:</p><div class="so-hint">Af-Soomaali: Dooro macnaha 'Balanced Diet' (cunto dheellitiran).</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A. Only chocolate</span></span><span class="opt-chip"><span class="opt-box"></span><span>B. The right amount of all food groups</span></span><span class="opt-chip"><span class="opt-box"></span><span>C. Water and bread</span></span><span class="opt-chip"><span class="opt-box"></span><span>D. Fruit</span></span></div></div>
+<div class="q-item"><p class="q-text">5. Which of these is a healthy food habit?</p><div class="so-hint">Af-Soomaali: Dooro caadada caafimaadka leh ee cuntada.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A. Eating very fast</span></span><span class="opt-chip"><span class="opt-box"></span><span>B. Washing hands before eating</span></span><span class="opt-chip"><span class="opt-box"></span><span>C. Eating uncovered food</span></span><span class="opt-chip"><span class="opt-box"></span><span>D. Skipping breakfast</span></span></div></div>
+<div class="q-item"><p class="q-text">6. Fill in the blanks: a) Bread and rice give us ______ to work.  b) ______ foods like pulses help our body grow.  c) A ______ diet has all food types.  d) We should ______ our food well.  e) ______ and minerals are in protective foods.</p><div class="so-hint">Af-Soomaali: Buuxi meelaha bannaan (energy, body-building, balanced, chew, vitamins).</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">7. Match: a) Energy-giving food (___)  b) Body-building food (___)  c) Protective food (___)  d) Healthy habit (___) — [1. Milk &amp; Meat, 2. Fruits &amp; Veg, 3. Wheat &amp; Sugar, 4. Drink 8 glasses water]</p><div class="so-hint">Af-Soomaali: Isku beeg qaybaha cuntada iyo tusaalahooda.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">8. Level 3: a) Name two healthy foods commonly eaten in the UAE.  b) Why is a balanced diet important?  c) List two healthy food habits.</p><div class="so-hint">Af-Soomaali: Qor laba cunto oo caafimaad leh oo Imaaraadka laga cuno, sababta cunto dheellitiran loogu baahan yahay, iyo laba caado oo wanaagsan.</div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 4: Worksheet 4: Chapter 3 — Wild Animals (Levels 1, 2 &amp; 3)</div>  <div class="ws-ref">School Source: CH-3 Wild Animals Worksheet.pdf</div></div>
+<div class="sec-heading">Level 1, Level 2 &amp; Level 3 — Habitats, Feeding Habits &amp; Passage</div>
+<div class="q-item"><p class="q-text">1. Where does a lion usually live?</p><div class="so-hint">Af-Soomaali: Dooro halka uu libaaxu ku nool yahay.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A. In a nest</span></span><span class="opt-chip"><span class="opt-box"></span><span>B. In a burrow</span></span><span class="opt-chip"><span class="opt-box"></span><span>C. In a den</span></span><span class="opt-chip"><span class="opt-box"></span><span>D. On a tree</span></span></div></div>
+<div class="q-item"><p class="q-text">2. Animals that eat grass, leaves, and green plants are called:</p><div class="so-hint">Af-Soomaali: Dooro magaca xoolaha cuna dhirta oo keliya.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A. Carnivores</span></span><span class="opt-chip"><span class="opt-box"></span><span>B. Herbivores</span></span><span class="opt-chip"><span class="opt-box"></span><span>C. Omnivores</span></span><span class="opt-chip"><span class="opt-box"></span><span>D. Scavengers</span></span></div></div>
+<div class="q-item"><p class="q-text">3. Why is cutting down many trees harmful to wild animals?</p><div class="so-hint">Af-Soomaali: Dooro dhibaatada ay dhir-jariddu u geysato xayawaanka duurjoogta ah.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A. Animals may lose their homes</span></span><span class="opt-chip"><span class="opt-box"></span><span>B. Animals become bigger</span></span><span class="opt-chip"><span class="opt-box"></span><span>C. Animals stop sleeping</span></span><span class="opt-chip"><span class="opt-box"></span><span>D. Animals can fly</span></span></div></div>
+<div class="q-item"><p class="q-text">4. Why are vultures and hyenas important in the jungle?</p><div class="so-hint">Af-Soomaali: Dooro muhiimadda dhurwaaga iyo haadda bakhtiga cuna.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A. Build nests</span></span><span class="opt-chip"><span class="opt-box"></span><span>B. Eat dead animals and keep jungle clean</span></span><span class="opt-chip"><span class="opt-box"></span><span>C. Protect trees</span></span><span class="opt-chip"><span class="opt-box"></span><span>D. Climb trees</span></span></div></div>
+<div class="q-item"><p class="q-text">5. Why do rabbits live in burrows?</p><div class="so-hint">Af-Soomaali: Dooro sababta bakayluhu godadka hoose ugu noolaado.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>A. To fly</span></span><span class="opt-chip"><span class="opt-box"></span><span>B. To protect themselves from enemies</span></span><span class="opt-chip"><span class="opt-box"></span><span>C. To catch fish</span></span><span class="opt-chip"><span class="opt-box"></span><span>D. To climb trees</span></span></div></div>
+<div class="q-item"><p class="q-text">6. Fill in the blanks: a) Birds build ______ to lay eggs.  b) Monkeys and squirrels live on ______.  c) Bears find cosy ______ to live in.  d) Animals that eat both plants and animals are called ______.</p><div class="so-hint">Af-Soomaali: Buuxi guryaha xoolaha iyo ereyga omnivores.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">7. Passage (Sara &amp; Omar at Zoo — Deer eating grass, Lion in den): a) Where was the lion resting?  b) Why are deer called herbivores?  c) Why should we protect forests?</p><div class="so-hint">Af-Soomaali: Ka jawaab saddexda su'aalood ee booqashada beerta xayawaanka.</div><div class="write-line"></div><div class="write-line"></div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 5: Worksheet 5: Half-Yearly Revision Worksheet (Chapters 2, 3 &amp; 6)</div>  <div class="ws-ref">School Source: G02_RW_HYE_2026-27.pdf</div></div>
+<div class="sec-heading">Sections A, B &amp; C — Quick Recall, Definitions &amp; Reading</div>
+<div class="q-item"><p class="q-text">1. MCQ Quick Check: a) Body-building food: (Rice / Egg / Butter / Orange)  b) Edible leaf: Spinach is a (Root / Leaf / Stem)  c) Omnivore: (Lion / Zebra / Bear)  d) Healthy habit: (Eating uncovered food / Washing hands before meals)</p><div class="so-hint">Af-Soomaali: Dooro afarta jawaabood ee saxda ah.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. Match: A. Tulsi (___)  B. Neem (___)  C. Pepper (___)  D. Rice (___)  [a. Skin problems, b. Energy-giving food, c. Cough &amp; cold, d. Spice]</p><div class="so-hint">Af-Soomaali: Isku beeg geedka/cuntada iyo faa'iidadiisa.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. Define: a) Animals eating both plants and animals = ______.  b) Food that fights diseases = ______.  c) Sugar cane gives ______, Sunflower gives ______.</p><div class="so-hint">Af-Soomaali: Qor magacyada saxda ah.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">4. Reading (Sara eats fruits, vegetables, rice, eggs, milk; avoids chips/sweets): a) Write one healthy food from Sara's diet.  b) Write one healthy habit.  c) Why avoid too much junk food?</p><div class="so-hint">Af-Soomaali: Ka jawaab saddexda su'aalood ee cuntada Saara.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="sec-heading">Sections D &amp; E — Reasoning, Odd One Out &amp; Mind Maps</div>
+<table class="bw-table"><thead><tr><th>Carnivores</th><th>Omnivores</th><th>Herbivores</th></tr></thead><tbody><tr><td>Tiger, ______, ______</td><td>Bear, ______, ______</td><td>Zebra, ______, ______</td></tr></tbody></table>
+<div class="q-item"><p class="q-text">5. Why does a lion have sharp teeth while a giraffe has flat teeth?</p><div class="so-hint">Af-Soomaali: Qor farqiga u dhexeeya ilkaha libaaxa iyo kuwa geriga.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">6. Circle the Odd One Out &amp; give reason:  a) Deer, Lion, Giraffe, Zebra   b) Cardamom, Clove, Pepper, Milk   c) Apple, Mango, Watermelon, Egg</p><div class="so-hint">Af-Soomaali: Sheeg midka ka duwan koox kasta iyo sababta.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">7. Complete the Animal Mind Map above AND list 2 foods each for Energy-Giving, Body-Building &amp; Protective Food.</p><div class="so-hint">Af-Soomaali: Buuxi shaxda xoolaha kor ku yaalla iyo tusaalooyinka saddexda kooxood ee cuntada.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">8. Section E: a) Would you advise Riya to eat uncovered roadside snacks? Why?  b) Name two steps to protect wild animals.</p><div class="so-hint">Af-Soomaali: (a) Maxaad kula talin lahayd Riya oo ku saabsan cunto aan daboolnayn? (b) Laba tallaabo oo lagu ilaaliyo duurjoogta.</div><div class="write-line"></div><div class="write-line"></div></div>
+</div></div>
+
+<div class="page-break rough-notes-page">
+  <div class="rough-notes-header">
+    <div><strong>Science  |  العلوم</strong> — Practice &amp; Rough Work</div>
+    <div style="font-size:9.5pt;color:#444;">مساحة للملاحظات والحل الإضافي  •  Term 1</div>
+  </div>
+  <p style="font-size:9.5pt;color:#444;margin:0 0 6pt 0;">
+    (Extra writing sheet kept for clean double-sided printing so the next subject starts on a fresh right-hand odd page.)
+  </p>
+  <div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div>
+</div>
+
+<div class="page-break"><div class="subject-banner">
+  <div class="subject-kicker">SUBJECT 7 OF 8</div>
+  <div class="subject-name">Computer Science  |  الحاسوب</div>
+  <div class="subject-sub">Term 1 Half-Yearly — All 3 School Worksheets (Types of Computers &amp; IPO, Typing Worksheet, ICT &amp; Scratch 3.0 Revision)</div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 1: Worksheet 1: Chapter 1 — Types of Computers &amp; Input / Output / Storage Devices</div>  <div class="ws-ref">School Source: Chapter 1_Worksheet2.pdf</div></div>
+<div class="sec-heading">MCQs, Matching &amp; IPO Cycle (Pizza Making)</div>
+<table class="bw-table"><thead><tr><th>Picture A (Cooked Pizza on Plate)</th><th>Picture B (Kneading Dough &amp; Toppings)</th><th>Picture C (Baking inside Hot Oven)</th></tr></thead><tbody><tr><td>Stage: ________________</td><td>Stage: ________________</td><td>Stage: ________________</td></tr></tbody></table>
+<div class="q-item"><p class="q-text">1. Hari uses me to type poems and stories on his computer. Can you guess who I am?</p><div class="so-hint">Af-Soomaali: Dooro qalabka lagu qoro sheekooyinka.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>a. Monitor</span></span><span class="opt-chip"><span class="opt-box"></span><span>b. Keyboard</span></span><span class="opt-chip"><span class="opt-box"></span><span>c. Printer</span></span></div></div>
+<div class="q-item"><p class="q-text">2. Which device is used as input for recording voice?</p><div class="so-hint">Af-Soomaali: Dooro qalabka codka lagu duubo.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>a. Microphone</span></span><span class="opt-chip"><span class="opt-box"></span><span>b. Scanner</span></span><span class="opt-chip"><span class="opt-box"></span><span>c. Joystick</span></span></div></div>
+<div class="q-item"><p class="q-text">3. Which component is considered the 'brain' of a computer?</p><div class="so-hint">Af-Soomaali: Dooro maskaxda kombuyuutarka.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>a. Output device</span></span><span class="opt-chip"><span class="opt-box"></span><span>b. Processor (CPU)</span></span><span class="opt-chip"><span class="opt-box"></span><span>c. Input</span></span></div></div>
+<div class="q-item"><p class="q-text">4. Which output device displays information on a screen?</p><div class="so-hint">Af-Soomaali: Dooro qalabka shaashadda macluumaadka ka muujiya.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>a. Printer</span></span><span class="opt-chip"><span class="opt-box"></span><span>b. Speaker</span></span><span class="opt-chip"><span class="opt-box"></span><span>c. Monitor</span></span></div></div>
+<div class="q-item"><p class="q-text">5. Match: 1. Watch (___)  2. Input devices (___)  3. Storage devices (___)  4. Output devices (___)  5. Computer (___) — [A. Smart machine, B. Get info from computer, C. Cartoons &amp; Movies, D. Give info to computer, E. Store information]</p><div class="so-hint">Af-Soomaali: Isku beeg 1–5 iyo xarafka A–E ee saxda ah.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">6. Look at the Pizza IPO table above: Identify A, B, and C as Input, Process, or Output.</p><div class="so-hint">Af-Soomaali: Sheeg A, B, iyo C mid walba inuu yahay Input, Process, ama Output.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">7. Unscramble device names:  1. KIDHARDS → ______  2. BATLET → ______  3. CROMIPHONE → ______  4. REASPEK → ______  5. BODRAKEY → ______</p><div class="so-hint">Af-Soomaali: Sax xarfaha isku dhex yaacsan si aad u hesho magacyada qalabka.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">8. Answer in one word: a) Kept on top of the desk: ______  b) Placed in the lap: ______  c) Touched with the finger: ______  d) IPO stands for: ______</p><div class="so-hint">Af-Soomaali: Hal erey ku jawaab afartan weydiinood.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">9. Why are speakers useful during school assemblies in the UAE?</p><div class="so-hint">Af-Soomaali: Qor sababta sameecaduhu (speakers) muhiim ugu yihiin safka iskuulka.</div><div class="write-line"></div><div class="write-line"></div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 2: Worksheet 2: Keyboard &amp; Typing Skills</div>  <div class="ws-ref">School Source: typing worksheet.pdf</div></div>
+<div class="sec-heading">I. Identify Keyboard Sections [1 to 5] &amp; II–IV Questions</div>
+<div class="word-bank">Word Bank: Number key  •  Alphabet key  •  Symbol key  •  Delete key  •  Arrow keys</div>
+<div class="svg-wrap">
+<svg viewBox="0 0 460 135" width="430" xmlns="http://www.w3.org/2000/svg" style="border:1pt solid #444;background:#fff;margin:4pt 0;">
+  <!-- Outer frame -->
+  <rect x="10" y="34" width="440" height="92" rx="4" fill="#f7f7f7" stroke="#111" stroke-width="1.2"/>
+  <!-- Number row -->
+  <rect x="22" y="42" width="160" height="18" fill="#fff" stroke="#111" stroke-width="1"/>
+  <text x="102" y="54" text-anchor="middle" font-size="8.5" font-weight="bold">1   2   3   4   5   6   7   8   9   0</text>
+  <!-- Symbol keys -->
+  <rect x="188" y="42" width="76" height="18" fill="#fff" stroke="#111" stroke-width="1"/>
+  <text x="226" y="54" text-anchor="middle" font-size="8.5" font-weight="bold">@  #  $  %  &amp;  *</text>
+  <!-- Alphabet block -->
+  <rect x="22" y="65" width="185" height="34" fill="#fff" stroke="#111" stroke-width="1"/>
+  <text x="114" y="79" text-anchor="middle" font-size="8.5" font-weight="bold">Q  W  E  R  T  Y  U  I  O  P</text>
+  <text x="114" y="92" text-anchor="middle" font-size="8.5" font-weight="bold">A  S  D  F  G  H  J  K  L</text>
+  <!-- Enter / Spacebar -->
+  <rect x="214" y="65" width="50" height="20" fill="#e8e8e8" stroke="#111" stroke-width="1"/>
+  <text x="239" y="78" text-anchor="middle" font-size="8">Enter ↵</text>
+  <rect x="52" y="103" width="150" height="16" fill="#e8e8e8" stroke="#111" stroke-width="1"/>
+  <text x="127" y="114" text-anchor="middle" font-size="8">Spacebar</text>
+  <!-- Delete key -->
+  <rect x="278" y="42" width="46" height="22" fill="#e8e8e8" stroke="#111" stroke-width="1.2"/>
+  <text x="301" y="56" text-anchor="middle" font-size="8.5" font-weight="bold">Delete</text>
+  <!-- Arrow keys -->
+  <rect x="278" y="76" width="66" height="42" fill="#fff" stroke="#111" stroke-width="1"/>
+  <text x="311" y="92" text-anchor="middle" font-size="10" font-weight="bold">↑</text>
+  <text x="311" y="109" text-anchor="middle" font-size="10" font-weight="bold">←  ↓  →</text>
+  <!-- Number Pad -->
+  <rect x="354" y="42" width="84" height="76" fill="#fff" stroke="#111" stroke-width="1"/>
+  <text x="396" y="60" text-anchor="middle" font-size="8">7   8   9</text>
+  <text x="396" y="76" text-anchor="middle" font-size="8">4   5   6</text>
+  <text x="396" y="92" text-anchor="middle" font-size="8">1   2   3</text>
+  <text x="396" y="108" text-anchor="middle" font-size="8">0   .</text>
+  <!-- Numbered Labels pointing cleanly -->
+  <rect x="30" y="6" width="38" height="18" fill="#fff" stroke="#111"/><text x="49" y="18" text-anchor="middle" font-size="9" font-weight="bold">[ 1 ]</text>
+  <line x1="49" y1="24" x2="49" y2="42" stroke="#111" stroke-width="1"/>
+  <rect x="115" y="6" width="38" height="18" fill="#fff" stroke="#111"/><text x="134" y="18" text-anchor="middle" font-size="9" font-weight="bold">[ 2 ]</text>
+  <line x1="134" y1="24" x2="115" y2="65" stroke="#111" stroke-width="1"/>
+  <rect x="206" y="6" width="38" height="18" fill="#fff" stroke="#111"/><text x="225" y="18" text-anchor="middle" font-size="9" font-weight="bold">[ 3 ]</text>
+  <line x1="225" y1="24" x2="225" y2="42" stroke="#111" stroke-width="1"/>
+  <rect x="282" y="6" width="38" height="18" fill="#fff" stroke="#111"/><text x="301" y="18" text-anchor="middle" font-size="9" font-weight="bold">[ 4 ]</text>
+  <line x1="301" y1="24" x2="301" y2="42" stroke="#111" stroke-width="1"/>
+  <rect x="377" y="6" width="38" height="18" fill="#fff" stroke="#111"/><text x="396" y="18" text-anchor="middle" font-size="9" font-weight="bold">[ 5 ]</text>
+  <line x1="396" y1="24" x2="335" y2="78" stroke="#111" stroke-width="1"/>
+</svg>
+</div>
+<div class="q-item"><p class="q-text">1. Look at labels [1] to [5] on the keyboard diagram above and write the key type for each number:</p><div class="so-hint">Af-Soomaali: Ka eeg sawirka kiiboodhka ee sare oo qor magaca badhan kasta [1] ilaa [5].</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. Fill in the blanks (Which key am I?):  a) Used to write letters: ______ key.  b) Moves cursor to beginning of next line: ______ key.  c) Longest key on keyboard: ______ key.  d) Deletes letter to the right of cursor: ______ key.  e) Moves cursor up, down, left, right: ______ key.</p><div class="so-hint">Af-Soomaali: Qor magacyada badhammada shaqooyinkan qabta.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. State True (T) or False (F):  a) Backspace deletes character to left of cursor. [ ]  b) Alphabet keys have A–Z. [ ]  c) Arrow key moves cursor to top of page. [ ]  d) Another name of Enter key is Page Down. [ ]  e) Key A is a number key. [ ]</p><div class="so-hint">Af-Soomaali: Ku qor T (Run) ama F (Been) shantan weedhood.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">4. Match key to function: 1. Caps Lock (___)  2. Enter (___)  3. Del (___)  4. Backspace (___)  5. PgUp (___) — [A. Move page up, B. Delete left, C. Write capital letters, D. Next line, E. Delete right]</p><div class="so-hint">Af-Soomaali: Isku beeg badhanka iyo shaqadiisa.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">5. Application: a) Rani wants to move her cursor UP. Which key should she press?  b) Adam wants to move to the next line. Which key should he press?</p><div class="so-hint">Af-Soomaali: Qor badhanka ay adeegsanayaan Rani iyo Adam.</div><div class="write-line"></div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 3: Worksheet 3: Half-Yearly ICT Revision Worksheet (Devices, Typing &amp; Scratch 3.0)</div>  <div class="ws-ref">School Source: GRADE 2ICT REVISION WORKSHEET.pdf + SCRATCH worksheet answers.pdf</div></div>
+<div class="sec-heading">I–VI Revision Practice — Devices, Typing &amp; Scratch 3.0</div>
+<table class="bw-table"><thead><tr><th>Q.No.</th><th>Picture Description</th><th>Name of Device / Icon</th><th>Input or Output? (for 14–17)</th></tr></thead><tbody><tr><td>14.</td><td>Computer Mouse</td><td>__________________</td><td>__________________</td></tr><tr><td>15.</td><td>Computer Screen (Monitor)</td><td>__________________</td><td>__________________</td></tr><tr><td>16.</td><td>Typing Keyboard</td><td>__________________</td><td>__________________</td></tr><tr><td>17.</td><td>Paper Printer</td><td>__________________</td><td>__________________</td></tr></tbody></table>
+<div class="q-item"><p class="q-text">1. Quick MCQs: a) Key used to erase letters: (Spacebar / Backspace / Shift)  b) Small portable computer: (Desktop / Laptop / Supercomputer)  c) Scratch is used to create: (Food / Clothes / Stories and games)  d) Output device: (Scanner / Mouse / Speaker)</p><div class="so-hint">Af-Soomaali: Dooro afarta jawaabood ee saxda ah.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. Fill in the blanks: a) The ______ flag starts a Scratch program.  b) The ______ key writes capital letters.  c) ______ are used to give instructions to the sprite in Scratch.  d) A ______ scans pictures into the computer.</p><div class="so-hint">Af-Soomaali: Buuxi meelaha bannaan ee Scratch iyo qalabka.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. True or False: a) Shift key helps write capital letters. [ ]  b) A monitor is an input device. [ ]  c) We use blocks to build a program in Scratch. [ ]  d) Enter key moves cursor to next line. [ ]  e) Desktop can be easily carried everywhere. [ ]</p><div class="so-hint">Af-Soomaali: Qor True ama False.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">4. Identify devices 14–17 in the table above (Input vs Output) AND name: 18) Red Stop button in Scratch = ______  19) Arrow keys = ______  20) Tablet = ______  21) Number pad = ______</p><div class="so-hint">Af-Soomaali: Buuxi shaxda kore (14–17) kuna dar magacyada 18–21.</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">5. Scratch Questions: a) What is the default sprite in Scratch?  b) We change how a sprite looks by giving it a different ______.  c) ______ shows all color-coded blocks available for programming.</p><div class="so-hint">Af-Soomaali: Ka jawaab saddexda su'aalood ee barnaamijka Scratch.</div><div class="write-line"></div><div class="write-line"></div></div>
+</div></div>
+<div class="page-break"><div class="subject-banner">
+  <div class="subject-kicker">SUBJECT 8 OF 8</div>
+  <div class="subject-name">French (2nd Language)  |  اللغة الفرنسية</div>
+  <div class="subject-sub">Term 1 Half-Yearly — All 4 School Worksheets &amp; Revision Booklet (L'Alphabet A–Z, La France &amp; Ponctuation, Salutations &amp; Nombres 11–20, Animaux, Genre &amp; Pluriel, Compréhension)</div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 1: Fiche 1: L'Alphabet Français (A–Z Condensed Practice)</div>  <div class="ws-ref">School Source: L'Alphabet Français.pdf (condensed cleanly from 28 slides)</div></div>
+<div class="sec-heading">Révision Complète de l'Alphabet Français (26 Lettres : A–Z)</div>
+<table class="bw-table"><thead><tr><th>Lettres Majuscules &amp; Minuscules</th><th>Voyelles (6) &amp; Consonnes (20)</th><th>Exemples en Français</th></tr></thead><tbody><tr><td>A a  B b  C c  D d  E e  F f  G g  H h  I i  J j  K k  L l  M m</td><td>Voyelles (Vowels): A, E, I, O, U, Y</td><td>A = Avion / Ami | B = Ballon / Bonjour</td></tr><tr><td>N n  O o  P p  Q q  R r  S s  T t  U u  V v  W w  X x  Y y  Z z</td><td>Total = 26 lettres en français</td><td>D = Dubai | S = Sharjah | Z = Zèbre</td></tr></tbody></table>
+<div class="q-item"><p class="q-text">1. Complétez l'alphabet avec les lettres manquantes :  A – B – ___ – D – ___ – F – G – H – ___ – J</p><div class="so-hint">Af-Soomaali: Buuxi xarfaha ka maqan alifbeetada Faransiiska.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. Répondez aux questions : a) Quelle est la première lettre de l'alphabet ? ____  b) Quelle est la dernière lettre ? ____  c) Écrivez une lettre majuscule et sa minuscule : ____</p><div class="so-hint">Af-Soomaali: Qor xarafka ugu horreeya, kan u dambeeya, iyo hal xaraf oo weyn iyo mid yar.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. Formez des mots simples &amp; épelez : a) M A M A N → ________  b) Épellez « DUBAI » en français : __ - __ - __ - __ - __</p><div class="so-hint">Af-Soomaali: Isku xidh xarfaha si aad u hesho ereyga (MAMAN) oo u higgaadi DUBAI.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">4. Écrivez un mot français pour chaque lettre : A : ________  B : ________  C : ________  P : ________  Z : ________</p><div class="so-hint">Af-Soomaali: Qor hal erey oo Faransiis ah oo ku bilaabma xaraf kasta.</div><div class="write-line"></div><div class="write-line"></div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 2: Fiche 2: La France &amp; Les Signes de Ponctuation</div>  <div class="ws-ref">School Source: Fiche de travail.pdf</div></div>
+<div class="sec-heading">Q1 &amp; Q2 — La France et La Ponctuation</div>
+<div class="word-bank">Word Bank: Le Français  •  l'euro  •  l'hexagone  •  Paris  •  deux points  •  le point d'exclamation  •  virgule  •  point</div>
+<div class="q-item"><p class="q-text">1. Complétez les phrases : a) La Capitale de la France est ________.  b) La langue officielle de la France est ________.  c) La monnaie de la France est ________.  d) La France est connue sous le nom de ________.</p><div class="so-hint">Af-Soomaali: Buuxi caasimadda Faransiiska (Paris), luqadda, lacagta (Euro), iyo naanaysta (l'hexagone).</div><div class="write-line"></div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. Écrivez les noms des signes de ponctuation :  ( , ) = ________   ( . ) = ________   ( ! ) = ________   ( : ) = ________</p><div class="so-hint">Af-Soomaali: Qor magacyada calaamadaha qoraalka ee Faransiiska.</div><div class="write-line"></div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 3: Fiche 3: Révision Générale (Nombres 11–20, Salutations, Formes, Animaux, Genre)</div>  <div class="ws-ref">School Source: une fiche de travail ( révision générale ).pdf</div></div>
+<div class="sec-heading">Nombres 11–20, Salutations &amp; Vocabulaire</div>
+<div class="q-item"><p class="q-text">1. Écrivez les nombres avant et après : a) ____ – dix-neuf (19) – ____   b) ____ – seize (16) – ____   c) ____ – douze (12) – ____</p><div class="so-hint">Af-Soomaali: Qor tirada ka horreysa iyo ta ka dambaysa Faransiis ahaan.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. Écrivez les nombres en lettres :  11 = ________   15 = ________   17 = ________   18 = ________   20 = ________</p><div class="so-hint">Af-Soomaali: Ku qor tirooyinkan ereyo Faransiis ah.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">3. Cerclez la bonne réponse : a) Meaning of 'have a nice day': (Bonjour / Bonne soirée / Bonne journée)  b) Meaning of 'good bye': (Au revoir / Salut / À demain)</p><div class="so-hint">Af-Soomaali: Dooro macnaha Faransiiska ee 'have a nice day' iyo 'good bye'.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">4. Complétez les mots (animaux) : a) Un s__ng__  b) Une v__c__e  c) Un t__gr__  d) Un __ion  e) Un ch__v__l</p><div class="so-hint">Af-Soomaali: Buuxi xarfaha ka maqan magacyada xayawaanka (daanyeer, sac, shabeel, libaax, faras).</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">5. Classez en Masculin ou Féminin : (Une fille / un garçon / ce cahier / cette trousse / ma gomme / mon stylo / une table / un crayon)</p><div class="so-hint">Af-Soomaali: U kala saar ereyadan Lab (Masculin: un/mon/ce) iyo Dheddig (Féminin: une/ma/cette).</div><div class="write-line"></div><div class="write-line"></div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 4: Fiche 4: Livret de Révision (Genre, Singulier/Pluriel &amp; Compréhension « Mahra au zoo »)</div>  <div class="ws-ref">School Source: French Booklet Grade 2. 2026 (1).pdf</div></div>
+<div class="sec-heading">Exercices 1–2 : Masculin/Féminin &amp; Singulier/Pluriel</div>
+<div class="q-item"><p class="q-text">1. Cerclez Masculin ou Féminin : a) Une fille (M/F)  b) Ma trousse (M/F)  c) Cette classe (M/F)  d) Mon stylo (M/F)  e) Le livre (M/F)  f) Un garçon (M/F)  g) La gomme (M/F)</p><div class="so-hint">Af-Soomaali: Qor (Masculin) ama (Féminin) toddobadan erey.</div><div class="write-line"></div></div>
+<div class="q-item"><p class="q-text">2. Soulignez Singulier ou Pluriel : a) Des Tables (S/P)  b) Un Stylo (S/P)  c) Des Filles (S/P)  d) Une Trousse (S/P)  e) Un Crayon (S/P)</p><div class="so-hint">Af-Soomaali: Qor (Singulier - keli) ama (Pluriel - wadar) shantan erey.</div><div class="write-line"></div></div>
+<div class="sec-heading">Compréhension Écrite : Lisez le texte puis répondez par « Vrai » ou « Faux »</div>
+<div class="passage-box">Bonjour mes amis, comment allez-vous ? Je m’appelle Mahra. J’adore les animaux. Je vais souvent au zoo. Il y a des animaux de la ferme : le chat, le chien et le lapin. Et il y a aussi des animaux sauvages : la girafe, le crocodile et le singe…</div>
+<div class="q-item"><p class="q-text">3. a) Mahra dit « Bonjour » à ses amis.</p><div class="so-hint">Af-Soomaali: Run (Vrai) ama Been (Faux) — Mahra waxay saaxiibbadeed ku tidhi 'Bonjour'.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>Vrai</span></span><span class="opt-chip"><span class="opt-box"></span><span>Faux</span></span></div></div>
+<div class="q-item"><p class="q-text">4. b) Mahra voit dix animaux au zoo.</p><div class="so-hint">Af-Soomaali: Run (Vrai) ama Been (Faux) — Mahra ma waxay aragtay toban xayawaan?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>Vrai</span></span><span class="opt-chip"><span class="opt-box"></span><span>Faux</span></span></div></div>
+<div class="q-item"><p class="q-text">5. c) Les animaux de la ferme = les animaux domestiques.</p><div class="so-hint">Af-Soomaali: Run (Vrai) ama Been (Faux) — Xayawaanka beerta iyo xayawaanka guryuhu waa isku mid.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>Vrai</span></span><span class="opt-chip"><span class="opt-box"></span><span>Faux</span></span></div></div>
+<div class="q-item"><p class="q-text">6. d) Mahra voit un tigre au zoo.</p><div class="so-hint">Af-Soomaali: Run (Vrai) ama Been (Faux) — Mahra ma waxay aragtay shabeel (tigre)?</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>Vrai</span></span><span class="opt-chip"><span class="opt-box"></span><span>Faux</span></span></div></div>
+<div class="q-item"><p class="q-text">7. e) Le chat, le chien et le lapin sont les animaux de la ferme.</p><div class="so-hint">Af-Soomaali: Run (Vrai) ama Been (Faux) — Bisadda, eyga iyo bakayluhu waa xayawaanka beerta.</div><div class="mcq-options"><span class="opt-chip"><span class="opt-box"></span><span>Vrai</span></span><span class="opt-chip"><span class="opt-box"></span><span>Faux</span></span></div></div>
+</div></div>
+</body>
+</html>

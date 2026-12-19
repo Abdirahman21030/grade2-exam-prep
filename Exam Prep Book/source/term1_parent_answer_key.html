@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Grade 2 — Term 1 Parent Answer Key</title>
+<style>
+@page {
+  size: A4 portrait;
+  margin: 15mm 16mm 17mm 16mm;
+  @bottom-center {
+    content: "Grade 2 — Term 1 Parent Answer Key  •  Page " counter(page) " of " counter(pages);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 9pt;
+    color: #333;
+  }
+}
+
+@page :right {
+  margin-left: 19mm;
+  margin-right: 14mm;
+}
+
+@page :left {
+  margin-left: 14mm;
+  margin-right: 19mm;
+}
+
+@page :first {
+  @bottom-center { content: none; }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #000;
+  background: #fff;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 11.2pt;
+  line-height: 1.48;
+}
+
+.page-break {
+  page-break-before: always;
+  break-before: page;
+}
+
+.avoid-break {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.rtl {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Geeza Pro', 'Al Bayan', Arial, sans-serif;
+  font-size: 13pt;
+  line-height: 1.65;
+}
+
+.ltr {
+  direction: ltr;
+  text-align: left;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 11.2pt;
+  line-height: 1.48;
+}
+
+/* Cover Page (fits Page 1) */
+.cover-frame {
+  border: 2pt solid #000;
+  padding: 12mm 11mm;
+  height: 256mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #fff;
+}
+
+.cover-inner {
+  border: 0.8pt solid #555;
+  padding: 10mm 9mm;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.cover-school {
+  font-size: 12pt;
+  font-weight: 700;
+  letter-spacing: 1.2pt;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #000;
+  padding-bottom: 5pt;
+  display: inline-block;
+}
+
+.cover-title {
+  font-size: 23pt;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 12pt 0 6pt 0;
+  color: #000;
+}
+
+.cover-subtitle {
+  font-size: 13pt;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 8pt;
+}
+
+.cover-badge {
+  display: inline-block;
+  border: 1.2pt solid #000;
+  background: #f2f2f2;
+  padding: 5pt 14pt;
+  font-size: 10.5pt;
+  font-weight: 700;
+  margin: 6pt auto;
+}
+
+.cover-rules {
+  border: 1pt dashed #444;
+  background: #fafafa;
+  padding: 9pt 12pt;
+  text-align: left;
+  font-size: 10pt;
+  line-height: 1.42;
+  margin: 8pt 0;
+}
+
+.cover-student-box {
+  border: 1.2pt solid #000;
+  padding: 10pt 14pt;
+  text-align: left;
+  background: #fff;
+}
+
+.cover-field {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 8pt;
+  font-size: 10.8pt;
+  font-weight: 600;
+}
+
+.cover-field:last-child { margin-bottom: 0; }
+.cover-field-line {
+  flex: 1;
+  border-bottom: 1pt dotted #333;
+  margin-left: 8pt;
+  height: 12pt;
+}
+
+/* Table of Contents (Page 2) */
+.toc-header {
+  border-bottom: 2pt solid #000;
+  padding-bottom: 5pt;
+  margin-bottom: 9pt;
+}
+
+.toc-header h2 {
+  margin: 0;
+  font-size: 15pt;
+  font-weight: 800;
+}
+
+.toc-header p {
+  margin: 2pt 0 0 0;
+  font-size: 9.8pt;
+  color: #333;
+}
+
+table.bw-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 4pt 0 8pt 0;
+  font-size: 9.8pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+table.bw-table th, table.bw-table td {
+  border: 0.8pt solid #333;
+  padding: 4.5pt 6.5pt;
+  vertical-align: top;
+}
+
+table.bw-table th {
+  background: #f2f2f2;
+  font-weight: 700;
+  color: #000;
+}
+
+.rtl table.bw-table {
+  font-size: 11.5pt;
+  text-align: right;
+}
+
+/* Subject Header Banner */
+.subject-banner {
+  border: 1.8pt solid #000;
+  background: #f2f2f2;
+  padding: 7pt 10pt;
+  margin-bottom: 8pt;
+  page-break-after: avoid;
+  break-after: avoid;
+  direction: ltr;
+  text-align: left;
+}
+
+.subject-kicker {
+  font-size: 9pt;
+  font-weight: 800;
+  letter-spacing: 1pt;
+  text-transform: uppercase;
+  color: #222;
+  margin-bottom: 2pt;
+}
+
+.subject-name {
+  font-size: 15.5pt;
+  font-weight: 800;
+  color: #000;
+  margin: 0 0 2pt 0;
+}
+
+.subject-sub {
+  font-size: 9.5pt;
+  color: #333;
+  margin: 0;
+}
+
+/* Worksheet Header */
+.ws-header {
+  border-top: 1.5pt solid #000;
+  border-bottom: 1pt solid #444;
+  background: #f7f7f7;
+  padding: 5pt 8pt;
+  margin: 10pt 0 6pt 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.ws-title {
+  font-size: 12.2pt;
+  font-weight: 800;
+  margin: 0;
+  color: #000;
+}
+
+.rtl .ws-title {
+  font-size: 14pt;
+}
+
+.ws-ref {
+  font-size: 8.6pt;
+  color: #444;
+  margin-top: 1pt;
+  direction: ltr;
+  text-align: left;
+}
+
+/* Section Heading */
+.sec-heading {
+  font-size: 11pt;
+  font-weight: 700;
+  border-bottom: 0.8pt dashed #666;
+  padding-bottom: 2pt;
+  margin: 7pt 0 5pt 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.rtl .sec-heading {
+  font-size: 12.6pt;
+}
+
+/* Passage & Word Bank */
+.passage-box {
+  border: 1pt solid #333;
+  border-left: 3pt solid #000;
+  background: #fafafa;
+  padding: 6.5pt 9pt;
+  margin: 4pt 0 7pt 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.rtl .passage-box {
+  border-left: 1pt solid #333;
+  border-right: 3pt solid #000;
+}
+
+.word-bank {
+  border: 1pt dashed #444;
+  background: #f7f7f7;
+  padding: 4.5pt 8pt;
+  margin: 3pt 0 6pt 0;
+  font-weight: 600;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.svg-wrap {
+  text-align: center;
+  margin: 4pt 0 6pt 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+/* Questions */
+.q-item {
+  margin-bottom: 7pt;
+  padding-bottom: 4pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.q-text {
+  font-weight: 600;
+  color: #000;
+  margin: 0;
+}
+
+.so-hint {
+  direction: ltr !important;
+  unicode-bidi: isolate;
+  text-align: left !important;
+  font-family: 'Helvetica Neue', Arial, sans-serif !important;
+  font-size: 9.2pt !important;
+  font-style: italic;
+  line-height: 1.35 !important;
+  color: #333;
+  border-left: 1.5pt solid #666;
+  padding-left: 6pt;
+  margin: 2pt 0 4pt 0;
+}
+
+.mcq-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5pt 14pt;
+  margin: 3pt 0 2pt 0;
+  font-size: 10.6pt;
+}
+
+.rtl .mcq-options {
+  font-size: 12.2pt;
+}
+
+.opt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4pt;
+}
+
+.opt-box {
+  display: inline-block;
+  width: 9pt;
+  height: 9pt;
+  border: 1pt solid #000;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.tf-line {
+  display: inline-block;
+  margin-top: 2pt;
+  font-size: 10.2pt;
+  color: #222;
+}
+
+.write-line {
+  height: 8.5mm;
+  border-bottom: 0.9pt dotted #555;
+  width: 100%;
+}
+
+/* Answer Key Styling */
+.ak-q-row {
+  border-bottom: 0.6pt solid #ddd;
+  padding: 4pt 0;
+  margin-bottom: 3pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.ak-q {
+  font-size: 9.8pt;
+  color: #333;
+  margin: 0 0 1.5pt 0;
+}
+
+.rtl .ak-q {
+  font-size: 11.4pt;
+}
+
+.ak-ans {
+  font-size: 10.8pt;
+  font-weight: 700;
+  color: #000;
+  padding-inline-start: 8pt;
+}
+
+.rtl .ak-ans {
+  font-size: 12.4pt;
+}
+
+/* Odd-Page Duplex Padding Page */
+.rough-notes-page {
+  border: 1pt dashed #666;
+  padding: 10mm 10mm;
+  height: 256mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  direction: ltr;
+  text-align: left;
+}
+
+.rough-notes-header {
+  border-bottom: 1.2pt solid #000;
+  padding-bottom: 5pt;
+  margin-bottom: 8pt;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.rough-line {
+  height: 10.2mm;
+  border-bottom: 0.8pt dotted #777;
+  width: 100%;
+}
+</style>
+</head>
+<body>
+
+<div class="cover-frame">
+  <div class="cover-inner">
+    <div>
+      <div class="cover-school">City Private School — Grade 2 (Arabs Track A + French)</div>
+      <div class="cover-title">GRADE 2 — TERM 1<br>PARENT ANSWER KEY</div>
+      <div class="cover-subtitle">Parent Answer Key (Separate Book)</div>
+      <div class="cover-badge">TERM 1 — HALF-YEARLY EXAM  •  A4 BLACK &amp; WHITE DUPLEX EDITION</div>
+    </div>
+
+    <div class="cover-rules">
+        <strong>Parent &amp; Student Answer Key Rules:</strong><br>
+        • Matches the Student Workbook question-for-question across all 8 subjects.<br>
+        • Answers are strictly in the subject's own language (Arabic / English / French — zero Somali).<br>
+        • Formatted in Black &amp; White A4 portrait; every subject starts on a fresh <b>odd-numbered page</b> for double-sided (duplex) printing.
+        </div>
+
+    <div class="cover-student-box">
+      <div class="cover-field">Student Name: <span class="cover-field-line"></span></div>
+      <div class="cover-field">Grade &amp; Section: <span class="cover-field-line"></span></div>
+      <div class="cover-field">Subjects Covered: &nbsp; <b>1. Arabic A &nbsp;|&nbsp; 2. Islamic A &nbsp;|&nbsp; 3. UAE SST A &nbsp;|&nbsp; 4. English &nbsp;|&nbsp; 5. Math &nbsp;|&nbsp; 6. Science &nbsp;|&nbsp; 7. CS &nbsp;|&nbsp; 8. French</b></div>
+    </div>
+  </div>
+</div>
+
+<div class="page-break">
+  <div class="toc-header">
+    <h2>Table of Contents — Term 1 Answer Key</h2>
+    <p>Duplex Print Map: Every subject starts on an odd-numbered page so subjects can be printed back-to-back cleanly without mixing.</p>
+  </div>
+  <table class="bw-table">
+    <thead>
+      <tr>
+        <th style="width:14%;">#</th>
+        <th style="width:45%;">Subject</th>
+        <th style="width:17%;text-align:center;">Contents</th>
+        <th style="width:16%;text-align:center;">Pages (Odd Start)</th>
+        <th style="width:8%;text-align:center;">Done</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><b>Subject 1</b></td><td><span dir='auto'>اللغة العربية — المسار (أ)  |  Arabic A</span></td><td style='text-align:center;'>6 WS (58 Q)</td><td style='text-align:center;'><b>Page 3 – 8</b></td><td style='text-align:center;'>□</td></tr><tr><td><b>Subject 2</b></td><td><span dir='auto'>التربية الإسلامية — المسار (أ)  |  Islamic Education A</span></td><td style='text-align:center;'>6 WS (47 Q)</td><td style='text-align:center;'><b>Page 9 – 14</b></td><td style='text-align:center;'>□</td></tr><tr><td><b>Subject 3</b></td><td><span dir='auto'>الدراسات الاجتماعية — المسار (أ)  |  UAE Social Studies A</span></td><td style='text-align:center;'>4 WS (36 Q)</td><td style='text-align:center;'><b>Page 15 – 18</b></td><td style='text-align:center;'>□</td></tr><tr><td><b>Subject 4</b></td><td><span dir='auto'>English  |  اللغة الإنجليزية</span></td><td style='text-align:center;'>8 WS (69 Q)</td><td style='text-align:center;'><b>Page 19 – 24</b></td><td style='text-align:center;'>□</td></tr><tr><td><b>Subject 5</b></td><td><span dir='auto'>Mathematics  |  الرياضيات</span></td><td style='text-align:center;'>6 WS (39 Q)</td><td style='text-align:center;'><b>Page 25 – 28</b></td><td style='text-align:center;'>□</td></tr><tr><td><b>Subject 6</b></td><td><span dir='auto'>Science  |  العلوم</span></td><td style='text-align:center;'>5 WS (39 Q)</td><td style='text-align:center;'><b>Page 29 – 32</b></td><td style='text-align:center;'>□</td></tr><tr><td><b>Subject 7</b></td><td><span dir='auto'>Computer Science  |  الحاسوب</span></td><td style='text-align:center;'>3 WS (19 Q)</td><td style='text-align:center;'><b>Page 33 – 36</b></td><td style='text-align:center;'>□</td></tr><tr><td><b>Subject 8</b></td><td><span dir='auto'>French (2nd Language)  |  اللغة الفرنسية</span></td><td style='text-align:center;'>4 WS (18 Q)</td><td style='text-align:center;'><b>Page 37 – 38</b></td><td style='text-align:center;'>□</td></tr>
+    </tbody>
+  </table>
+  
+  <p style="font-size:9pt;color:#444;margin-top:8pt;">
+    <b>Printing Tip:</b> Select <i>Paper Size: A4</i>, <i>Color: Black &amp; White / Grayscale</i>, <i>Print on Both Sides: Flip on Long Edge</i>, <i>Scale: 100%</i>.
+  </p>
+</div>
+
+<div class="page-break"><div class="subject-banner">
+  <div class="subject-kicker">SUBJECT 1 OF 8 — ANSWER KEY</div>
+  <div class="subject-name">اللغة العربية — المسار (أ)  |  Arabic A</div>
+  <div class="subject-sub">Official Parent Answer Key — No Somali Translation Included</div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 1: ورقة عمل 1: قصة مسعودة السلحفاة</div></div>
+<div class="sec-heading">السؤال الأول: اقرأ الفقرة ثم اختر الإجابة الصحيحة</div>
+<div class="ak-q-row">  <div class="ak-q">1. مَن هُمْ شَخْصِيَّاتُ القِصَّةِ؟</div>  <div class="ak-ans">Answer: ت- مَسْعُودَة وَأَبُوهَا وَالبَائِع</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. طَلَبَ وَالِدُ مَسْعُودَةَ أَلَّا تَشْتَرِيَ لَهُ رَقَائِقَ بِاللَّوْنِ ............</div>  <div class="ak-ans">Answer: ب- الأَصْفَر</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. مَعْنَى «دُونَ جَدْوَى»: ............</div>  <div class="ak-ans">Answer: ت- دُونَ فَائِدَة</div></div>
+<div class="sec-heading">السؤال الثاني: صِلِ الكَلِمَةَ فِي العَمُودِ الأَوَّلِ بِمَا يُنَاسِبُهَا مِنَ العَمُودِ الثَّانِي</div>
+<div class="ak-q-row">  <div class="ak-q">1. مَعْنَى «قَضَمْتُ»:</div>  <div class="ak-ans">Answer: مَضَغْتُ بِأَسْنَانِي قِطْعَةً (ت)</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. مَعْنَى «رَقَائِق»:</div>  <div class="ak-ans">Answer: قِطَعٌ مُنْبَسِطَةٌ رَقِيقَةٌ (أ)</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. مَعْنَى «لَذِيذَة»:</div>  <div class="ak-ans">Answer: شَهِيَّةٌ (ب)</div></div>
+<div class="sec-heading">السؤال الثالث: ضَعْ عَلَامَةَ (✔) أَمَامَ العِبَارَةِ الصَّحِيحَةِ وَعَلَامَةَ (✖) أَمَامَ العِبَارَةِ الخَاطِئَةِ</div>
+<div class="ak-q-row">  <div class="ak-q">1. أَحَبَّتْ مَسْعُودَةُ أَوْرَاقَ الخَسِّ المُقَرْمِشَةَ وَأَصَابِعَ الجَزَرِ النَّاعِمَةَ وَحَلَقَاتِ البَصَلِ الطَّازَجَةِ.</div>  <div class="ak-ans">Answer: ✔</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. حَزِنَتْ مَسْعُودَةُ بِمَجِيءِ العُطْلَةِ الصَّيْفِيَّةِ.</div>  <div class="ak-ans">Answer: ✖</div></div>
+<div class="sec-heading">السؤال الرابع: أَجِبْ عَمَّا يَأْتِي</div>
+<div class="ak-q-row">  <div class="ak-q">1. لِمَاذَا فَرِحَتْ مَسْعُودَةُ عِنْدَمَا جَاءَتِ العُطْلَةُ الصَّيْفِيَّةُ؟</div>  <div class="ak-ans">Answer: لِأَنَّهَا سَتَذْهَبُ إِلَى البَقَّالَةِ لِشِرَاءِ مَا لَذَّ وَطَابَ مِن رَقَائِقِ البَطَاطِسِ المُقَرْمِشَةِ.</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. أَيْنَ سَتَذْهَبُ مَسْعُودَةُ؟</div>  <div class="ak-ans">Answer: سَتَذْهَبُ إِلَى البَقَّالَةِ.</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. مَتَى سَتَذْهَبُ مَسْعُودَةُ إِلَى البَقَّالَةِ؟</div>  <div class="ak-ans">Answer: كُلَّ يَوْمِ عَطْلَةٍ.</div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 2: ورقة عمل 2: أقسام الكلام (الاسم والفعل والحرف)</div></div>
+<div class="sec-heading">السؤال الأول: اِقْرَأِ الفِقْرَةَ الآتِيَةَ ثُمَّ اسْتَخْرِجْ مَا يَلِي</div>
+<div class="ak-q-row">  <div class="ak-q">1. اسْمُ إِنْسَانٍ مِنَ الفِقْرَةِ:</div>  <div class="ak-ans">Answer: أَمِيرٌ</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. فِعْلٌ مِنَ الفِقْرَةِ:</div>  <div class="ak-ans">Answer: ذَهَبَ / شَاهَدَ / يَعِيشُ / حَاوَلَ / صَاحَ / احْتَرِسْ</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. حَرْفٌ مِنَ الفِقْرَةِ:</div>  <div class="ak-ans">Answer: إِلَى / فِي / مِنْ</div></div>
+<div class="sec-heading">السؤال الثاني: صَنِّفِ الكَلِمَاتِ الآتِيَةَ فِي مَكَانِهَا الصَّحِيحِ</div>
+<div class="ak-q-row">  <div class="ak-q">صَنِّفِ الكَلِمَاتِ المَوْجُودَةَ فِي الصُّنْدُوقِ إِلَى (اسْم / فِعْل / حَرْف):</div>  <div class="ak-ans">Answer: اسم: مَدْرَسَة، الإِمَارَات | فعل: يَكْتُبُ، ضَحِكَ | حرف: فِي، عَلَى</div></div>
+<div class="sec-heading">السؤال الثالث والرابع: أَكْمِلِ العِبَارَاتِ الآتِيَةِ وَعَبِّرْ عَنِ الصُّورَةِ</div>
+<div class="ak-q-row">  <div class="ak-q">1. يَنْقَسِمُ الكَلَامُ إِلَى ................ وَ ................ وَ ................ .</div>  <div class="ak-ans">Answer: اسْمٍ، فِعْلٍ، حَرْفٍ</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. تُوجَدُ إِمَارَةُ عَجْمَان ................ دَوْلَةِ الإِمَارَاتِ. (حَرْف)</div>  <div class="ak-ans">Answer: فِي</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. يُدَافِعُ الجُنْدِيُّ عَنْ ................ بِشَجَاعَةٍ. (اسْم)</div>  <div class="ak-ans">Answer: وَطَنِهِ</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. ................ المَرِيضُ الدَّوَاءَ. (فِعْل)</div>  <div class="ak-ans">Answer: يَتَنَاوَلُ / شَرِبَ</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. عَبِّرْ عَن صُورَةِ بِنْتٍ تَضَعُ كِتَابًا فِي الحَقِيبَةِ بِجُمْلَةٍ تَحْتَوِي عَلَى أَقْسَامِ الكَلِمَةِ:</div>  <div class="ak-ans">Answer: تَضَعُ البِنْتُ الكِتَابَ فِي الحَقِيبَةِ.</div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 3: ورقة عمل 3: اللام الشمسية واللام القمرية</div></div>
+<div class="sec-heading">السؤال الأول: اِقْرَأِ الفِقْرَةَ ثُمَّ اسْتَخْرِجْ مَا يَلِي</div>
+<div class="ak-q-row">  <div class="ak-q">1. كَلِمَتَيْنِ تَحْتَوِيَانِ عَلَى لَامٍ شَمْسِيَّةٍ:</div>  <div class="ak-ans">Answer: النَّمْلُ، النَّشَاطِ (أو الصَّيْفِ، الطَّعَامِ، الشِّتَاءِ)</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. كَلِمَتَيْنِ تَحْتَوِيَانِ عَلَى لَامٍ قَمَرِيَّةٍ:</div>  <div class="ak-ans">Answer: الجِدِّ، الخَرِيفِ</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. اسْتَخْرِجْ مِنَ الفِقْرَةِ: حَرْفًا، وَاسْمًا، وَفِعْلًا:</div>  <div class="ak-ans">Answer: حَرْف: فِي / مِنْ | اسْم: النَّمْلُ / الطَّعَامِ | فِعْل: يَعْمَلُ / يَجْمَعُ</div></div>
+<div class="sec-heading">السؤال الثاني: ضَعْ عَلَامَةَ (✔) أَوْ (✖)</div>
+<div class="ak-q-row">  <div class="ak-q">1. اللَّامُ الشَّمْسِيَّةُ هِيَ اللَّامُ الَّتِي تُكْتَبُ وَلَا تُنْطَقُ وَيَكُونُ الحَرْفُ الَّذِي بَعْدَهَا مُشَدَّدًا.</div>  <div class="ak-ans">Answer: ✔</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. اللَّامُ فِي كَلِمَةِ (السَّمَاء) لَامٌ قَمَرِيَّةٌ.</div>  <div class="ak-ans">Answer: ✖</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. اللَّامُ القَمَرِيَّةُ هِيَ اللَّامُ الَّتِي تُكْتَبُ وَتُنْطَقُ وَتَكُونُ سَاكِنَةً.</div>  <div class="ak-ans">Answer: ✔</div></div>
+<div class="sec-heading">السؤال الثالث والرابع: مَيِّزِ اللَّامَ الشَّمْسِيَّةَ وَالقَمَرِيَّةَ فِي الجُمَلِ وَعَبِّرْ بِجُمْلَةٍ</div>
+<div class="ak-q-row">  <div class="ak-q">1. ضَعْ دَائِرَةً حَوْلَ الكَلِمَةِ الَّتِي تَحْتَوِي عَلَى لَامٍ شَمْسِيَّةٍ وَخَطًّا تَحْتَ القَمَرِيَّةِ: «ذَهَبَ الوَلَدُ إِلَى الحَدِيقَةِ.»</div>  <div class="ak-ans">Answer: شمسية: لا يوجد | قمرية: الوَلَدُ، الحَدِيقَةِ</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. «الشَّمْسُ سَاطِعَةٌ اليَوْمَ.» (شَمْسِيَّة أمْ قَمَرِيَّة؟)</div>  <div class="ak-ans">Answer: الشَّمْسُ: لَامٌ شَمْسِيَّة | اليَوْمَ: لَامٌ قَمَرِيَّة</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. «الشَّارِقَةُ وَأُمُّ القَيْوَيْنِ مِنْ مُدُنِ دَوْلَةِ الإِمَارَاتِ.» (صَنِّفِ الكَلِمَاتِ)</div>  <div class="ak-ans">Answer: شمسية: الشَّارِقَةُ | قمرية: القَيْوَيْنِ، الإِمَارَاتِ</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. اكْتُبْ جُمْلَةً تَصِفُ بِهَا بَيْتًا مُسْتَخْدِمًا كَلِمَاتٍ تَحْتَوِي عَلَى اللَّامِ الشَّمْسِيَّةِ وَاللَّامِ القَمَرِيَّةِ:</div>  <div class="ak-ans">Answer: البَيْتُ جَمِيلٌ وَتُشْرِقُ الشَّمْسُ فَوْقَ السَّطْحِ.</div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 4: ورقة عمل 4: نشيد ما أطيب التفاح</div></div>
+<div class="sec-heading">السؤال الأول: أَكْمِلْ أَبْيَاتَ النَّشِيدِ بِمَا يُنَاسِبُهَا مِنَ الكَلِمَاتِ بَيْنَ القَوْسَيْنِ</div>
+<div class="ak-q-row">  <div class="ak-q">1. مَا أَطْيَبَ ....................! ثِمَارُهُ المُضِيئَةُ كَالنُّورِ فِي ....................</div>  <div class="ak-ans">Answer: التُّفَّاحِ / المِصْبَاحِ</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. هَلْ .................... أَحْمَرُ كَالوَرْدِ أَمْ أَصْفَرُ؟ طَعْمٌ لَهُ سُكَّرٌ .................... بِهِ يُنْثَرُ كَالمِسْكِ وَ ....................</div>  <div class="ak-ans">Answer: خَدُّهُ / عِطْرٌ / العَنْبَرِ</div></div>
+<div class="sec-heading">السؤال الثاني والثالث والرابع والخامس: اسْتَخْرِجْ وَاخْتَرْ وَأَجِبْ</div>
+<div class="ak-q-row">  <div class="ak-q">1. اسْتَخْرِجْ مِنَ النَّشِيدِ: (مُرَادِفُ يَنْتَشِرُ) - (حَرْفُ جَرٍّ) - (جَمْعُ تُفَّاحَةٍ) - (فِعْلٌ).</div>  <div class="ak-ans">Answer: مرادف ينتشر: يُنْثَرُ | حرف جر: فِي | جمع تفاحة: التُّفَّاحُ | فعل: لَاحَ / يُنْثَرُ</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. مَا مَعْنَى كَلِمَةِ «المِسْك»؟</div>  <div class="ak-ans">Answer: ب- الطِّيبُ وَالرَّائِحَةُ الزَّكِيَّةُ</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. طَعْمُ التُّفَّاحِ فِي النَّشِيدِ:</div>  <div class="ak-ans">Answer: ب- حُلْوٌ</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. مَا الفِكْرَةُ الرَّئِيسِيَّةُ لِلنَّشِيدِ؟</div>  <div class="ak-ans">Answer: وَصْفُ جَمَالِ ثِمَارِ التُّفَّاحِ وَطَعْمِهَا الحُلْوِ وَرَائِحَتِهَا الزَّكِيَّةِ كَالمِسْكِ وَالعَنْبَرِ.</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. مَا أَشْهَرُ ثَمَرَةٍ تَقُومُ بِزِرَاعَتِهَا دَوْلَةُ الإِمَارَاتِ؟</div>  <div class="ak-ans">Answer: التَّمْرُ (النَّخِيلُ)</div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 5: ورقة عمل 5: قصة خويلد والبطاطا</div></div>
+<div class="sec-heading">أَوَّلًا: اِقْرَأِ الفِقْرَةَ ثُمَّ أَجِبْ</div>
+<div class="ak-q-row">  <div class="ak-q">1. اسْتَخْرِجْ مِنَ الفِقْرَةِ: مَعْنَى «حُفْرَةٍ تَعِيشُ بِهَا بَعْضُ الحَيَوَانَاتِ»:</div>  <div class="ak-ans">Answer: جُحْرٍ</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. ضِدُّ كَلِمَةِ «فَوْقَ»:</div>  <div class="ak-ans">Answer: تَحْتَ</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. اسْمًا مِنَ الفِقْرَةِ:</div>  <div class="ak-ans">Answer: خُوَيْلِدٌ / الخُلْدُ / البَطَاطَا</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. حَرْفًا مِنَ الفِقْرَةِ:</div>  <div class="ak-ans">Answer: عَلَى / فِي / مِنْ</div></div>
+<div class="sec-heading">ثَانِيًا: حَوِّطِ الإِجَابَةَ الصَّحِيحَةَ وَضَعْ (✔) أَوْ (✖)</div>
+<div class="ak-q-row">  <div class="ak-q">1. ضِدُّ كَلِمَةِ «قَلِيلًا»:</div>  <div class="ak-ans">Answer: وَفِيرًا</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. نَوْعُ النَّصِّ فِي قِصَّةِ خُوَيْلِد:</div>  <div class="ak-ans">Answer: خَيَالِيَّة</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. فِي دَوْلَةِ الإِمَارَاتِ تُسَمَّى البَطَاطَا بِالـ ............</div>  <div class="ak-ans">Answer: بَطَاطَا</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. مَعْنَى كَلِمَةِ «خَرِيرُ المَاءِ»:</div>  <div class="ak-ans">Answer: صَوْتٌ يَحْدُثُ مِنْ جَرَيَانِ المَاءِ</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. ضَعْ (✔) أَوْ (✖): كَانَ خُوَيْلِدٌ يَعِيشُ فِي عُشٍّ فَوْقَ الشَّجَرَةِ.</div>  <div class="ak-ans">Answer: ✖</div></div>
+<div class="ak-q-row">  <div class="ak-q">6. ضَعْ (✔) أَوْ (✖): كَانَتْ ثَمَرَةُ البَطَاطَا تَمُدُّ خُوَيْلِدًا بِالطَّاقَةِ.</div>  <div class="ak-ans">Answer: ✔</div></div>
+<div class="ak-q-row">  <div class="ak-q">7. ضَعْ (✔) أَوْ (✖): أَصْبَحَ الخُلْدُ خُوَيْلِدٌ مُزَارِعًا نَشِيطًا.</div>  <div class="ak-ans">Answer: ✔</div></div>
+<div class="sec-heading">ثَالِثًا: أَجِبْ عَنِ الأَسْئِلَةِ الآتِيَةِ</div>
+<div class="ak-q-row">  <div class="ak-q">1. أَيْنَ يَعِيشُ خُوَيْلِدٌ؟</div>  <div class="ak-ans">Answer: فِي جُحْرِهِ تَحْتَ مَنْزِلِ عَائِلَةِ السَّيِّدِ أَبَاظَةَ.</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. عَلَى مَاذَا كَانَ يَتَغَذَّى الخُلْدُ خُوَيْلِدٌ؟</div>  <div class="ak-ans">Answer: عَلَى حَبَّاتِ البَطَاطَا الَّتِي تَمُدُّهُ بِالطَّاقَةِ.</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. مَا المُشْكِلَةُ الَّتِي وَاجَهَتِ الخُلْدَ؟</div>  <div class="ak-ans">Answer: غَادَرَتْ عَائِلَةُ السَّيِّدِ أَبَاظَةَ الَّتِي تَزْرَعُ البَطَاطَا.</div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 6: ورقة عمل 6: تدريبات الاختبار (الفعل الماضي والمضارع، التنوين، حروف العطف، بيت وسط العاصفة)</div></div>
+<div class="sec-heading">أَوَّلًا: الفِعْلُ المَاضِي وَالفِعْلُ المُضَارِعُ وَأَنْوَاعُ التَّنْوِينِ</div>
+<div class="ak-q-row">  <div class="ak-q">1. حَوِّلِ الفِعْلَ المَاضِيَ إِلَى فِعْلٍ مُضَارِعٍ: (ذَهَبَ ← ..........) ، (شَرِبَ ← ..........) ، (كَتَبَ ← ..........)</div>  <div class="ak-ans">Answer: يَذْهَبُ / يَشْرَبُ / يَكْتُبُ</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. نَوِّنْ كَلِمَةَ «بَحْر» بِأَنْوَاعِ التَّنْوِينِ الثَّلَاثَةِ: تَنْوِينُ الفَتْحِ (..........) ، تَنْوِينُ الضَّمِّ (..........) ، تَنْوِينُ الكَسْرِ (..........)</div>  <div class="ak-ans">Answer: بَحْرًا / بَحْرٌ / بَحْرٍ</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. نَوِّنْ كَلِمَةَ «نَحْلَة» بِتَنْوِينِ الفَتْحِ مَعَ مُرَاعَاةِ التَّاءِ المَرْبُوطَةِ: .......... (لِمَاذَا لَا نُضِيفُ أَلِفًا؟)</div>  <div class="ak-ans">Answer: نَحْلَةً (لِأَنَّ التَّاءَ المَرْبُوطَةَ لَا تُزَادُ بَعْدَهَا أَلِفٌ فِي تَنْوِينِ الفَتْحِ).</div></div>
+<div class="sec-heading">ثَانِيًا: حُرُوفُ العَطْفِ وَقِصَّةُ بَيْتٍ وَسْطَ العَاصِفَةِ وَنَشِيدُ اسْأَلْ اسْأَلْ</div>
+<div class="ak-q-row">  <div class="ak-q">1. أَكْمِلْ بِحَرْفِ عَطْفٍ مُنَاسِبٍ (وَ - فَ - ثُمَّ): «دَخَلَ المُعَلِّمُ .......... التَّلَامِيذُ»، «زَرَعَ الفَلَّاحُ الحَبَّ .......... حَصَدَهُ».</div>  <div class="ak-ans">Answer: دَخَلَ المُعَلِّمُ فَالـتَّلَامِيذُ (أو وَالتَّلَامِيذُ) / زَرَعَ الفَلَّاحُ الحَبَّ ثُمَّ حَصَدَهُ.</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. مَا مَعْنَى كَلِمَةِ «هَزَمَ» فِي الجُمْلَةِ: «هَزَمَ الطَّالِبُ الكَسَلَ»؟</div>  <div class="ak-ans">Answer: تَغَلَّبَ عَلَى (وَفَازَ عَلَيْهِ).</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. مَا مَعْنَى كَلِمَةِ «هَزِيمِ الرَّعْدِ»؟</div>  <div class="ak-ans">Answer: صَوْتُ الرَّعْدِ القَوِيُّ.</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. فِي نَشِيدِ «اسْأَلْ اسْأَلْ»: بِمَاذَا تَتَعَلَّمُ وَتَعْرِفُ كُلَّ جَدِيدٍ؟</div>  <div class="ak-ans">Answer: بِالسُّؤَالِ وَالبَحْثِ وَالقِرَاءَةِ وَالعِلْمِ.</div></div>
+</div></div>
+<div class="page-break"><div class="subject-banner">
+  <div class="subject-kicker">SUBJECT 2 OF 8 — ANSWER KEY</div>
+  <div class="subject-name">التربية الإسلامية — المسار (أ)  |  Islamic Education A</div>
+  <div class="subject-sub">Official Parent Answer Key — No Somali Translation Included</div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 1: ورقة عمل 1: درس آية الكرسي (القرآن الكريم)</div></div>
+<div class="sec-heading">السؤال الأول: ضَعْ عَلَامَةَ (✔) أَوْ (✖)</div>
+<div class="ak-q-row">  <div class="ak-q">1. آيَةُ الكُرْسِيِّ سَبَبٌ فِي دُخُولِ الجَنَّةِ.</div>  <div class="ak-ans">Answer: ✔</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. آيَةُ الكُرْسِيِّ أَعْظَمُ آيَةٍ فِي القُرْآنِ الكَرِيمِ.</div>  <div class="ak-ans">Answer: ✔</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. اللهُ يَحْفَظُ الأَرْضَ فَقَطْ.</div>  <div class="ak-ans">Answer: ✖</div></div>
+<div class="sec-heading">السؤال الثاني والثالث: مَعَانِي المُفْرَدَاتِ وَأَسْمَاءُ اللهِ الحُسْنَى</div>
+<div class="ak-q-row">  <div class="ak-q">1. صِلْ كُلَّ كَلِمَةٍ بِمَعْنَاهَا الصَّحِيحِ (1 إِلَى 5):</div>  <div class="ak-ans">Answer: 1-ب (الذي لا يموت) | 2-ج (المدبر لكل شيء) | 3-أ (النعاس) | 4-د (يطلب العفو والمغفرة) | 5-هـ (لا يتعبه ولا يعجزه)</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. عَدِّدْ أَسْمَاءَ اللهِ الحُسْنَى المَذْكُورَةَ فِي آيَةِ الكُرْسِيِّ (5 أَسْمَاءٍ):</div>  <div class="ak-ans">Answer: اللهُ، الحَيُّ، القَيُّومُ، العَلِيُّ، العَظِيمُ</div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 2: ورقة عمل 2: درس الإيمان بالرسل عليهم السلام</div></div>
+<div class="sec-heading">السؤال الأول: صِلْ بَيْنَ كُلِّ عِبَارَةٍ وَالرَّقْمِ المُنَاسِبِ (4 / 5 / 25)</div>
+<div class="ak-q-row">  <div class="ak-q">1. الإِيمَانُ بِالرُّسُلِ هُوَ الرُّكْنُ ............ مِن أَرْكَانِ الإِيمَانِ.</div>  <div class="ak-ans">Answer: 4 (الرَّابِع)</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. عَدَدُ أُولِي العَزْمِ مِنَ الرُّسُلِ: ............</div>  <div class="ak-ans">Answer: 5</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. عَدَدُ الرُّسُلِ المَذْكُورِينَ فِي القُرْآنِ الكَرِيمِ: ............</div>  <div class="ak-ans">Answer: 25</div></div>
+<div class="sec-heading">السؤال الثاني: ضَعْ (✔) أَوْ (✖)</div>
+<div class="ak-q-row">  <div class="ak-q">1. أَرْسَلَ اللهُ سُبْحَانَهُ الرُّسُلَ لِيَدْعُوا النَّاسَ إِلَى عِبَادَةِ اللهِ وَحْدَهُ.</div>  <div class="ak-ans">Answer: ✔</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. نَجَّى اللهُ تَعَالَى سَيِّدَنَا إِبْرَاهِيمَ وَمَنْ آمَنَ مَعَهُ مِنَ الغَرَقِ.</div>  <div class="ak-ans">Answer: ✖</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. أَمَرَ اللهُ سَيِّدَنَا نُوحًا عَلَيْهِ السَّلَامُ أَنْ يَحْمِلَ مَعَهُ فِي السَّفِينَةِ مِنْ كُلٍّ زَوْجَيْنِ اثْنَيْنِ.</div>  <div class="ak-ans">Answer: ✔</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. خَاتَمُ الأَنْبِيَاءِ هُوَ سَيِّدُنَا نُوحٌ عَلَيْهِ السَّلَامُ.</div>  <div class="ak-ans">Answer: ✖</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. مِنْ صِفَاتِ الرُّسُلِ عَلَيْهِمُ السَّلَامُ: الحِكْمَةُ (وَالصِّدْقُ وَالأَمَانَةُ).</div>  <div class="ak-ans">Answer: ✔</div></div>
+<div class="sec-heading">السؤال الثالث والرابع: أَجِبْ</div>
+<div class="ak-q-row">  <div class="ak-q">1. اكْتُبْ أَسْمَاءَ أُولِي العَزْمِ مِنَ الرُّسُلِ الخَمْسَةِ:</div>  <div class="ak-ans">Answer: نُوحٌ، إِبْرَاهِيمُ، مُوسَى، عِيسَى، مُحَمَّدٌ (عَلَيْهِمُ الصَّلَاةُ وَالسَّلَامُ).</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. تَخَيَّلْ لَوْ أَنَّ اللهَ تَعَالَى لَمْ يُرْسِلْ لَنَا رُسُلًا، كَيْفَ سَتَكُونُ حَيَاةُ النَّاسِ؟</div>  <div class="ak-ans">Answer: سَتَكُونُ حَيَاةُ النَّاسِ فِي ضَلَالٍ وَجَهْلٍ وَلَا يَعْرِفُونَ طَرِيقَ الخَيْرِ وَعِبَادَةِ اللهِ.</div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 3: ورقة عمل 3: درس أحب الخير لأخي</div></div>
+<div class="sec-heading">الحَدِيثُ الشَّرِيفُ: عَنْ أَنَسِ بْنِ مَالِكٍ رَضِيَ اللهُ عَنْهُ عَنِ النَّبِيِّ ﷺ قَالَ: «لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ»</div>
+<div class="ak-q-row">  <div class="ak-q">1. صَنِّفْ: حَزِنَ يَاسِرٌ لَمَّا رَأَى مَنْزِلَ صَدِيقِهِ أَجْمَلَ مِنْ مَنْزِلِهِ. (مُحِبٌّ لِأَخِيهِ / غَيْرُ مُحِبٍّ لِأَخِيهِ)</div>  <div class="ak-ans">Answer: غَيْرُ مُحِبٍّ لِأَخِيهِ</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. صَنِّفْ: فَرِحَ رَاشِدٌ عِنْدَمَا سَاعَدَ زَمِيلَهُ فِي حَلِّ المَسَائِلِ الصَّعْبَةِ. (مُحِبٌّ لِأَخِيهِ / غَيْرُ مُحِبٍّ لِأَخِيهِ)</div>  <div class="ak-ans">Answer: مُحِبٌّ لِأَخِيهِ</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. ضَعْ (✔) أَوْ (✖): وَقَعَ صَدِيقُهُ عَلَى الأَرْضِ فَضَحِكُوا وَسَخِرُوا مِنْهُ.</div>  <div class="ak-ans">Answer: ✖</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. ضَعْ (✔) أَوْ (✖): شَاهَدَ زَمِيلَهُ يُخْطِئُ فِي الوُضُوءِ فَعَلَّمَهُ الوُضُوءَ الصَّحِيحَ.</div>  <div class="ak-ans">Answer: ✔</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. ضَعْ (✔) أَوْ (✖): أُحِبُّ لِصَدِيقِي الشَّرَّ.</div>  <div class="ak-ans">Answer: ✖</div></div>
+<div class="ak-q-row">  <div class="ak-q">6. أَكْمِلِ الفَرَاغَ: أَنَا أُحِبُّ لِزَمِيلِي مَا أُحِبُّ لِـ .................... .</div>  <div class="ak-ans">Answer: نَفْسِي</div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 4: ورقة عمل 4: الطهارة ونواقض الوضوء</div></div>
+<div class="sec-heading">السؤال الأول: اخْتَرِ الإِجَابَةَ الصَّحِيحَةَ</div>
+<div class="ak-q-row">  <div class="ak-q">1. عِنْدَ دُخُولِ الخَلَاءِ نَدْخُلُ بِالرِّجْلِ ............</div>  <div class="ak-ans">Answer: ب- اليُسْرَى</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. مِنْ آدَابِ قَضَاءِ الحَاجَةِ ............</div>  <div class="ak-ans">Answer: أ- يَسْتَتِرُ مِنَ النَّاسِ</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. مِنْ مُبْطِلَاتِ الوُضُوءِ ............</div>  <div class="ak-ans">Answer: ج- النَّوْمُ العَمِيقُ</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. نَقُولُ بَعْدَ الخُرُوجِ مِنَ الخَلَاءِ ............</div>  <div class="ak-ans">Answer: ب- غُفْرَانَكَ</div></div>
+<div class="sec-heading">السؤال الثاني والثالث: نَوَاقِضُ الوُضُوءِ وَدُعَاءُ الدُّخُولِ</div>
+<div class="ak-q-row">  <div class="ak-q">1. اذْكُرْ ثَلَاثَةً مِنْ نَوَاقِضِ الوُضُوءِ (مُبْطِلَاتِهِ):</div>  <div class="ak-ans">Answer: 1- البَوْلُ أَوِ الغَائِطُ أَوِ الرِّيحُ  2- النَّوْمُ العَمِيقُ  3- الإِغْمَاءُ</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. اكْتُبْ دُعَاءَ دُخُولِ الخَلَاءِ:</div>  <div class="ak-ans">Answer: بِسْمِ اللهِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الخُبُثِ وَالخَبَائِثِ.</div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 5: ورقة عمل 5: علي بن أبي طالب رَضِيَ اللهُ عَنْهُ</div></div>
+<div class="sec-heading">السؤال الأول: ضَعْ (✔) أَوْ (✖)</div>
+<div class="ak-q-row">  <div class="ak-q">1. عَلِيُّ بْنُ أَبِي طَالِبٍ رَضِيَ اللهُ عَنْهُ أَوَّلُ مَنْ أَسْلَمَ مِنَ الرِّجَالِ.</div>  <div class="ak-ans">Answer: ✖ (أَوَّلُ مَنْ أَسْلَمَ مِنَ الصِّبْيَانِ / الفِتْيَانِ)</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. تَعَلَّمَ عَلِيُّ بْنُ أَبِي طَالِبٍ القِرَاءَةَ وَالكِتَابَةَ وَهُوَ صَغِيرٌ.</div>  <div class="ak-ans">Answer: ✔</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. مِنْ صِفَاتِ عَلِيِّ بْنِ أَبِي طَالِبٍ القَسْوَةُ وَالخَوْفُ.</div>  <div class="ak-ans">Answer: ✖</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. عَاشَ عَلِيُّ بْنُ أَبِي طَالِبٍ فِي بَيْتِ النَّبِيِّ ﷺ مُنْذُ صِغَرِهِ.</div>  <div class="ak-ans">Answer: ✔</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. عَلِيُّ بْنُ أَبِي طَالِبٍ هُوَ أَحَدُ العَشَرَةِ المُبَشَّرِينَ بِالجَنَّةِ.</div>  <div class="ak-ans">Answer: ✔</div></div>
+<div class="sec-heading">السؤال الثاني والثالث: اخْتَرْ وَأَجِبْ</div>
+<div class="ak-q-row">  <div class="ak-q">1. تَزَوَّجَ عَلِيُّ بْنُ أَبِي طَالِبٍ بِالسَّيِّدَةِ ............ بِنْتِ النَّبِيِّ ﷺ رَضِيَ اللهُ عَنْهَا.</div>  <div class="ak-ans">Answer: فَاطِمَة</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. عَلِيُّ بْنُ أَبِي طَالِبٍ هُوَ ............ النَّبِيِّ ﷺ.</div>  <div class="ak-ans">Answer: ابْنُ عَمِّ</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. لِمَاذَا طَلَبَ النَّبِيُّ ﷺ مِنْ عَلِيِّ بْنِ أَبِي طَالِبٍ أَنْ يَبْقَى فِي مَكَّةَ لَيْلَةَ الهِجْرَةِ؟</div>  <div class="ak-ans">Answer: لِيُؤَدِّيَ الأَمَانَاتِ إِلَى أَصْحَابِهَا.</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. اذْكُرْ بَعْضًا مِنْ أَبْنَاءِ عَلِيِّ بْنِ أَبِي طَالِبٍ رَضِيَ اللهُ عَنْهُ (3 أَبْنَاء):</div>  <div class="ak-ans">Answer: 1- الحَسَنُ  2- الحُسَيْنُ  3- المُحْسِنُ (أو عَبْدُ اللهِ / العَبَّاسُ)</div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 6: ورقة عمل 6: مراجعة منتصف العام الشاملة + درس أنا أصلي</div></div>
+<div class="sec-heading">أَوَّلًا: دَرْسُ أَنَا أُصَلِّي — ضَعْ (✔) أَوْ (✖)</div>
+<div class="ak-q-row">  <div class="ak-q">1. عِنْدَمَا أَسْجُدُ أَقُولُ: سُبْحَانَ رَبِّيَ الأَعْلَى مَرَّتَيْنِ.</div>  <div class="ak-ans">Answer: ✖ (ثَلَاثَ مَرَّاتٍ)</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. دُعَاءُ الِاسْتِفْتَاحِ يَكُونُ فِي نِهَايَةِ الصَّلَاةِ.</div>  <div class="ak-ans">Answer: ✖</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. صَلَاةُ الفَجْرِ ثَلَاثُ رَكَعَاتٍ.</div>  <div class="ak-ans">Answer: ✖ (رَكْعَتَانِ)</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. يَسْتَقْبِلُ المُسْلِمُ القِبْلَةَ أَثْنَاءَ الصَّلَاةِ وَلَا يَلْتَفِتُ.</div>  <div class="ak-ans">Answer: ✔</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. أَدْعُو فِي سُجُودِي أَنْ يَحْفَظَ اللهُ بَلَدِي.</div>  <div class="ak-ans">Answer: ✔</div></div>
+<div class="ak-q-row">  <div class="ak-q">6. يَجِبُ قِرَاءَةُ سُورَةِ النَّاسِ فِي كُلِّ رَكْعَةٍ مِنَ الصَّلَاةِ.</div>  <div class="ak-ans">Answer: ✖ (سُورَةُ الفَاتِحَةِ)</div></div>
+<div class="sec-heading">ثَانِيًا: أَكْمِلِ الفَرَاغَاتِ بِمَا يُنَاسِبُهَا + فَوَائِدُ آيَةِ الكُرْسِيِّ</div>
+<div class="ak-q-row">  <div class="ak-q">1. نَقْرَأُ فِي الرَّكْعَةِ الأُولَى سُورَةَ ............ وَسُورَةً قَصِيرَةً أَوْ بَعْضًا مِنْ آيَاتِ القُرْآنِ الكَرِيمِ.</div>  <div class="ak-ans">Answer: الفَاتِحَةِ</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. تَبْدَأُ الصَّلَاةُ بِـ ............ وَتَنْتَهِي بِـ ............ .</div>  <div class="ak-ans">Answer: تَكْبِيرَةِ الإِحْرَامِ / السَّلَامِ</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. فِي الجُلُوسِ الأَخِيرِ أَقْرَأُ التَّشَهُّدَ وَ ............ .</div>  <div class="ak-ans">Answer: الصَّلَاةَ الإِبْرَاهِيمِيَّةَ</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. عِنْدَمَا أَرْكَعُ أَقُولُ: سُبْحَانَ رَبِّيَ العَظِيمِ ............ مَرَّاتٍ، وَعِنْدَمَا ............ أَقُولُ: سُبْحَانَ رَبِّيَ الأَعْلَى ثَلَاثَ مَرَّاتٍ.</div>  <div class="ak-ans">Answer: ثَلَاثَ / أَسْجُدُ</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. مَا فَائِدَةُ قِرَاءَةِ آيَةِ الكُرْسِيِّ قَبْلَ النَّوْمِ وَبَعْدَ كُلِّ صَلَاةٍ؟</div>  <div class="ak-ans">Answer: تَحْفَظُنَا مِنَ الأَحْلَامِ المُزْعِجَةِ، وَقِرَاءَتُهَا بَعْدَ كُلِّ صَلَاةٍ سَبَبٌ لِدُخُولِ الجَنَّةِ.</div></div>
+</div></div>
+
+<div class="page-break rough-notes-page">
+  <div class="rough-notes-header">
+    <div><strong>التربية الإسلامية — المسار (أ)  |  Islamic Education A</strong> — Practice &amp; Rough Work</div>
+    <div style="font-size:9.5pt;color:#444;">مساحة للملاحظات والحل الإضافي  •  Term 1</div>
+  </div>
+  <p style="font-size:9.5pt;color:#444;margin:0 0 6pt 0;">
+    (Extra writing sheet kept for clean double-sided printing so the next subject starts on a fresh right-hand odd page.)
+  </p>
+  <div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div>
+</div>
+
+<div class="page-break"><div class="subject-banner">
+  <div class="subject-kicker">SUBJECT 3 OF 8 — ANSWER KEY</div>
+  <div class="subject-name">الدراسات الاجتماعية — المسار (أ)  |  UAE Social Studies A</div>
+  <div class="subject-sub">Official Parent Answer Key — No Somali Translation Included</div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 1: ورقة عمل 1: كوكبنا الأرضي (الحركة اليومية والسنوية)</div></div>
+<div class="sec-heading">السؤال الأول والثاني: مكونات الأرض وصح أم خطأ</div>
+<div class="ak-q-row">  <div class="ak-q">1. صِلْ مَا تَرَاهُ عَلَى الكُرَةِ الأَرْضِيَّةِ: اللَّوْنُ الأَزْرَقُ يُمَثِّلُ (..........) ، وَاللَّوْنُ الأَخْضَرُ وَالبُنِّيُّ يُمَثِّلُ (..........) ، وَالْغِلَافُ الَّذِي يَتَنَفَّسُ مِنْهُ الإِنْسَانُ يُسَمَّى (..........). [اليَابِسَة - المَاء - الهَوَاء]</div>  <div class="ak-ans">Answer: اللَّوْنُ الأَزْرَقُ: المَاءُ | الأَخْضَرُ وَالبُنِّيُّ: اليَابِسَةُ | الغِلَافُ: الهَوَاءُ</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. ضَعْ (✔) أَوْ (✖): تَدُورُ الأَرْضُ حَوْلَ نَفْسِهَا كُلَّ 24 سَاعَةٍ فَيَحْدُثُ اللَّيْلُ وَالنَّهَارُ.</div>  <div class="ak-ans">Answer: ✔</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. ضَعْ (✔) أَوْ (✖): الكَائِنَاتُ الحَيَّةُ لَا تَعِيشُ عَلَى كَوْكَبِ الأَرْضِ.</div>  <div class="ak-ans">Answer: ✖</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. ضَعْ (✔) أَوْ (✖): يُسَمَّى كَوْكَبُ الأَرْضِ بِالكَوْكَبِ الأَصْفَرِ.</div>  <div class="ak-ans">Answer: ✖</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. ضَعْ (✔) أَوْ (✖): كَوْكَبُ الأَرْضِ دَائِرِيُّ الشَّكْلِ (كُرَوِيٌّ).</div>  <div class="ak-ans">Answer: ✔</div></div>
+<div class="sec-heading">السؤال الثالث والرابع: اخْتَرِ الإِجَابَةَ الصَّحِيحَةَ</div>
+<div class="ak-q-row">  <div class="ak-q">1. دَوَرَانُ الأَرْضِ حَوْلَ الشَّمْسِ يَنْتُجُ عَنْهُ ............</div>  <div class="ak-ans">Answer: ب- الفُصُولُ الأَرْبَعَةُ</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. دَوَرَانُ الأَرْضِ حَوْلَ نَفْسِهَا يَنْتُجُ عَنْهُ ............</div>  <div class="ak-ans">Answer: ج- اللَّيْلُ وَالنَّهَارُ</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. يُسَمَّى كَوْكَبُ الأَرْضِ بِالكَوْكَبِ ............</div>  <div class="ak-ans">Answer: ب- الأَزْرَقِ</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. يُمَثِّلُ اللَّوْنُ الأَزْرَقُ فِي الكُرَةِ الأَرْضِيَّةِ ............ وَاللَّوْنُ الأَخْضَرُ يُمَثِّلُ ............</div>  <div class="ak-ans">Answer: اللَّوْنُ الأَزْرَقُ: المَاءُ | اللَّوْنُ الأَخْضَرُ: اليَابِسَةُ</div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 2: ورقة عمل 2: المهن والتعليم قديماً</div></div>
+<div class="sec-heading">السؤال الأول: ضَعْ (✔) أَوْ (✖)</div>
+<div class="ak-q-row">  <div class="ak-q">1. كَانَ المُطَوَّعُ يُعَلِّمُ الأَوْلَادَ القُرْآنَ فِي الكُتَّابِ.</div>  <div class="ak-ans">Answer: ✔</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. المُطَوَّعَةُ تُعَلِّمُ البَنَاتِ الأَخْلَاقَ وَالقُرْآنَ فِي بَيْتِهَا.</div>  <div class="ak-ans">Answer: ✔</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. صَيْدُ السَّمَكِ هُوَ المِهْنَةُ الأَسَاسِيَّةُ لِأَهْلِ الجِبَالِ.</div>  <div class="ak-ans">Answer: ✖</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. أَهْلُ المَنَاطِقِ الدَّاخِلِيَّةِ يَشْتَهِرُونَ بِالزِّرَاعَةِ وَالرَّعْيِ.</div>  <div class="ak-ans">Answer: ✔</div></div>
+<div class="sec-heading">السؤال الثاني والثالث والرابع: صِلْ وَفَكِّرْ ثُمَّ أَجِبْ</div>
+<div class="ak-q-row">  <div class="ak-q">1. صِلْ كُلَّ بِيئَةٍ بِمِهْنَتِهَا المُنَاسِبَةِ (أَهْلُ الجِبَالِ / الدَّاخِلِ / السَّاحِلِ):</div>  <div class="ak-ans">Answer: أَهْلُ الجِبَالِ ← صِنَاعَةُ الفَخَّارِ | أَهْلُ الدَّاخِلِ ← الزِّرَاعَةُ وَالرَّعْيُ | أَهْلُ السَّاحِلِ ← الغَوْصُ وَالصَّيْدُ</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. تَخَيَّلْ أَنَّكَ تَعِيشُ فِي المَنَاطِقِ الدَّاخِلِيَّةِ، مَا هِيَ المِهَنُ الَّتِي سَتُمَارِسُهَا لِتَأْمِينِ غِذَائِكَ كَمَا فَعَلَ الأَجْدَادُ؟</div>  <div class="ak-ans">Answer: الزِّرَاعَةُ وَالرَّعْيُ (تَرْبِيَةُ الحَيَوَانَاتِ).</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. لَوْ كُنْتَ تَعِيشُ قَدِيمًا فِي قَرْيَةٍ بِجِوَارِ البَحْرِ، أَيَّ الأَدَوَاتِ سَتَخْتَارُ؟ (الشَّبَكَةُ وَالقَارِبُ / الفَأْسُ وَالمِحْرَاثُ) وَلِمَاذَا؟</div>  <div class="ak-ans">Answer: أَخْتَارُ الشَّبَكَةَ وَالقَارِبَ؛ لِأَنَّنِي سَأَعْمَلُ فِي مِهْنَةِ الصَّيْدِ الَّتِي تَحْتَاجُ إِلَى الشَّبَكَةِ وَالقَارِبِ.</div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 3: ورقة عمل 3: اتحاد بلادي والخطوات التاريخية</div></div>
+<div class="sec-heading">السؤال الأول والثاني: صَحْ أَمْ خَطَأْ وَتَصْنِيفُ الإِنْجَازَاتِ</div>
+<div class="ak-q-row">  <div class="ak-q">1. ضَعْ (✔) أَوْ (✖): الشَّيْخُ زَايِد بْنُ سُلْطَان آل نَهْيَان أَوَّلُ مَنْ فَكَّرَ فِي الِاتِّحَادِ.</div>  <div class="ak-ans">Answer: ✔</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. ضَعْ (✔) أَوْ (✖): اجْتِمَاعُ عَرْقُوبِ السَّدِيرَةِ هُوَ ثَانِي خُطُوَاتِ قِيَامِ الِاتِّحَادِ.</div>  <div class="ak-ans">Answer: ✖</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. ضَعْ (✔) أَوْ (✖): الشَّيْخُ مُحَمَّد بْنُ رَاشِد آل مَكْتُوم هُوَ حَاكِمُ دُبَيّ.</div>  <div class="ak-ans">Answer: ✔</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. ضَعْ (✔) أَوْ (✖): المَدَارِسُ مِنَ الخِدْمَاتِ الصِّحِّيَّةِ.</div>  <div class="ak-ans">Answer: ✖</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. صَنِّفِ الإِنْجَازَاتِ التَّالِيَةَ (تَعْلِيمِيَّة / صِحِّيَّة / عُمْرَانِيَّة / عَسْكَرِيَّة): بِنَاءُ المَدَارِسِ وَالجَامِعَاتِ - إِنْشَاءُ المُسْتَشْفَيَاتِ - تَعْبِيدُ الطُّرُقِ وَبِنَاءُ الجُسُورِ - تَأْسِيسُ القُوَّاتِ المُسَلَّحَةِ.</div>  <div class="ak-ans">Answer: تَعْلِيمِيَّة: بِنَاءُ المَدَارِسِ وَالجَامِعَاتِ | صِحِّيَّة: إِنْشَاءُ المُسْتَشْفَيَاتِ | عُمْرَانِيَّة: تَعْبِيدُ الطُّرُقِ وَبِنَاءُ الجُسُورِ | عَسْكَرِيَّة: تَأْسِيسُ القُوَّاتِ المُسَلَّحَةِ</div></div>
+<div class="sec-heading">السؤال الثالث والرابع: تَرْتِيبُ خُطُوَاتِ قِيَامِ الِاتِّحَادِ وَأَكْمِلِ الفَرَاغَ</div>
+<div class="ak-q-row">  <div class="ak-q">1. رَتِّبْ خُطُوَاتِ قِيَامِ الِاتِّحَادِ (1 إِلَى 4): [ قِيَامُ الِاتِّحَادِ  |  اجْتِمَاعُ دُبَيّ الأَوَّلُ  |  اجْتِمَاعُ عَرْقُوبِ السَّدِيرَةِ  |  اجْتِمَاعُ دُبَيّ الثَّانِي ]</div>  <div class="ak-ans">Answer: 1- اجْتِمَاعُ عَرْقُوبِ السَّدِيرَةِ  2- اجْتِمَاعُ دُبَيّ الأَوَّلُ  3- اجْتِمَاعُ دُبَيّ الثَّانِي  4- قِيَامُ الِاتِّحَادِ (2 ديسمبر 1971)</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. أَكْمِلْ بِـ (عَلَمَ / السِّلَاحِ): «إِذَا كُنْتَ تَعْمَلُ ضَابِطًا فِي القُوَّاتِ المُسَلَّحَةِ لِحِمَايَةِ وَطَنِكَ الغَالِي فَأَنْتَ بِحَاجَةٍ إِلَى ............ كَيْ تَرْفَعَ ............ بِلَادِكَ.»</div>  <div class="ak-ans">Answer: السِّلَاحِ / عَلَمَ</div></div>
+</div>
+<div class="rtl">
+<div class="ws-header">  <div class="ws-title">WS 4: ورقة عمل 4: بوكليت نصف العام (الهوية الوطنية والتراث والمياه)</div></div>
+<div class="sec-heading">السؤال الأول والثاني: المَفَاهِيمُ التُّرَاثِيَّةُ وَالمِهَنُ القَدِيمَةُ</div>
+<div class="ak-q-row">  <div class="ak-q">1. لُعْبَةٌ تُرَاثِيَّةٌ قَدِيمَةٌ كَانَ يَلْعَبُهَا الأَطْفَالُ: ............</div>  <div class="ak-ans">Answer: الصَّقْلَة</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. التَّعَاوُنُ بَيْنَ أَفْرَادِ المُجْتَمَعِ: ............</div>  <div class="ak-ans">Answer: التَّرَابُط</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. السُّلُوكُ وَالآدَابُ الحَسَنَةُ الَّتِي نَلْتَزِمُ بِهَا: ............</div>  <div class="ak-ans">Answer: السَّنَع</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. ضَعْ (✔) أَوْ (✖): كَانَتِ النِّسَاءُ قَدِيمًا يَصْنَعْنَ التَّلِّي.</div>  <div class="ak-ans">Answer: ✔</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. ضَعْ (✔) أَوْ (✖): الصَّقْلَةُ مِنَ الأَلْعَابِ الحَدِيثَةِ.</div>  <div class="ak-ans">Answer: ✖</div></div>
+<div class="ak-q-row">  <div class="ak-q">6. ضَعْ (✔) أَوْ (✖): صِنَاعَةُ الخُوصِ مِنَ المِهَنِ الحَدِيثَةِ.</div>  <div class="ak-ans">Answer: ✖</div></div>
+<div class="ak-q-row">  <div class="ak-q">7. ضَعْ (✔) أَوْ (✖): الغَوْصُ عَلَى اللُّؤْلُؤِ مِنَ المِهَنِ القَدِيمَةِ.</div>  <div class="ak-ans">Answer: ✔</div></div>
+<div class="sec-heading">السؤال الثالث والرابع: تَصْنِيفُ أَنْوَاعِ المِيَاهِ وَأَكْمِلِ العِبَارَاتِ</div>
+<div class="ak-q-row">  <div class="ak-q">1. صَنِّفْ أَنْوَاعَ المِيَاهِ فِي الإِمَارَاتِ إِلَى (مِيَاهٍ سَطْحِيَّةٍ) وَ (مِيَاهٍ جَوْفِيَّةٍ): [البِحَار - الأَنْهَار - الأَوْدِيَة - الآبَار - العُيُون وَاليَنَابِيع]</div>  <div class="ak-ans">Answer: مِيَاهٌ سَطْحِيَّةٌ: البِحَارُ، الأَنْهَارُ، الأَوْدِيَةُ | مِيَاهٌ جَوْفِيَّةٌ: الآبَارُ، العُيُونُ وَاليَنَابِيعُ</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. أَوَّلُ اجْتِمَاعٍ لِقِيَامِ الِاتِّحَادِ كَانَ فِي مَنْطِقَةِ ............</div>  <div class="ak-ans">Answer: عَرْقُوب السَّدِيرَة</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. نَائِبُ رَئِيسِ الدَّوْلَةِ الحَالِي الشَّيْخُ ............</div>  <div class="ak-ans">Answer: مُحَمَّد بْن رَاشِد</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. المَكَانُ الَّذِي تُوجَدُ فِيهِ الأَرْضُ وَالشَّمْسُ وَالقَمَرُ ............</div>  <div class="ak-ans">Answer: الفَضَاء</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. مِنَ المِهَنِ القَدِيمَةِ لِلْأَجْدَادِ ............</div>  <div class="ak-ans">Answer: صِنَاعَة السُّفُن</div></div>
+<div class="ak-q-row">  <div class="ak-q">6. أُغْلِقُ صُنْبُورَ المَاءِ لِأُسَاهِمَ فِي تَوْفِيرِ ............</div>  <div class="ak-ans">Answer: المِيَاه</div></div>
+</div></div>
+<div class="page-break"><div class="subject-banner">
+  <div class="subject-kicker">SUBJECT 4 OF 8 — ANSWER KEY</div>
+  <div class="subject-name">English  |  اللغة الإنجليزية</div>
+  <div class="subject-sub">Official Parent Answer Key — No Somali Translation Included</div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 1: Worksheet 1: Reading Comprehension 01 (The Wise Bird)</div></div>
+<div class="sec-heading">Read the passage carefully and answer the questions below</div>
+<div class="ak-q-row">  <div class="ak-q">1. Why did the man catch the bird?</div>  <div class="ak-ans">Answer: b) He liked its sweet song and wanted it to sing for him.</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. How did the bird escape?</div>  <div class="ak-ans">Answer: c) It asked the man to set it free and promised advice.</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. What was the first thing the bird told the man?</div>  <div class="ak-ans">Answer: a) Never believe a captive's promise</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. What did the bird do after giving advice?</div>  <div class="ak-ans">Answer: b) It flew away happily</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. Where was the man resting when he heard the bird?</div>  <div class="ak-ans">Answer: The man was resting under a tree.</div></div>
+<div class="ak-q-row">  <div class="ak-q">6. What did the bird say about birds in cages?</div>  <div class="ak-ans">Answer: The bird said that birds never sing in a cage.</div></div>
+<div class="ak-q-row">  <div class="ak-q">7. Why is it important to respect the freedom of animals and birds?</div>  <div class="ak-ans">Answer: Because animals and birds feel happy and safe when they are free in nature.</div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 2: Worksheet 2: Lesson 1 — The Grateful Gull (Story Chart)</div></div>
+<div class="sec-heading">Activity: Read the story 'The Grateful Gull' and complete the story chart</div>
+<div class="ak-q-row">  <div class="ak-q">1. Who is the story about?</div>  <div class="ak-ans">Answer: Betty, her Mother, Father, and a little gull.</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. What happened first? (To the gull)</div>  <div class="ak-ans">Answer: The gull's wings were covered with oil from a ship, so she could not fly.</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. Who helped whom first?</div>  <div class="ak-ans">Answer: Betty and her mother helped the gull by cleaning the oil off her wings.</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. What happened next? (With Betty's father)</div>  <div class="ak-ans">Answer: Betty's father's boat got lost in the thick fog at sea.</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. Who helped whom next?</div>  <div class="ak-ans">Answer: The gull helped Betty's father by screeching loudly and guiding his boat safely to shore.</div></div>
+<div class="ak-q-row">  <div class="ak-q">6. Complete the moral: From Betty and her mother we learned __________; from the gull we learned __________.</div>  <div class="ak-ans">Answer: From Betty and her mother we learned kindness; from the gull we learned to be grateful.</div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 3: Worksheet 3: Common Nouns — Singular and Plural</div></div>
+<div class="sec-heading">Write the singular and plural forms in the table below</div>
+<div class="ak-q-row">  <div class="ak-q">Write the missing singular and plural words for rows 1 to 8 above (remember -es for bus/box):</div>  <div class="ak-ans">Answer: 1. a cat -&gt; cats | 2. a car -&gt; cars | 3. a book -&gt; books | 4. a bus -&gt; buses | 5. a box -&gt; boxes | 6. a chair -&gt; chairs | 7. a tree -&gt; trees | 8. a cup -&gt; cups</div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 4: Worksheet 4: Grammar — Countable and Uncountable Nouns</div></div>
+<div class="sec-heading">I. Circle the Correct Word</div>
+<div class="ak-q-row">  <div class="ak-q">1. I have two ( apple / apples ) in my bag.</div>  <div class="ak-ans">Answer: apples</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. She drinks ( milk / milks ) every morning.</div>  <div class="ak-ans">Answer: milk</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. He has three ( pen / pens ) on his desk.</div>  <div class="ak-ans">Answer: pens</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. There is ( sand / sands ) on the beach.</div>  <div class="ak-ans">Answer: sand</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. I eat ( rice / rices ) for lunch.</div>  <div class="ak-ans">Answer: rice</div></div>
+<div class="sec-heading">II. Sort the Words Into the Correct Column</div>
+<div class="ak-q-row">  <div class="ak-q">Write each word from the box into the Countable or Uncountable column above:</div>  <div class="ak-ans">Answer: Countable: egg, chair, flower, ball, book, cat, pen, apple | Uncountable: juice, sugar, water, air, rice, milk, sand</div></div>
+<div class="sec-heading">III. Fill in the Blanks &amp; IV. Correct the Mistake</div>
+<div class="ak-q-row">  <div class="ak-q">1. I have four __________ in my bag.   |   2. She poured __________ into the glass.</div>  <div class="ak-ans">Answer: 1. books | 2. water</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. There are three __________ in the garden.   |   4. He added __________ to the tea.</div>  <div class="ak-ans">Answer: 3. flowers | 4. sugar</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. I can see two __________ on the table.   |   6. The baby drinks __________ every morning.</div>  <div class="ak-ans">Answer: 5. eggs | 6. milk</div></div>
+<div class="ak-q-row">  <div class="ak-q">7. We kicked the __________ in the playground.   |   8. Mother cooked __________ for dinner.</div>  <div class="ak-ans">Answer: 7. balls | 8. rice</div></div>
+<div class="ak-q-row">  <div class="ak-q">9. Correct the mistakes: (a) I drink two milks every day.  (b) She has three rices for lunch.  (c) I have one sugars in my tea.</div>  <div class="ak-ans">Answer: (a) I drink milk every day. (b) She has rice for lunch. (c) I have one spoon of sugar in my tea (or I have sugar in my tea).</div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 5: Worksheet 5: Reading Comprehension 02 (Freddie Frog &amp; Betty Bee)</div></div>
+<div class="sec-heading">A. Read this passage and answer the questions</div>
+<div class="ak-q-row">  <div class="ak-q">1. Complete the last line of the story on your own: He ______________________________.</div>  <div class="ak-ans">Answer: He stopped being lazy and became active like the other frogs.</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. Why did Freddie shout at the other frogs?</div>  <div class="ak-ans">Answer: He shouted at them because they were croaking together at night and disturbing him.</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. Write what the other frogs in the pond do in a day (unlike lazy Freddie):</div>  <div class="ak-ans">Answer: They jump, swim, and meet at night to croak together.</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. Write the opposites of these words from the passage: a. hate × ______  b. quiet × ______  c. big × ______</div>  <div class="ak-ans">Answer: a. love / like  b. loud / noisy  c. small / little</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. Name 3 animals and the sounds they make (e.g., frogs croak, bees buzz):</div>  <div class="ak-ans">Answer: Dogs bark, cats meow, lions roar (or ducks quack, cows moo).</div></div>
+<div class="ak-q-row">  <div class="ak-q">6. Instead of shouting 'BE QUIET', how can you say the same thing in a nice and gentle way?</div>  <div class="ak-ans">Answer: Please be quiet / Could you please speak softly?</div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 6: Worksheet 6: Pronouns Worksheet (Subject &amp; Object Pronouns)</div></div>
+<div class="sec-heading">A. Complete the sentences with the correct word from the box</div>
+<div class="ak-q-row">  <div class="ak-q">1. Varun and I are out in the park. __________ are playing with friends.</div>  <div class="ak-ans">Answer: We</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. Sumi is in Nagpur this week. __________ is visiting her grandparents.</div>  <div class="ak-ans">Answer: She</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. Listen carefully, children. __________ must all come to school on Saturday.</div>  <div class="ak-ans">Answer: You</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. The sun is high in the sky. __________ is shining brightly.</div>  <div class="ak-ans">Answer: It</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. My parents are in the kitchen. __________ are making dosas.</div>  <div class="ak-ans">Answer: They</div></div>
+<div class="sec-heading">B. Choose the correct word to complete each sentence</div>
+<div class="ak-q-row">  <div class="ak-q">1. I am hurt. Will you take __________ to the hospital? ( I / me )</div>  <div class="ak-ans">Answer: me</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. Neeta and Sameera need some help. Please help __________. ( them / they )</div>  <div class="ak-ans">Answer: them</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. Rahul is hungry. I will make __________ a sandwich. ( him / he )</div>  <div class="ak-ans">Answer: him</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. Our teacher has asked __________ to stay after class today. ( we / us )</div>  <div class="ak-ans">Answer: us</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. Anika is a new student. We should talk to __________. ( her / she )</div>  <div class="ak-ans">Answer: her</div></div>
+<div class="ak-q-row">  <div class="ak-q">6. I missed the bus. Will you please take __________ to school? ( I / me )</div>  <div class="ak-ans">Answer: me</div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 7: Worksheet 7: Sentence Completion (My Best Friend)</div></div>
+<div class="sec-heading">Write about your best friend by completing these sentences</div>
+<div class="ak-q-row">  <div class="ak-q">1. What is the name of your best friend?  My best friend's name is __________.</div>  <div class="ak-ans">Answer: My best friend's name is Ali. (Accept any valid name)</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. Where do you meet your best friend?  I meet my best friend __________.</div>  <div class="ak-ans">Answer: I meet my best friend at school.</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. What is your best friend good at?  My best friend is good at __________.</div>  <div class="ak-ans">Answer: My best friend is good at football / drawing.</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. What do you like to do together?  We like to __________.</div>  <div class="ak-ans">Answer: We like to play and read books together.</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. Why is your best friend special to you?  My best friend is special because __________.</div>  <div class="ak-ans">Answer: My best friend is special because he/she is kind and helpful.</div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 8: Worksheet 8: Half-Yearly Examination Revision Worksheet (Reading, Grammar, Writing, Literature)</div></div>
+<div class="sec-heading">Section A — Reading Comprehension (Meera's Tiny Seed)</div>
+<div class="ak-q-row">  <div class="ak-q">1. Where did Meera find the seed?</div>  <div class="ak-ans">Answer: B. in her garden</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. What did Meera do first after finding the seed?</div>  <div class="ak-ans">Answer: C. She planted it in the soil.</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. Why did Meera continue to water the soil?</div>  <div class="ak-ans">Answer: A. She wanted the seed to grow.</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. What appeared after a week?</div>  <div class="ak-ans">Answer: C. a tiny green shoot</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. Which quality does Meera show in the story?</div>  <div class="ak-ans">Answer: B. patience</div></div>
+<div class="ak-q-row">  <div class="ak-q">6. What do seeds need to grow?</div>  <div class="ak-ans">Answer: A. water and sunlight</div></div>
+<div class="ak-q-row">  <div class="ak-q">7. What happened to the little shoot?</div>  <div class="ak-ans">Answer: B. It became a healthy plant</div></div>
+<div class="ak-q-row">  <div class="ak-q">8. What is the main lesson of the story?</div>  <div class="ak-ans">Answer: C. Patience and care can help things grow</div></div>
+<div class="ak-q-row">  <div class="ak-q">9. What did Meera do to help the seed grow?</div>  <div class="ak-ans">Answer: She planted the seed in soil, watered it every day, and gave it enough sunlight.</div></div>
+<div class="ak-q-row">  <div class="ak-q">10. Why do you think Meera felt proud when she saw the plant?</div>  <div class="ak-ans">Answer: Because her patience and hard work helped the tiny seed grow into a healthy plant.</div></div>
+<div class="sec-heading">Section B — Grammar &amp; Writing (Pronouns, Articles, Countable, Prepositions, School Bag)</div>
+<div class="ak-q-row">  <div class="ak-q">11. Use the correct pronoun: a) Mother gave the pencils to ____ (we/us). b) ____ are reading a story (They/Them). c) Ahmed has a bike; ____ rides it daily (He/Him). d) The cat is sleeping; ____ is on the mat (Me/It).</div>  <div class="ak-ans">Answer: a) us  b) They  c) He  d) It</div></div>
+<div class="ak-q-row">  <div class="ak-q">12. Complete with a, an, or the: a) He has ___ cat.  b) ___ sun is bright.  c) Riya has ___ umbrella.  d) Father bought ___ new car.</div>  <div class="ak-ans">Answer: a) a  b) The  c) an  d) a</div></div>
+<div class="ak-q-row">  <div class="ak-q">13. Which sentence is correct?</div>  <div class="ak-ans">Answer: A. The flowers are beautiful.</div></div>
+<div class="ak-q-row">  <div class="ak-q">14. Write Countable (C) or Uncountable (U): a) three apples ____  b) some rice ____  c) some water ____  d) some sugar ____</div>  <div class="ak-ans">Answer: a) C  b) U  c) U  d) U</div></div>
+<div class="ak-q-row">  <div class="ak-q">15. Complete with (above, on, in, behind, under): a) Bird flying ____ the tree. b) Cat ____ the box. c) Apple ____ the box. d) Dog sleeping ____ the table.</div>  <div class="ak-ans">Answer: a) above  b) in  c) on  d) under</div></div>
+<div class="ak-q-row">  <div class="ak-q">16. Describe your school bag (write 4 sentences about its colour/size, material, what you keep inside, and how you keep it clean):</div>  <div class="ak-ans">Answer: My school bag is blue and big. It is made of strong cloth. I keep my books and lunchbox inside it. I keep it clean and neat every week.</div></div>
+<div class="sec-heading">Section C — Literature (Grateful Gull, Fairy, Cuckoo Bird, No One Can See Me)</div>
+<div class="ak-q-row">  <div class="ak-q">17. What happened to the gull? Why was she unable to fly?</div>  <div class="ak-ans">Answer: The gull was covered in oil from a ship, so she could not fly.</div></div>
+<div class="ak-q-row">  <div class="ak-q">18. What does the speaker want to know about the flowers? (If I Could Be a Fairy Now)</div>  <div class="ak-ans">Answer: The speaker wants to know what the flowers find to talk about.</div></div>
+<div class="ak-q-row">  <div class="ak-q">19. Complete using the word bank: a) The butterfly opened its ______.  b) The girl ______ secrets to her friend.  c) The sun was shining ______ in the sky.  d) The ______ child checked the box.</div>  <div class="ak-ans">Answer: a) wings  b) whispered  c) brightly  d) curious</div></div>
+<div class="ak-q-row">  <div class="ak-q">20. Poem 'Have You Seen the Cuckoo Bird': "The cuckoo on our champak tree / Is hidden from our sight / Because the leaves are thick and close / But how he sings at night!"  (i) Which two words rhyme?  (ii) How does the speaker know the Cuckoo is there?</div>  <div class="ak-ans">Answer: (i) sight and night  (ii) Because he often hears him singing from the champak tree.</div></div>
+<div class="ak-q-row">  <div class="ak-q">21. Story 'No One Can See Me': In a lovely garden, a small green cricket hopped happily in the green grass, while the mouse was afraid and hiding from a cat.  (a) Where did the cricket live?  (b) Why was the mouse afraid?  (c) Why was the cricket sure no one could find him?</div>  <div class="ak-ans">Answer: (a) In a lovely garden.  (b) Because a cat had come into the garden.  (c) Because he was as green as the green grass around him.</div></div>
+<div class="ak-q-row">  <div class="ak-q">22. "Mother will know what to do." — (i) Who said these words?  (ii) What did Mother do?</div>  <div class="ak-ans">Answer: (i) Betty said these words.  (ii) She worked hard to clean the oil off the gull's wings.</div></div>
+</div></div>
+<div class="page-break"><div class="subject-banner">
+  <div class="subject-kicker">SUBJECT 5 OF 8 — ANSWER KEY</div>
+  <div class="subject-name">Mathematics  |  الرياضيات</div>
+  <div class="subject-sub">Official Parent Answer Key — No Somali Translation Included</div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 1: Worksheet 1: Place Value, Face Value, Expanded Form &amp; Comparison (Week 1)</div></div>
+<div class="sec-heading">Q1: Fill in the blanks &amp; Q2: Expanded / Standard Form</div>
+<div class="ak-q-row">  <div class="ak-q">1. a) The place value of 5 in 352 is __________.   b) The face value of 5 in 352 is __________.   c) In 409, the digit 0 is in the __________ place.</div>  <div class="ak-ans">Answer: a) 50 (5 tens)   b) 5   c) tens</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. Write expanded or standard form:  a) 624 = ____ + ____ + ____   b) 205 = ____ + ____ + ____   c) 700 + 90 + 7 = ____   d) 300 + 0 + 5 = ____</div>  <div class="ak-ans">Answer: a) 600 + 20 + 4   b) 200 + 0 + 5   c) 797   d) 305</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. Count and write from 599 to 609:  599, ____, ____, ____, ____, ____, ____, ____, ____, ____, 609</div>  <div class="ak-ans">Answer: 600, 601, 602, 603, 604, 605, 606, 607, 608</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. Compare using ( &lt; , &gt; , = ):  a) 578 [  ] 75   b) 457 [  ] 578   c) 563 [  ] 521   d) 731 [  ] 736   e) 348 [  ] 348</div>  <div class="ak-ans">Answer: a) &gt;   b) &lt;   c) &gt;   d) &lt;   e) =</div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 2: Worksheet 2: Ascending/Descending Order &amp; Forming Numbers (Week 2)</div></div>
+<div class="sec-heading">Q1: Ascending &amp; Descending Order and Q2: Greatest &amp; Smallest 3-Digit Numbers</div>
+<div class="ak-q-row">  <div class="ak-q">1. Write 245, 120, 899, 435 in (a) Ascending order and (b) Descending order in the table above.</div>  <div class="ak-ans">Answer: Ascending: 120, 245, 435, 899  |  Descending: 899, 435, 245, 120</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. Form the Greatest and Smallest 3-digit numbers using digits:  a) [ 8 ] [ 3 ] [ 6 ] → Greatest: ______  Smallest: ______   b) [ 1 ] [ 9 ] [ 4 ] → Greatest: ______  Smallest: ______</div>  <div class="ak-ans">Answer: a) Greatest: 863, Smallest: 368   |   b) Greatest: 941, Smallest: 149</div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 3: Worksheet 3: Unit 1 — Place Value &amp; 3-Digit Numbers (Levels 1, 2 &amp; 3)</div></div>
+<div class="sec-heading">Level 1 &amp; Level 2 — Concepts, Expanded Form &amp; Ordering</div>
+<div class="ak-q-row">  <div class="ak-q">1. Fill in the blanks:  a) The position of a digit in a number is called its __________.  b) The face value of a digit is always the __________.  c) In 345, 3 is in the __________ place.  d) The smallest 3-digit number is __________.</div>  <div class="ak-ans">Answer: a) place value  b) digit itself  c) hundreds  d) 100</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. Level-2:  a) Place value of 7 in 176 = ______.   b) 600 + 40 + 2 = ______.   c) 624 = ___ hundreds + ___ tens + ___ ones.   d) 205 = ___ hundreds + ___ tens + ___ ones.</div>  <div class="ak-ans">Answer: a) 70  b) 642  c) 6 hundreds + 2 tens + 4 ones  d) 2 hundreds + 0 tens + 5 ones</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. Arrange (a) 167, 176, 166, 177 and (b) 548, 584, 488, 485 in Ascending and Descending order:</div>  <div class="ak-ans">Answer: (a) Asc: 166, 167, 176, 177 | Desc: 177, 176, 167, 166   (b) Asc: 485, 488, 548, 584 | Desc: 584, 548, 488, 485</div></div>
+<div class="sec-heading">Level 3, HOTS &amp; ASSET — Challenge Problems</div>
+<div class="ak-q-row">  <div class="ak-q">4. a) The number with 5 hundreds, 0 tens and 8 ones is ______.  b) Digit 6 in 462 has place value ______, which is ______ times its face value.  c) Difference between greatest and smallest 3-digit numbers (999 − 100) = ______.</div>  <div class="ak-ans">Answer: a) 508  b) 60, 10  c) 899</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. Write number names:  a) 257 = ____________   b) 698 = ____________   c) 901 = ____________   d) 118 = ____________</div>  <div class="ak-ans">Answer: a) Two hundred fifty-seven  b) Six hundred ninety-eight  c) Nine hundred one  d) One hundred eighteen</div></div>
+<div class="ak-q-row">  <div class="ak-q">6. HOTS: a) Next 5 odd numbers: 157, 159, ____, ____, ____, ____, ____.   b) Next 5 even numbers: 574, 576, ____, ____, ____, ____, ____.</div>  <div class="ak-ans">Answer: a) 161, 163, 165, 167, 169   |   b) 578, 580, 582, 584, 586</div></div>
+<div class="ak-q-row">  <div class="ak-q">7. ASSET List [1. Tiger, 2. Elephant, 3. Giraffe, 4. Lion, 5. Zebra]:  a) 3rd animal: ______  b) 1st animal: ______  c) 5th animal: ______  d) 2nd animal: ______</div>  <div class="ak-ans">Answer: a) Giraffe  b) Tiger  c) Zebra  d) Elephant</div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 4: Worksheet 4: Addition Worksheet (Week 5)</div></div>
+<div class="sec-heading">Fill in the blanks &amp; Vertical Addition</div>
+<div class="ak-q-row">  <div class="ak-q">1. 24 ones = ______ tens + ______ ones.</div>  <div class="ak-ans">Answer: 2 tens + 4 ones</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. 50 + 30 = ______ + 20</div>  <div class="ak-ans">Answer: 60</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. 99 + ______ = 100   |   4. 55 + 0 = ______</div>  <div class="ak-ans">Answer: 3) 1   |   4) 55</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. Add vertically in the table above:  a) 42 + 16 = ______   b) 52 + 24 = ______</div>  <div class="ak-ans">Answer: a) 58   |   b) 76</div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 5: Worksheet 5: Unit 3 — Subtraction Worksheet (Levels 1, 2, 3 &amp; HOTS)</div></div>
+<div class="sec-heading">Level 1 &amp; Level 2 — Properties &amp; Subtraction (with/without regrouping)</div>
+<div class="ak-q-row">  <div class="ak-q">1. Level 1 Blanks:  a) 100 − 1 = ______   b) 38 − 38 = ______   c) Subtracting 0 from any number gives the __________.</div>  <div class="ak-ans">Answer: a) 99  b) 0  c) same number (number itself)</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. Level 2 Blanks:  a) ______ − 5 = 25   b) The answer in subtraction is called the __________.  c) Subtracting 1 from any number gives the __________.</div>  <div class="ak-ans">Answer: a) 30  b) difference  c) predecessor (number before)</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. Solve the 6 vertical subtraction sums in the table above:</div>  <div class="ak-ans">Answer: L1: (a) 30, (b) 45, (c) 43  |  L2: (a) 33, (b) 43, (c) 15</div></div>
+<div class="sec-heading">Level 3 &amp; HOTS — Word Problems</div>
+<div class="ak-q-row">  <div class="ak-q">4. In a cricket match, Sunil scored 54 runs and Vikas scored 76 runs. What is the difference in the runs scored by these two?</div>  <div class="ak-ans">Answer: 76 − 54 = 22 runs</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. 46 birds were sitting on a tree. If 18 of them flew away, how many birds are left on the tree?</div>  <div class="ak-ans">Answer: 46 − 18 = 28 birds</div></div>
+<div class="ak-q-row">  <div class="ak-q">6. HOTS: There are 95 chocolates in a box. Zoya takes 5; Omar takes 10; John takes 13; Shiva adds 28 in the box. How many chocolates are there now?</div>  <div class="ak-ans">Answer: 95 − 5 − 10 − 13 = 67;  67 + 28 = 95 chocolates</div></div>
+<div class="ak-q-row">  <div class="ak-q">7. HOTS: Which subtraction gives 42 as the answer?</div>  <div class="ak-ans">Answer: b) 90 − 48</div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 6: Worksheet 6: Half-Yearly Math Revision Booklet (Units 1–4 Complete)</div></div>
+<div class="sec-heading">Unit 1 — Place Value &amp; Comparison Revision</div>
+<div class="ak-q-row">  <div class="ak-q">1. Write in expanded form: A) 246 = __________   B) 583 = __________   C) 701 = __________</div>  <div class="ak-ans">Answer: A) 200+40+6  B) 500+80+3  C) 700+0+1</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. What comes after 678? ____   Before 720? ____   Between 34 and 36? ____</div>  <div class="ak-ans">Answer: 679  |  719  |  35</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. Compare using &gt;, &lt; or = :  272 [ ] 281  |  620 [ ] 719  |  899 [ ] 900  |  385 [ ] 198</div>  <div class="ak-ans">Answer: &lt;  |  &lt;  |  &lt;  |  &gt;</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. Four shops sold 315, 351, 513 and 531 toys. Sara says 315 is the greatest because it has 3 digits. Is she correct? Arrange Ascending &amp; Descending.</div>  <div class="ak-ans">Answer: No, all have 3 digits and 315 is the smallest. Asc: 315, 351, 513, 531 | Desc: 531, 513, 351, 315</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. HOTS: I am a 3-digit number. My hundreds digit is 5, tens digit is 2, ones digit is 8. Who am I?</div>  <div class="ak-ans">Answer: 528</div></div>
+<div class="sec-heading">Unit 2 &amp; Unit 3 — Addition &amp; Subtraction Revision</div>
+<div class="ak-q-row">  <div class="ak-q">6. Missing numbers: 1) 25 + ___ = 40   2) ___ + 15 = 35   3) 41 + ___ = 61   4) ___ + 24 = 54</div>  <div class="ak-ans">Answer: 1) 15  2) 20  3) 20  4) 30</div></div>
+<div class="ak-q-row">  <div class="ak-q">7. Solve vertically:  10 + 67 = ____   |   13 + 53 = ____   |   2 + 93 = ____   |   58 − 27 = ____   |   87 − 49 = ____</div>  <div class="ak-ans">Answer: 77  |  66  |  95  |  31  |  38</div></div>
+<div class="ak-q-row">  <div class="ak-q">8. Find the mistake: Sara solved 68 + 27 = 85. What is the correct answer and what mistake did she make?</div>  <div class="ak-ans">Answer: No, correct answer is 95. She forgot to add the carry-over 1 ten.</div></div>
+<div class="ak-q-row">  <div class="ak-q">9. Word problems: (a) A library received 45 storybooks and 26 activity books. Total = ____  (b) 75 students in school, 39 went on a trip. Students left = ____</div>  <div class="ak-ans">Answer: (a) 45 + 26 = 71 books   (b) 75 − 39 = 36 students</div></div>
+<div class="ak-q-row">  <div class="ak-q">10. Section E: Rahul wrote 63 − 45 = 28. Is he correct? Write the correct answer and explain his mistake.</div>  <div class="ak-ans">Answer: No; 63 − 45 = 18. He did not do regrouping (borrowing).</div></div>
+<div class="sec-heading">Unit 4 — Addition &amp; Subtraction of Bigger 3-Digit Numbers</div>
+<div class="ak-q-row">  <div class="ak-q">11. Quick MCQs: a) 125 + 214 = ___ (329/339/349)  b) Difference between 486 and 253 = ___ (223/233/243)  c) 456 ___ 123 = 333 (+ / −)  d) 425 + ___ = 678 (243/253/263)</div>  <div class="ak-ans">Answer: a) 339   b) 233   c) −   d) 253</div></div>
+<div class="ak-q-row">  <div class="ak-q">12. Mental &amp; Vertical: a) 200 + 300 = ____  b) 650 − 200 = ____  c) 325 + ____ = 400  d) 356 + 243 = ____  e) 695 − 352 = ____</div>  <div class="ak-ans">Answer: a) 500  b) 450  c) 75  d) 599  e) 343</div></div>
+<div class="ak-q-row">  <div class="ak-q">13. A school library has 245 storybooks and 179 science books. How many books altogether?</div>  <div class="ak-ans">Answer: 245 + 179 = 424 books</div></div>
+<div class="ak-q-row">  <div class="ak-q">14. A shop had 625 pencils. It sold 287 pencils. How many pencils are left?</div>  <div class="ak-ans">Answer: 625 − 287 = 338 pencils</div></div>
+<div class="ak-q-row">  <div class="ak-q">15. Ali says 345 + 216 = 551. Riya says 345 + 216 = 561. Who is correct? Explain.</div>  <div class="ak-ans">Answer: Riya is correct (345 + 216 = 561). In tens place: 4 + 1 + 1 carry-over = 6.</div></div>
+</div></div>
+<div class="page-break"><div class="subject-banner">
+  <div class="subject-kicker">SUBJECT 6 OF 8 — ANSWER KEY</div>
+  <div class="subject-name">Science  |  العلوم</div>
+  <div class="subject-sub">Official Parent Answer Key — No Somali Translation Included</div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 1: Worksheet 1: Chapter 1 — Plants Around Us (incl. Sara's Pictograph)</div></div>
+<div class="sec-heading">Level 1 — MCQ &amp; Matching Plant Descriptions</div>
+<div class="ak-q-row">  <div class="ak-q">1. Which type of plants have a hard and woody stem called a trunk?</div>  <div class="ak-ans">Answer: C) Trees</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. Which of these plants needs the support of a wall or stick to grow straight?</div>  <div class="ak-ans">Answer: B) Climber</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. Plants that grow along the ground, like pumpkin, are called:</div>  <div class="ak-ans">Answer: C) Creepers</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. Where would you typically find an aquatic plant like the Lotus?</div>  <div class="ak-ans">Answer: C) In water</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. Match Plant Type (1–4) with its correct Description (A–D) from the table above:</div>  <div class="ak-ans">Answer: 1-D (Shrubs), 2-A (Herbs), 3-B (Trees), 4-C (Thorny Plants)</div></div>
+<div class="sec-heading">Level 2 (Bar Chart) &amp; Level 3 — Observe Sara's Plant Growth Chart</div>
+<div class="ak-q-row">  <div class="ak-q">6. Look at Sara's chart: a) On which day was the plant tallest?  b) What was the height on Day 4?  c) On which day was it 2 cm?  d) Predict height on Day 5.</div>  <div class="ak-ans">Answer: a) Day 4   b) 6 cm   c) Day 2   d) 8 cm</div></div>
+<div class="ak-q-row">  <div class="ak-q">7. Did the plant grow the same amount each day? How can you tell?</div>  <div class="ak-ans">Answer: Yes, it grew 2 cm each day (0, 2, 4, 6 cm).</div></div>
+<div class="ak-q-row">  <div class="ak-q">8. Level 3: a) Why are some plants called 'seasonal plants'? Give an example.  b) Preeti collected a pea plant for her 'Climbers' homework. Did she choose correctly? Why?</div>  <div class="ak-ans">Answer: a) They live only for one season (e.g., tomato, rice).  b) Yes, pea plant has a weak stem and needs support to climb.</div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 2: Worksheet 2: Chapter 2 — Plants Are Useful for Us</div></div>
+<div class="sec-heading">Level 1 — Multiple Choice Questions</div>
+<div class="ak-q-row">  <div class="ak-q">1. Why is turmeric applied to a small cut on the skin?</div>  <div class="ak-ans">Answer: B. To help prevent infection</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. Why is black pepper added to food?</div>  <div class="ak-ans">Answer: C. For flavor and health</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. If trees in a park are cut down, what happens to the birds?</div>  <div class="ak-ans">Answer: A. No place for nests</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. Paper mostly comes from which part of a plant?</div>  <div class="ak-ans">Answer: C. Wood (trunk)</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. Which tree gives natural gum to make glue?</div>  <div class="ak-ans">Answer: A. Acacia tree</div></div>
+<div class="sec-heading">Level 2 &amp; Level 3 — Matching, Fill in Blanks &amp; Reading</div>
+<div class="ak-q-row">  <div class="ak-q">6. Match Column A (a–e) with Column B (1–5) from the table above:</div>  <div class="ak-ans">Answer: a-3 (Potato), b-5 (Tomato), c-4 (Spinach), d-2 (Cauliflower), e-1 (Sunflower)</div></div>
+<div class="ak-q-row">  <div class="ak-q">7. Fill in the blanks: a) Plants give us ________ to breathe.  b) We eat the ________ of potato and ginger.  c) Perfumes are made from ________.  d) We eat the ________ of cauliflower.  e) Rice and wheat are ________.</div>  <div class="ak-ans">Answer: a) oxygen  b) stems  c) flowers  d) flowers  e) grains (cereals)</div></div>
+<div class="ak-q-row">  <div class="ak-q">8. Level 3: a) Name two spices used in the UAE.  b) Why do people use neem leaves?  c) How can we protect plants?</div>  <div class="ak-ans">Answer: a) Cardamom and saffron (or turmeric).  b) To treat skin problems.  c) By watering them and not cutting down trees.</div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 3: Worksheet 3: Chapter 6 — Food &amp; Healthy Habits</div></div>
+<div class="sec-heading">Level 1 — MCQ, Level 2 — Blanks &amp; Matching, Level 3 — Comprehension</div>
+<div class="ak-q-row">  <div class="ak-q">1. Which of these foods gives us the energy to run and play?</div>  <div class="ak-ans">Answer: B. Rice and Potato</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. Protective foods are important because they:</div>  <div class="ak-ans">Answer: B. Help our body fight diseases</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. To grow taller and build strong muscles, a child should eat:</div>  <div class="ak-ans">Answer: C. Eggs, milk, and pulses</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. A 'Balanced Diet' is a meal that contains:</div>  <div class="ak-ans">Answer: B. The right amount of all food groups</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. Which of these is a healthy food habit?</div>  <div class="ak-ans">Answer: B. Washing hands before eating</div></div>
+<div class="ak-q-row">  <div class="ak-q">6. Fill in the blanks: a) Bread and rice give us ______ to work.  b) ______ foods like pulses help our body grow.  c) A ______ diet has all food types.  d) We should ______ our food well.  e) ______ and minerals are in protective foods.</div>  <div class="ak-ans">Answer: a) energy  b) body-building  c) balanced  d) chew  e) Vitamins</div></div>
+<div class="ak-q-row">  <div class="ak-q">7. Match: a) Energy-giving food (___)  b) Body-building food (___)  c) Protective food (___)  d) Healthy habit (___) — [1. Milk &amp; Meat, 2. Fruits &amp; Veg, 3. Wheat &amp; Sugar, 4. Drink 8 glasses water]</div>  <div class="ak-ans">Answer: a-3, b-1, c-2, d-4</div></div>
+<div class="ak-q-row">  <div class="ak-q">8. Level 3: a) Name two healthy foods commonly eaten in the UAE.  b) Why is a balanced diet important?  c) List two healthy food habits.</div>  <div class="ak-ans">Answer: a) Dates and grilled fish / rice.  b) It gives energy, helps growth, and protects from illness.  c) Wash hands before eating; eat fresh covered food.</div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 4: Worksheet 4: Chapter 3 — Wild Animals (Levels 1, 2 &amp; 3)</div></div>
+<div class="sec-heading">Level 1, Level 2 &amp; Level 3 — Habitats, Feeding Habits &amp; Passage</div>
+<div class="ak-q-row">  <div class="ak-q">1. Where does a lion usually live?</div>  <div class="ak-ans">Answer: C. In a den</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. Animals that eat grass, leaves, and green plants are called:</div>  <div class="ak-ans">Answer: B. Herbivores</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. Why is cutting down many trees harmful to wild animals?</div>  <div class="ak-ans">Answer: A. Animals may lose their homes</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. Why are vultures and hyenas important in the jungle?</div>  <div class="ak-ans">Answer: B. Eat dead animals and keep jungle clean</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. Why do rabbits live in burrows?</div>  <div class="ak-ans">Answer: B. To protect themselves from enemies</div></div>
+<div class="ak-q-row">  <div class="ak-q">6. Fill in the blanks: a) Birds build ______ to lay eggs.  b) Monkeys and squirrels live on ______.  c) Bears find cosy ______ to live in.  d) Animals that eat both plants and animals are called ______.</div>  <div class="ak-ans">Answer: a) nests  b) trees  c) caves  d) omnivores</div></div>
+<div class="ak-q-row">  <div class="ak-q">7. Passage (Sara &amp; Omar at Zoo — Deer eating grass, Lion in den): a) Where was the lion resting?  b) Why are deer called herbivores?  c) Why should we protect forests?</div>  <div class="ak-ans">Answer: a) Inside its den.  b) Because they eat plants, grass and leaves.  c) Forests are homes of wild animals.</div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 5: Worksheet 5: Half-Yearly Revision Worksheet (Chapters 2, 3 &amp; 6)</div></div>
+<div class="sec-heading">Sections A, B &amp; C — Quick Recall, Definitions &amp; Reading</div>
+<div class="ak-q-row">  <div class="ak-q">1. MCQ Quick Check: a) Body-building food: (Rice / Egg / Butter / Orange)  b) Edible leaf: Spinach is a (Root / Leaf / Stem)  c) Omnivore: (Lion / Zebra / Bear)  d) Healthy habit: (Eating uncovered food / Washing hands before meals)</div>  <div class="ak-ans">Answer: a) Egg   b) Leaf   c) Bear   d) Washing hands before meals</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. Match: A. Tulsi (___)  B. Neem (___)  C. Pepper (___)  D. Rice (___)  [a. Skin problems, b. Energy-giving food, c. Cough &amp; cold, d. Spice]</div>  <div class="ak-ans">Answer: A-c, B-a, C-d, D-b</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. Define: a) Animals eating both plants and animals = ______.  b) Food that fights diseases = ______.  c) Sugar cane gives ______, Sunflower gives ______.</div>  <div class="ak-ans">Answer: a) Omnivores   b) Protective food   c) Sugar, Oil</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. Reading (Sara eats fruits, vegetables, rice, eggs, milk; avoids chips/sweets): a) Write one healthy food from Sara's diet.  b) Write one healthy habit.  c) Why avoid too much junk food?</div>  <div class="ak-ans">Answer: a) Fruits / Eggs / Milk   b) Washing hands before eating   c) It is unhealthy and can make us sick.</div></div>
+<div class="sec-heading">Sections D &amp; E — Reasoning, Odd One Out &amp; Mind Maps</div>
+<div class="ak-q-row">  <div class="ak-q">5. Why does a lion have sharp teeth while a giraffe has flat teeth?</div>  <div class="ak-ans">Answer: A lion has sharp teeth to tear meat, while a giraffe has flat teeth to chew leaves and plants.</div></div>
+<div class="ak-q-row">  <div class="ak-q">6. Circle the Odd One Out &amp; give reason:  a) Deer, Lion, Giraffe, Zebra   b) Cardamom, Clove, Pepper, Milk   c) Apple, Mango, Watermelon, Egg</div>  <div class="ak-ans">Answer: a) Lion (carnivore; others are herbivores).  b) Milk (body-building food; others are spices).  c) Egg (body-building food; others are protective fruits).</div></div>
+<div class="ak-q-row">  <div class="ak-q">7. Complete the Animal Mind Map above AND list 2 foods each for Energy-Giving, Body-Building &amp; Protective Food.</div>  <div class="ak-ans">Answer: Carnivores: Lion, Cheetah | Omnivores: Crow, Human | Herbivores: Giraffe, Deer || Energy: Rice, Butter | Body-building: Milk, Egg | Protective: Apple, Spinach</div></div>
+<div class="ak-q-row">  <div class="ak-q">8. Section E: a) Would you advise Riya to eat uncovered roadside snacks? Why?  b) Name two steps to protect wild animals.</div>  <div class="ak-ans">Answer: a) No, uncovered food has dust and germs that can make her sick.  b) Protect forests/habitats and stop hunting animals.</div></div>
+</div></div>
+<div class="page-break"><div class="subject-banner">
+  <div class="subject-kicker">SUBJECT 7 OF 8 — ANSWER KEY</div>
+  <div class="subject-name">Computer Science  |  الحاسوب</div>
+  <div class="subject-sub">Official Parent Answer Key — No Somali Translation Included</div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 1: Worksheet 1: Chapter 1 — Types of Computers &amp; Input / Output / Storage Devices</div></div>
+<div class="sec-heading">MCQs, Matching &amp; IPO Cycle (Pizza Making)</div>
+<div class="ak-q-row">  <div class="ak-q">1. Hari uses me to type poems and stories on his computer. Can you guess who I am?</div>  <div class="ak-ans">Answer: b. Keyboard</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. Which device is used as input for recording voice?</div>  <div class="ak-ans">Answer: a. Microphone</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. Which component is considered the 'brain' of a computer?</div>  <div class="ak-ans">Answer: b. Processor (CPU)</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. Which output device displays information on a screen?</div>  <div class="ak-ans">Answer: c. Monitor</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. Match: 1. Watch (___)  2. Input devices (___)  3. Storage devices (___)  4. Output devices (___)  5. Computer (___) — [A. Smart machine, B. Get info from computer, C. Cartoons &amp; Movies, D. Give info to computer, E. Store information]</div>  <div class="ak-ans">Answer: 1-C, 2-D, 3-E, 4-B, 5-A</div></div>
+<div class="ak-q-row">  <div class="ak-q">6. Look at the Pizza IPO table above: Identify A, B, and C as Input, Process, or Output.</div>  <div class="ak-ans">Answer: A = Output (Cooked pizza) | B = Input (Raw dough &amp; toppings) | C = Process (Baking in oven)</div></div>
+<div class="ak-q-row">  <div class="ak-q">7. Unscramble device names:  1. KIDHARDS → ______  2. BATLET → ______  3. CROMIPHONE → ______  4. REASPEK → ______  5. BODRAKEY → ______</div>  <div class="ak-ans">Answer: 1. HARD DISK  2. TABLET  3. MICROPHONE  4. SPEAKER  5. KEYBOARD</div></div>
+<div class="ak-q-row">  <div class="ak-q">8. Answer in one word: a) Kept on top of the desk: ______  b) Placed in the lap: ______  c) Touched with the finger: ______  d) IPO stands for: ______</div>  <div class="ak-ans">Answer: a) Desktop  b) Laptop  c) Tablet  d) Input-Process-Output</div></div>
+<div class="ak-q-row">  <div class="ak-q">9. Why are speakers useful during school assemblies in the UAE?</div>  <div class="ak-ans">Answer: Speakers play sound loudly so all students can hear announcements and the national anthem clearly.</div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 2: Worksheet 2: Keyboard &amp; Typing Skills</div></div>
+<div class="sec-heading">I. Identify Keyboard Sections [1 to 5] &amp; II–IV Questions</div>
+<div class="ak-q-row">  <div class="ak-q">1. Look at labels [1] to [5] on the keyboard diagram above and write the key type for each number:</div>  <div class="ak-ans">Answer: [1] Number key  [2] Alphabet key  [3] Symbol key  [4] Delete key  [5] Arrow keys</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. Fill in the blanks (Which key am I?):  a) Used to write letters: ______ key.  b) Moves cursor to beginning of next line: ______ key.  c) Longest key on keyboard: ______ key.  d) Deletes letter to the right of cursor: ______ key.  e) Moves cursor up, down, left, right: ______ key.</div>  <div class="ak-ans">Answer: a) Alphabet  b) Enter  c) Spacebar  d) Delete  e) Arrow</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. State True (T) or False (F):  a) Backspace deletes character to left of cursor. [ ]  b) Alphabet keys have A–Z. [ ]  c) Arrow key moves cursor to top of page. [ ]  d) Another name of Enter key is Page Down. [ ]  e) Key A is a number key. [ ]</div>  <div class="ak-ans">Answer: a) T   b) T   c) F   d) F   e) F</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. Match key to function: 1. Caps Lock (___)  2. Enter (___)  3. Del (___)  4. Backspace (___)  5. PgUp (___) — [A. Move page up, B. Delete left, C. Write capital letters, D. Next line, E. Delete right]</div>  <div class="ak-ans">Answer: 1-C, 2-D, 3-E, 4-B, 5-A</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. Application: a) Rani wants to move her cursor UP. Which key should she press?  b) Adam wants to move to the next line. Which key should he press?</div>  <div class="ak-ans">Answer: a) Up Arrow key   b) Enter key</div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 3: Worksheet 3: Half-Yearly ICT Revision Worksheet (Devices, Typing &amp; Scratch 3.0)</div></div>
+<div class="sec-heading">I–VI Revision Practice — Devices, Typing &amp; Scratch 3.0</div>
+<div class="ak-q-row">  <div class="ak-q">1. Quick MCQs: a) Key used to erase letters: (Spacebar / Backspace / Shift)  b) Small portable computer: (Desktop / Laptop / Supercomputer)  c) Scratch is used to create: (Food / Clothes / Stories and games)  d) Output device: (Scanner / Mouse / Speaker)</div>  <div class="ak-ans">Answer: a) Backspace key   b) Laptop   c) Stories and games   d) Speaker</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. Fill in the blanks: a) The ______ flag starts a Scratch program.  b) The ______ key writes capital letters.  c) ______ are used to give instructions to the sprite in Scratch.  d) A ______ scans pictures into the computer.</div>  <div class="ak-ans">Answer: a) Green   b) Caps Lock (or Shift)   c) Blocks (Scripts)   d) Scanner</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. True or False: a) Shift key helps write capital letters. [ ]  b) A monitor is an input device. [ ]  c) We use blocks to build a program in Scratch. [ ]  d) Enter key moves cursor to next line. [ ]  e) Desktop can be easily carried everywhere. [ ]</div>  <div class="ak-ans">Answer: a) True  b) False  c) True  d) True  e) False</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. Identify devices 14–17 in the table above (Input vs Output) AND name: 18) Red Stop button in Scratch = ______  19) Arrow keys = ______  20) Tablet = ______  21) Number pad = ______</div>  <div class="ak-ans">Answer: 14. Mouse (Input)  15. Monitor (Output)  16. Keyboard (Input)  17. Printer (Output) | 18. Stop button  19. Arrow keys  20. Tablet  21. Number pad</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. Scratch Questions: a) What is the default sprite in Scratch?  b) We change how a sprite looks by giving it a different ______.  c) ______ shows all color-coded blocks available for programming.</div>  <div class="ak-ans">Answer: a) Cat (Scratch Cat)   b) Costume   c) Blocks Palette</div></div>
+</div></div>
+
+<div class="page-break rough-notes-page">
+  <div class="rough-notes-header">
+    <div><strong>Computer Science  |  الحاسوب</strong> — Practice &amp; Rough Work</div>
+    <div style="font-size:9.5pt;color:#444;">مساحة للملاحظات والحل الإضافي  •  Term 1</div>
+  </div>
+  <p style="font-size:9.5pt;color:#444;margin:0 0 6pt 0;">
+    (Extra writing sheet kept for clean double-sided printing so the next subject starts on a fresh right-hand odd page.)
+  </p>
+  <div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div><div class="rough-line"></div>
+</div>
+
+<div class="page-break"><div class="subject-banner">
+  <div class="subject-kicker">SUBJECT 8 OF 8 — ANSWER KEY</div>
+  <div class="subject-name">French (2nd Language)  |  اللغة الفرنسية</div>
+  <div class="subject-sub">Official Parent Answer Key — No Somali Translation Included</div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 1: Fiche 1: L'Alphabet Français (A–Z Condensed Practice)</div></div>
+<div class="sec-heading">Révision Complète de l'Alphabet Français (26 Lettres : A–Z)</div>
+<div class="ak-q-row">  <div class="ak-q">1. Complétez l'alphabet avec les lettres manquantes :  A – B – ___ – D – ___ – F – G – H – ___ – J</div>  <div class="ak-ans">Answer: C – E – I</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. Répondez aux questions : a) Quelle est la première lettre de l'alphabet ? ____  b) Quelle est la dernière lettre ? ____  c) Écrivez une lettre majuscule et sa minuscule : ____</div>  <div class="ak-ans">Answer: a) A   b) Z   c) Par exemple : B / b</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. Formez des mots simples &amp; épelez : a) M A M A N → ________  b) Épellez « DUBAI » en français : __ - __ - __ - __ - __</div>  <div class="ak-ans">Answer: a) MAMAN   b) D – U – B – A – I</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. Écrivez un mot français pour chaque lettre : A : ________  B : ________  C : ________  P : ________  Z : ________</div>  <div class="ak-ans">Answer: A: Ami / Avion | B: Bonjour / Ballon | C: Chat | P: Papa / Pomme | Z: Zèbre / Zoo</div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 2: Fiche 2: La France &amp; Les Signes de Ponctuation</div></div>
+<div class="sec-heading">Q1 &amp; Q2 — La France et La Ponctuation</div>
+<div class="ak-q-row">  <div class="ak-q">1. Complétez les phrases : a) La Capitale de la France est ________.  b) La langue officielle de la France est ________.  c) La monnaie de la France est ________.  d) La France est connue sous le nom de ________.</div>  <div class="ak-ans">Answer: a) Paris   b) Le Français   c) l'euro   d) l'hexagone</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. Écrivez les noms des signes de ponctuation :  ( , ) = ________   ( . ) = ________   ( ! ) = ________   ( : ) = ________</div>  <div class="ak-ans">Answer: (,) virgule  |  (.) point  |  (!) le point d'exclamation  |  (:) deux points</div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 3: Fiche 3: Révision Générale (Nombres 11–20, Salutations, Formes, Animaux, Genre)</div></div>
+<div class="sec-heading">Nombres 11–20, Salutations &amp; Vocabulaire</div>
+<div class="ak-q-row">  <div class="ak-q">1. Écrivez les nombres avant et après : a) ____ – dix-neuf (19) – ____   b) ____ – seize (16) – ____   c) ____ – douze (12) – ____</div>  <div class="ak-ans">Answer: a) dix-huit, vingt   b) quinze, dix-sept   c) onze, treize</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. Écrivez les nombres en lettres :  11 = ________   15 = ________   17 = ________   18 = ________   20 = ________</div>  <div class="ak-ans">Answer: 11: onze | 15: quinze | 17: dix-sept | 18: dix-huit | 20: vingt</div></div>
+<div class="ak-q-row">  <div class="ak-q">3. Cerclez la bonne réponse : a) Meaning of 'have a nice day': (Bonjour / Bonne soirée / Bonne journée)  b) Meaning of 'good bye': (Au revoir / Salut / À demain)</div>  <div class="ak-ans">Answer: a) Bonne journée   b) Au revoir</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. Complétez les mots (animaux) : a) Un s__ng__  b) Une v__c__e  c) Un t__gr__  d) Un __ion  e) Un ch__v__l</div>  <div class="ak-ans">Answer: a) singe   b) vache   c) tigre   d) lion   e) cheval</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. Classez en Masculin ou Féminin : (Une fille / un garçon / ce cahier / cette trousse / ma gomme / mon stylo / une table / un crayon)</div>  <div class="ak-ans">Answer: Masculin: un garçon, ce cahier, mon stylo, un crayon | Féminin: une fille, cette trousse, ma gomme, une table</div></div>
+</div>
+<div class="ltr">
+<div class="ws-header">  <div class="ws-title">WS 4: Fiche 4: Livret de Révision (Genre, Singulier/Pluriel &amp; Compréhension « Mahra au zoo »)</div></div>
+<div class="sec-heading">Exercices 1–2 : Masculin/Féminin &amp; Singulier/Pluriel</div>
+<div class="ak-q-row">  <div class="ak-q">1. Cerclez Masculin ou Féminin : a) Une fille (M/F)  b) Ma trousse (M/F)  c) Cette classe (M/F)  d) Mon stylo (M/F)  e) Le livre (M/F)  f) Un garçon (M/F)  g) La gomme (M/F)</div>  <div class="ak-ans">Answer: a) Féminin  b) Féminin  c) Féminin  d) Masculin  e) Masculin  f) Masculin  g) Féminin</div></div>
+<div class="ak-q-row">  <div class="ak-q">2. Soulignez Singulier ou Pluriel : a) Des Tables (S/P)  b) Un Stylo (S/P)  c) Des Filles (S/P)  d) Une Trousse (S/P)  e) Un Crayon (S/P)</div>  <div class="ak-ans">Answer: a) Pluriel  b) Singulier  c) Pluriel  d) Singulier  e) Singulier</div></div>
+<div class="sec-heading">Compréhension Écrite : Lisez le texte puis répondez par « Vrai » ou « Faux »</div>
+<div class="ak-q-row">  <div class="ak-q">3. a) Mahra dit « Bonjour » à ses amis.</div>  <div class="ak-ans">Answer: Vrai</div></div>
+<div class="ak-q-row">  <div class="ak-q">4. b) Mahra voit dix animaux au zoo.</div>  <div class="ak-ans">Answer: Faux</div></div>
+<div class="ak-q-row">  <div class="ak-q">5. c) Les animaux de la ferme = les animaux domestiques.</div>  <div class="ak-ans">Answer: Vrai</div></div>
+<div class="ak-q-row">  <div class="ak-q">6. d) Mahra voit un tigre au zoo.</div>  <div class="ak-ans">Answer: Faux</div></div>
+<div class="ak-q-row">  <div class="ak-q">7. e) Le chat, le chien et le lapin sont les animaux de la ferme.</div>  <div class="ak-ans">Answer: Vrai</div></div>
+</div></div>
+</body>
+</html>

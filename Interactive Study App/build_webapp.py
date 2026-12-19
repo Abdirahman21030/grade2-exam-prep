@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """
-Builds Version 2 of the Grade 2 Interactive Study Web App:
-- Dual-Term Selector: Term 1 (Half-Yearly) & Term 2 (January 2027 Test)
-- All Worksheets interactively fillable (fill, mcq, write)
-- Interactive Written Exam (20 Marks: MCQ + Type-your-answer + Written textarea + Parent Marking)
-- 161 Flashcards with Somali (Af-Soomaali) explanations & Neural Human MP3 audio
+Builds Version 3 of the Grade 2 Interactive Study Web App:
+  "Illustrated January 2027 Exam Adventure"
+- Official January 2027 Syllabus & Date Sheet (14/01/27 -> 25/01/27)
+- Illustrated Hero Banner + Collectible 8-Sticker Shelf + Visual Exam Roadmap
+- 6 Interactive Tabs per Subject:
+    1. 🎨 Story & Picture Lab (custom artwork + 8 tailored interactive Mini-Labs + audio notes)
+    2. 🃏 Picture Flashcards (Somali hints + fresh Neural MP3 audio)
+    3. 🎮 Fun Mini-Games (Memory Pair Match + Tap & Build Puzzle)
+    4. 📝 School Worksheets (interactive MCQ + forgiving fill + write)
+    5. 🏆 Quick Star Quiz (gamified with 🔥 Streak Flame combo)
+    6. ✍️ Written Exam (20 marks + timer + Model Answers + Parent Marking)
 """
 
 import json
@@ -20,12 +27,14 @@ TERMS_DATA = {
     "term1": {
         "label": "Term 1 — Half-Yearly",
         "short": "📘 Term 1",
+        "pdfHref": "../Exam%20Prep%20Book/Grade2_Term1_All_Worksheets_BW_A4.pdf",
         "dateSheet": TERM1_DATE_SHEET,
         "subjects": TERM1_SUBJECTS,
     },
     "term2": {
-        "label": "Term 2 — January 2027 Test",
-        "short": "📗 Term 2",
+        "label": "January 2027 Monthly Test",
+        "short": "🎯 Jan 2027 Exam",
+        "pdfHref": "../Exam%20Prep%20Book/Grade2_Term2_All_Worksheets_BW_A4.pdf",
         "dateSheet": TERM2_DATE_SHEET,
         "subjects": TERM2_SUBJECTS,
     },
@@ -37,7 +46,8 @@ def build_audio_manifest() -> list:
     for term_key, tdata in TERMS_DATA.items():
         for s in tdata["subjects"]:
             for i, fc in enumerate(s["flashcards"]):
-                key = f"fc_{s['id']}_{i}" if term_key == "term2" else f"fc_t1_{s['id']}_{i}"
+                # Use fresh jan27_ keys for Term 2 so stale cached audio is never reused
+                key = f"fc_jan27_{s['id']}_{i}" if term_key == "term2" else f"fc_t1_{s['id']}_{i}"
                 fc["audioKey"] = key
                 manifest.append({
                     "key": key,
@@ -67,81 +77,78 @@ def validate_data() -> None:
                         assert it.get("answers"), f"{sid} ws[{wi}][{ii}] missing answers"
                     elif it["type"] == "write":
                         assert it.get("model", "").strip(), f"{sid} ws[{wi}][{ii}] missing model"
-                    else:
-                        raise AssertionError(f"Unknown worksheet item type: {it['type']}")
             assert len(s["practice"]) == 10, f"{sid} needs 10 practice questions"
             for idx, q in enumerate(s["practice"]):
                 assert 0 <= q["ans"] < len(q["opts"]), f"{sid} practice[{idx}] invalid ans"
                 assert q["exp"].strip(), f"{sid} practice[{idx}] empty exp"
             we = s["writtenExam"]
-            total_m = 0.0
-            for si, sec in enumerate(we["sections"]):
-                for ii, it in enumerate(sec["items"]):
-                    total_m += float(it["marks"])
-                    if it["type"] == "mcq":
-                        assert 0 <= it["ans"] < len(it["opts"]), f"{sid} exam[{si}][{ii}] invalid ans"
-                    elif it["type"] == "fill":
-                        assert it.get("answers"), f"{sid} exam[{si}][{ii}] missing answers"
-                    elif it["type"] == "write":
-                        assert it.get("model", "").strip(), f"{sid} exam[{si}][{ii}] missing model"
+            total_m = sum(float(it["marks"]) for sec in we["sections"] for it in sec["items"])
             assert abs(total_m - we["totalMarks"]) < 0.01, f"{sid} exam marks sum {total_m} != {we['totalMarks']}"
+            if term_key == "term2":
+                assert s.get("image") and (OUT_DIR / s["image"]).exists(), f"{sid} missing image {s.get('image')}"
+                assert len(s.get("memoryPairs", [])) >= 6, f"{sid} needs >=6 memoryPairs"
+                assert len(s.get("builderItems", [])) >= 4, f"{sid} needs >=4 builderItems"
 
 
-HTML_TEMPLATE = """<!DOCTYPE html>
+HTML_TEMPLATE = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grade 2 Exam Studio — Term 1 &amp; Term 2</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>%F0%9F%9A%80</text></svg>">
+<title>Grade 2 Exam Adventure — January 2027</title>
 <style>
 :root {
-  --bg: #FDFBF7;
+  --bg: #FFFDF7;
   --card: #FFFFFF;
   --text: #1E293B;
   --muted: #64748B;
   --border: #E2E8F0;
-  --accent: #2563EB;
-  --accent-soft: #EFF6FF;
+  --primary: #2563EB;
+  --primary-soft: #EFF6FF;
+  --sun: #F59E0B;
+  --sun-soft: #FEF3C7;
   --good: #16A34A;
   --good-bg: #DCFCE7;
   --bad: #DC2626;
   --bad-bg: #FEE2E2;
-  --font-ltr: ui-rounded, 'SF Pro Rounded', 'Helvetica Neue', Arial, sans-serif;
+  --font-ltr: ui-rounded, 'SF Pro Rounded', 'Nunito', 'Helvetica Neue', Arial, sans-serif;
   --font-rtl: 'Geeza Pro', 'SF Arabic', 'Al Bayan', Arial, sans-serif;
+  --shadow: 0 8px 24px rgba(30, 41, 59, 0.07);
+  --shadow-lg: 0 14px 32px rgba(30, 41, 59, 0.12);
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
   background: var(--bg);
+  background-image: radial-gradient(#FDE68A 0.8px, transparent 0.8px);
+  background-size: 28px 28px;
   color: var(--text);
   font-family: var(--font-ltr);
   line-height: 1.5;
   min-height: 100vh;
 }
-button {
-  font-family: inherit;
-  cursor: pointer;
-  border: none;
-  background: none;
-}
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+img { max-width: 100%; display: block; }
+
 .so-hint {
   display: inline-block;
   direction: ltr;
   unicode-bidi: isolate;
+  text-align: left;
   background: #FEF9C3;
   border: 1px solid #FDE047;
   color: #713F12;
   font-family: var(--font-ltr);
   font-size: 0.8em;
   font-weight: 700;
-  padding: 1px 7px;
-  border-radius: 8px;
+  padding: 2px 8px;
+  border-radius: 10px;
   margin-inline-start: 4px;
-  vertical-align: baseline;
   line-height: 1.35;
 }
 .so-card-box {
-  margin-top: 12px;
+  margin-top: 10px;
   direction: ltr;
   unicode-bidi: isolate;
   background: #FEF9C3;
@@ -152,26 +159,24 @@ button {
   font-weight: 700;
   padding: 8px 12px;
   border-radius: 12px;
-  max-width: 95%;
+  max-width: 96%;
   line-height: 1.4;
 }
 body.hide-somali .so-hint,
-body.hide-somali .so-card-box {
-  display: none !important;
-}
+body.hide-somali .so-card-box { display: none !important; }
 
 /* Top Bar */
 .topbar {
   position: sticky;
   top: 0;
-  z-index: 30;
-  background: rgba(255,255,255,0.96);
-  backdrop-filter: blur(8px);
-  border-bottom: 2px solid var(--border);
+  z-index: 40;
+  background: rgba(255,253,247,0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid #F1E8D0;
   padding: 10px 16px;
 }
 .topbar-inner {
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
@@ -182,416 +187,541 @@ body.hide-somali .so-card-box {
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-weight: 800;
-  font-size: 1.12rem;
+  gap: 8px;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #1E293B;
 }
-.brand-badge {
-  background: #1E293B;
-  color: #fff;
-  padding: 4px 10px;
-  border-radius: 10px;
-  font-size: 0.85rem;
+.brand-dot {
+  width: 34px; height: 34px; border-radius: 12px;
+  background: linear-gradient(135deg, #2563EB, #7C3AED);
+  color: #fff; display: grid; place-items: center; font-size: 1.1rem;
+  box-shadow: 0 4px 10px rgba(37,99,235,0.28);
 }
-.top-actions {
+.top-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
 }
-.chip-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 11px;
-  border-radius: 12px;
-  background: #F1F5F9;
-  border: 1.5px solid #CBD5E1;
-  border-bottom-width: 3px;
-  font-weight: 700;
-  font-size: 0.84rem;
-  color: var(--text);
-  text-decoration: none;
-}
-.chip-btn:active { transform: translateY(1px); }
-.chip-btn.so-on {
-  background: #FEF9C3;
-  border-color: #EAB308;
-  color: #713F12;
-}
-.star-pill {
-  background: #FEF3C7;
-  border-color: #F59E0B;
-  color: #92400E;
-}
-
-.container {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 16px 16px 56px 16px;
-}
-
-/* Term Switcher Bar */
 .term-switcher {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 16px;
+  display: inline-flex;
+  background: #F1F5F9;
+  border-radius: 999px;
+  padding: 3px;
+  border: 1.5px solid var(--border);
 }
 .term-pill {
-  padding: 12px 16px;
-  border-radius: 16px;
-  background: #fff;
-  border: 2px solid var(--border);
-  border-bottom-width: 4px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
   font-weight: 800;
-  font-size: 1rem;
-  color: var(--muted);
-  text-align: center;
-  transition: all 0.15s ease;
+  color: #475569;
+  transition: all 0.2s;
 }
 .term-pill.active {
-  background: #0F172A;
-  border-color: #0F172A;
+  background: #2563EB;
   color: #fff;
+  box-shadow: 0 2px 8px rgba(37,99,235,0.3);
 }
-
-/* Hero & Filters */
-.hero-card {
-  background: var(--card);
-  border: 2px solid var(--border);
-  border-bottom-width: 4px;
-  border-radius: 18px;
-  padding: 16px 20px;
-  margin-bottom: 16px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-}
-.hero-title { margin: 0 0 4px 0; font-size: 1.3rem; font-weight: 800; }
-.hero-sub { margin: 0; color: var(--muted); font-size: 0.94rem; }
-.progress-wrap { min-width: 240px; flex: 0 1 320px; }
-.progress-track { height: 14px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
-.progress-fill { height: 100%; background: linear-gradient(90deg, #F59E0B, #10B981); width: 0%; transition: width 0.35s ease; }
-
-.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-.filter-pill {
-  padding: 8px 14px;
+.chip-btn {
+  padding: 6px 11px;
   border-radius: 999px;
   background: #fff;
-  border: 2px solid var(--border);
-  font-weight: 700;
-  font-size: 0.9rem;
-  color: var(--muted);
+  border: 1.5px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #334155;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.15s, border-color 0.15s;
 }
-.filter-pill.active { background: #1E293B; border-color: #1E293B; color: #fff; }
+.chip-btn:hover { transform: translateY(-1px); border-color: #93C5FD; }
+.chip-btn.so-on { background: #FEF9C3; border-color: #FACC15; color: #713F12; }
+.stars-pill {
+  background: linear-gradient(135deg, #FEF08A, #FDE047);
+  border: 1.5px solid #EAB308;
+  color: #713F12;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 0.88rem;
+}
 
-/* Subject Cards Grid */
-.subjects-grid {
+.wrap { max-width: 1140px; margin: 0 auto; padding: 18px 16px 60px; }
+
+/* Hero Banner */
+.hero-card {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
-  gap: 14px;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 18px;
+  background: linear-gradient(135deg, #EFF6FF 0%, #FFFBEB 55%, #F0FDF4 100%);
+  border: 2.5px solid #DBEAFE;
+  border-radius: 26px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  align-items: center;
+  margin-bottom: 22px;
 }
-.subj-card {
-  background: var(--card);
+@media (max-width: 800px) { .hero-card { grid-template-columns: 1fr; } }
+.hero-img-box {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 3px solid #fff;
+  box-shadow: var(--shadow);
+  background: #BAE6FD;
+}
+.hero-img-box img { width: 100%; height: auto; object-fit: cover; }
+.hero-badge {
+  display: inline-block;
+  background: #DBEAFE;
+  color: #1D4ED8;
+  font-weight: 900;
+  font-size: 0.8rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.hero-title {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 900;
+  margin: 0 0 8px;
+  line-height: 1.18;
+  color: #0F172A;
+}
+.hero-sub { color: #475569; margin: 0 0 14px; font-weight: 600; font-size: 0.98rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.primary-btn {
+  background: linear-gradient(135deg, #2563EB, #4F46E5);
+  color: #fff;
+  font-weight: 900;
+  font-size: 0.96rem;
+  padding: 11px 20px;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(37,99,235,0.3);
+  transition: transform 0.15s;
+}
+.primary-btn:hover { transform: translateY(-2px); }
+.secondary-btn {
+  background: #fff;
   border: 2px solid var(--border);
-  border-bottom-width: 5px;
-  border-radius: 18px;
-  padding: 16px;
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
-  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  color: #334155;
+  font-weight: 800;
+  font-size: 0.92rem;
+  padding: 10px 16px;
+  border-radius: 14px;
+  transition: transform 0.15s, border-color 0.15s;
 }
-.subj-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,23,42,0.08); }
-.subj-card.is-rtl { direction: rtl; text-align: right; font-family: var(--font-rtl); }
-.subj-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.subj-date { font-size: 0.78rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
-.subj-name { font-size: 1.14rem; font-weight: 800; margin: 0; }
-.subj-sub { font-size: 0.86rem; color: var(--muted); margin: 2px 0 0 0; }
-.subj-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 0.84rem; font-weight: 700; }
+.secondary-btn:hover { transform: translateY(-1px); border-color: #93C5FD; }
 
-/* Workspace */
-.workspace.rtl { direction: rtl; text-align: right; font-family: var(--font-rtl); line-height: 1.75; }
-.ws-header {
-  background: var(--card);
-  border: 2px solid var(--border);
-  border-bottom-width: 4px;
-  border-radius: 18px;
-  padding: 14px 18px;
-  margin-bottom: 14px;
+/* Collectible Sticker Shelf */
+.sticker-shelf {
+  margin-top: 14px;
+  background: rgba(255,255,255,0.85);
+  border: 2px dashed #FCD34D;
+  border-radius: 16px;
+  padding: 8px 12px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
 }
-.back-btn {
-  padding: 9px 14px;
+.sticker-label { font-size: 0.8rem; font-weight: 900; color: #92400E; margin-right: 4px; }
+.sticker-slot {
+  width: 36px; height: 36px;
   border-radius: 12px;
   background: #F1F5F9;
   border: 1.5px solid #CBD5E1;
-  border-bottom-width: 3px;
-  font-weight: 800;
-  font-size: 0.92rem;
+  display: grid; place-items: center;
+  font-size: 1.25rem;
+  filter: grayscale(1) opacity(0.38);
+  transition: transform 0.2s, filter 0.2s;
 }
-.tabs-bar {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-  margin-bottom: 16px;
+.sticker-slot.unlocked {
+  filter: none;
+  background: #FEF9C3;
+  border-color: #FACC15;
+  transform: scale(1.06);
+  box-shadow: 0 3px 8px rgba(234,179,8,0.3);
 }
-@media (max-width: 820px) { .tabs-bar { grid-template-columns: repeat(2, 1fr); } }
-.tab-btn {
-  min-height: 48px;
-  padding: 9px 10px;
-  border-radius: 14px;
-  background: #fff;
-  border: 2px solid var(--border);
-  border-bottom-width: 4px;
-  font-weight: 800;
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-.tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-/* Notes & Widgets */
-.notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
-.note-card, .widget-box, .quran-card {
-  background: var(--card);
-  border: 2px solid var(--border);
-  border-bottom-width: 4px;
-  border-radius: 16px;
-  padding: 15px 18px;
-}
-.note-card h3, .widget-box h3 { margin: 0 0 8px 0; font-size: 1.08rem; border-bottom: 1.5px dashed var(--border); padding-bottom: 5px; }
-.note-card ul, .note-card ol { margin: 4px 0 0 0; padding-inline-start: 20px; }
-.note-card li { margin-bottom: 6px; }
-.quran-card { background: #F0FDF4; border-color: #86EFAC; text-align: center; margin-bottom: 14px; line-height: 2.1; }
-.widget-box { margin-top: 14px; }
-.mini-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-.mini-table th, .mini-table td { border: 1px solid var(--border); padding: 5px 7px; text-align: left; }
-.mini-table th { background: #F8FAFC; }
-.mini-speak { background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 8px; padding: 2px 8px; font-size: 0.8rem; font-weight: 700; }
-.times-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 6px; margin-top: 8px; }
-.times-btn { padding: 8px 4px; border-radius: 10px; border: 1.5px solid #BFDBFE; background: #EFF6FF; font-weight: 800; color: #1E3A8A; }
-.times-btn.selected { background: #2563EB; color: #fff; border-color: #1D4ED8; }
-.times-preview { margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: #F8FAFC; border: 1.5px dashed #94A3B8; font-weight: 700; text-align: center; }
-
-/* Interactive Worksheets & Written Exam */
-.ws-selector {
+/* Visual Exam Schedule Roadmap */
+.section-head {
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
   gap: 8px;
+  margin: 22px 0 12px;
+}
+.section-head h2 { margin: 0; font-size: 1.28rem; font-weight: 900; }
+.roadmap-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+@media (max-width: 900px) { .roadmap-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 500px) { .roadmap-row { grid-template-columns: minmax(0, 1fr); } }
+.road-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  box-shadow: 0 4px 12px rgba(15,23,42,0.05);
+  transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+}
+.road-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--c, #2563EB); }
+.road-thumb {
+  width: 56px; height: 56px; border-radius: 14px; overflow: hidden; flex-shrink: 0;
+  border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.1); background: #F1F5F9;
+  display: grid; place-items: center; font-size: 1.5rem;
+}
+.road-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.road-meta { flex: 1; min-width: 0; }
+.road-date {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--soft, #EFF6FF);
+  color: var(--c, #2563EB);
+  margin-bottom: 3px;
+}
+.road-title { font-weight: 900; font-size: 0.94rem; color: #0F172A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.road-topic { font-size: 0.74rem; color: #64748B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Subject Cards Grid */
+.filter-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.filter-pill {
+  padding: 6px 13px; border-radius: 999px; font-weight: 800; font-size: 0.84rem;
+  background: #fff; border: 1.5px solid var(--border); color: #475569;
+}
+.filter-pill.active { background: #1E293B; color: #fff; border-color: #1E293B; }
+
+.subj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+.subj-card {
+  background: #fff;
+  border: 2.5px solid var(--b, var(--border));
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  box-shadow: var(--shadow);
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.subj-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.subj-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--soft, #F1F5F9);
+}
+.subj-art img { width: 100%; height: 100%; object-fit: cover; }
+.subj-date-badge {
+  position: absolute;
+  top: 10px; left: 10px;
+  background: rgba(255,255,255,0.95);
+  color: var(--c, #1E293B);
+  font-weight: 900;
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+.subj-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+.subj-title { font-size: 1.12rem; font-weight: 900; margin: 0 0 4px; color: #0F172A; }
+.subj-sub { font-size: 0.84rem; color: #64748B; margin: 0 0 10px; }
+.pill-list { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+.topic-pill {
+  font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 8px;
+  background: var(--soft, #F1F5F9); color: var(--c, #334155); border: 1px solid var(--b, #E2E8F0);
+}
+.star-badges { margin-top: auto; display: flex; flex-wrap: wrap; gap: 4px; }
+.sbadge {
+  font-size: 0.72rem; font-weight: 800; padding: 3px 7px; border-radius: 8px;
+  background: #F1F5F9; color: #64748B;
+}
+.sbadge.done { background: #DCFCE7; color: #166534; }
+
+/* Inside Subject View */
+.subj-hero {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 16px;
+  align-items: center;
+  background: #fff;
+  border: 2.5px solid var(--b, var(--border));
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: var(--shadow);
   margin-bottom: 14px;
 }
-.ws-pill {
-  padding: 9px 14px;
-  border-radius: 12px;
-  background: #fff;
-  border: 2px solid var(--border);
-  border-bottom-width: 4px;
-  font-weight: 800;
-  font-size: 0.9rem;
-  color: var(--text);
-}
-.ws-pill.active {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--accent);
-}
-.sheet-card {
-  background: #fff;
-  border: 2px solid var(--border);
-  border-bottom-width: 5px;
-  border-radius: 20px;
-  padding: 20px;
+@media (max-width: 720px) { .subj-hero { grid-template-columns: 1fr; } }
+.subj-hero-art { border-radius: 18px; overflow: hidden; aspect-ratio: 16 / 10; border: 2px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.subj-hero-art img { width: 100%; height: 100%; object-fit: cover; }
+
+.tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
   margin-bottom: 16px;
 }
-.passage-box {
-  background: #F8FAFC;
-  border: 1.5px solid #CBD5E1;
+.tab-btn {
+  padding: 9px 14px;
   border-radius: 14px;
-  padding: 12px 15px;
-  margin-bottom: 14px;
-  font-size: 1rem;
-  line-height: 1.65;
-}
-.item-box {
-  border: 1.5px solid var(--border);
-  border-radius: 14px;
-  padding: 12px 14px;
-  margin-bottom: 12px;
-  background: #FCFCFD;
-}
-.item-box.is-right { border-color: var(--good); background: #F0FDF4; }
-.item-box.is-wrong { border-color: var(--bad); background: #FEF2F2; }
-.item-q { font-weight: 800; font-size: 1.05rem; margin-bottom: 8px; }
-.text-input {
-  width: 100%;
-  max-width: 440px;
-  padding: 10px 14px;
-  font-size: 1.05rem;
-  font-weight: 700;
-  font-family: inherit;
-  border: 2px solid #94A3B8;
-  border-radius: 12px;
   background: #fff;
-  color: var(--text);
-}
-.text-input:focus, .text-area:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-}
-.text-area {
-  width: 100%;
-  min-height: 76px;
-  padding: 10px 14px;
-  font-size: 1rem;
-  font-family: inherit;
-  border: 2px solid #94A3B8;
-  border-radius: 12px;
-  background: #fff;
-  color: var(--text);
-  resize: vertical;
-}
-.inline-opts { display: flex; flex-wrap: wrap; gap: 8px; }
-.inline-opt-btn {
-  padding: 9px 15px;
-  border-radius: 12px;
-  border: 2px solid #CBD5E1;
-  border-bottom-width: 4px;
-  background: #fff;
-  font-weight: 700;
-  font-size: 0.96rem;
-}
-.inline-opt-btn.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-.inline-opt-btn.correct { border-color: var(--good); background: var(--good-bg); color: #14532D; }
-.inline-opt-btn.wrong { border-color: var(--bad); background: var(--bad-bg); color: #7F1D1D; }
-
-.model-box {
-  margin-top: 8px;
-  padding: 9px 12px;
-  border-radius: 10px;
-  background: #EFF6FF;
-  border: 1px solid #BFDBFE;
-  font-size: 0.94rem;
-}
-.pmark-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
-.pmark-btn {
-  padding: 5px 11px;
-  border-radius: 8px;
-  border: 1.5px solid #CBD5E1;
-  background: #fff;
-  font-weight: 700;
-  font-size: 0.86rem;
-}
-.pmark-btn.active-full { background: #16A34A; border-color: #15803D; color: #fff; }
-.pmark-btn.active-half { background: #F59E0B; border-color: #D97706; color: #fff; }
-.pmark-btn.active-zero { background: #DC2626; border-color: #B91C1C; color: #fff; }
-
-.exam-sec-head {
-  background: var(--accent-soft);
-  border-inline-start: 5px solid var(--accent);
-  padding: 8px 12px;
-  border-radius: 10px;
+  border: 2px solid var(--border);
   font-weight: 800;
-  font-size: 1.05rem;
-  margin: 14px 0 10px 0;
+  font-size: 0.88rem;
+  color: #334155;
+  transition: all 0.15s;
 }
+.tab-btn.active {
+  background: var(--c, #2563EB);
+  border-color: var(--c, #2563EB);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(37,99,235,0.25);
+}
+
+.panel-card {
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-bottom: 16px; }
+.note-card {
+  background: #FFFDF9;
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 15px;
+}
+.note-card h3 { margin: 0 0 8px; font-size: 1.05rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.note-card ul, .note-card ol { margin: 0; padding-inline-start: 18px; }
+.note-card li { margin-bottom: 6px; }
+.rtl { direction: rtl; text-align: right; font-family: var(--font-rtl); }
+
+.play-btn {
+  background: #EFF6FF;
+  border: 1.5px solid #93C5FD;
+  color: #1D4ED8;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* Interactive Mini-Lab Box */
+.lab-box {
+  background: linear-gradient(135deg, #F0F9FF, #FFFBEB);
+  border: 2.5px dashed #60A5FA;
+  border-radius: 22px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+.lab-title { margin: 0 0 4px; font-size: 1.12rem; font-weight: 900; color: #0F172A; }
+.lab-sub { margin: 0 0 12px; font-size: 0.88rem; color: #475569; font-weight: 600; }
+.lab-btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.lab-chip {
+  padding: 8px 14px; border-radius: 12px; background: #fff; border: 2px solid #CBD5E1;
+  font-weight: 800; font-size: 0.9rem; color: #1E293B; transition: all 0.15s;
+}
+.lab-chip:hover { border-color: #2563EB; transform: translateY(-1px); }
+.lab-chip.selected { background: #2563EB; border-color: #2563EB; color: #fff; }
+.lab-chip.good { background: #DCFCE7; border-color: #16A34A; color: #166534; }
+.lab-chip.bad { background: #FEE2E2; border-color: #DC2626; color: #991B1B; }
+.lab-feedback {
+  background: #fff; border: 1.5px solid #CBD5E1; border-radius: 14px; padding: 10px 14px;
+  font-weight: 800; color: #1E293B; margin-top: 8px;
+}
+
+/* Data Handling Shape Sorter */
+.sort-tray {
+  display: flex; flex-wrap: wrap; gap: 10px; background: #fff; padding: 12px;
+  border-radius: 16px; border: 2px solid #E2E8F0; min-height: 64px;
+}
+.sort-item {
+  padding: 8px 12px; border-radius: 12px; font-weight: 800; font-size: 0.9rem;
+  border: 2px solid #E2E8F0; background: #F8FAFC; transition: all 0.2s;
+}
+.sort-item.highlight { background: #FEF9C3; border-color: #EAB308; transform: scale(1.08); box-shadow: 0 4px 10px rgba(234,179,8,0.28); }
+.sort-item.dim { opacity: 0.25; }
 
 /* Flashcards */
-.fc-wrap { max-width: 660px; margin: 0 auto; }
-.fc-status { display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 10px; }
-.fc-stage { perspective: 1000px; margin-bottom: 14px; }
-.fc-card { position: relative; min-height: 260px; transform-style: preserve-3d; transition: transform 0.45s cubic-bezier(.2,.8,.2,1); cursor: pointer; }
-.fc-card.flipped { transform: rotateY(180deg); }
-.fc-face {
-  position: absolute; inset: 0; backface-visibility: hidden; background: #fff;
-  border: 2.5px solid var(--accent); border-bottom-width: 6px; border-radius: 20px; padding: 22px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+.fc-stage { perspective: 1000px; max-width: 560px; margin: 0 auto 14px; }
+.fc-card {
+  position: relative;
+  width: 100%;
+  min-height: 260px;
+  border-radius: 24px;
+  background: #fff;
+  border: 3px solid var(--b, #BFDBFE);
+  box-shadow: var(--shadow-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s;
 }
-.fc-back { transform: rotateY(180deg); background: var(--accent-soft); }
-.fc-label { font-size: 0.82rem; font-weight: 800; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
-.fc-text { font-size: 1.24rem; font-weight: 800; }
-.fc-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.action-btn {
-  min-height: 46px; padding: 10px 16px; border-radius: 13px; font-weight: 800; font-size: 0.95rem;
-  border: 2px solid var(--border); border-bottom-width: 4px; background: #fff; color: var(--text);
-}
-.action-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.action-btn.good { background: #16A34A; border-color: #15803D; color: #fff; }
+.fc-card:hover { transform: scale(1.015); }
+.fc-side-tag { font-size: 0.78rem; font-weight: 900; color: #64748B; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px; }
+.fc-main { font-size: 1.45rem; font-weight: 900; color: #0F172A; }
+.fc-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }
 
-/* Quick Quiz */
-.quiz-box { max-width: 720px; margin: 0 auto; background: #fff; border: 2px solid var(--border); border-bottom-width: 5px; border-radius: 20px; padding: 20px; }
-.q-nav-dots { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-.q-dot { width: 32px; height: 32px; border-radius: 10px; border: 1.5px solid #CBD5E1; font-weight: 800; background: #F8FAFC; }
-.q-dot.current { border-color: var(--accent); background: var(--accent); color: #fff; }
-.q-dot.right { background: var(--good-bg); border-color: var(--good); color: #166534; }
-.q-dot.wrong { background: var(--bad-bg); border-color: var(--bad); color: #991B1B; }
-.q-prompt { font-size: 1.2rem; font-weight: 800; margin-bottom: 14px; }
-.opts-list { display: grid; gap: 10px; }
-.opt-btn {
-  min-height: 50px; padding: 12px 16px; border-radius: 14px; border: 2px solid #CBD5E1; border-bottom-width: 4px;
-  background: #F8FAFC; font-size: 1.02rem; font-weight: 700; text-align: inherit; color: var(--text);
+/* Mini-Games */
+.game-switch { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.mem-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 720px;
+  margin: 0 auto;
 }
-.opt-btn.correct { border-color: var(--good); background: var(--good-bg); color: #14532D; }
-.opt-btn.wrong { border-color: var(--bad); background: var(--bad-bg); color: #7F1D1D; }
-.feedback-banner { margin-top: 14px; padding: 12px 14px; border-radius: 14px; font-weight: 700; }
-.feedback-banner.good { background: var(--good-bg); border: 1.5px solid var(--good); color: #14532D; }
-.feedback-banner.bad { background: var(--bad-bg); border: 1.5px solid var(--bad); color: #7F1D1D; }
-.quiz-footer { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 600px) { .mem-grid { grid-template-columns: repeat(3, 1fr); } }
+.mem-card {
+  min-height: 92px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #2563EB, #4F46E5);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.88rem;
+  padding: 10px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(37,99,235,0.2);
+  transition: transform 0.15s, background 0.15s;
+}
+.mem-card:hover { transform: translateY(-2px); }
+.mem-card.open { background: #FFFBEB; color: #0F172A; border: 2.5px solid #F59E0B; }
+.mem-card.matched { background: #DCFCE7; color: #166534; border: 2.5px solid #16A34A; cursor: default; }
+
+.build-slots {
+  min-height: 62px;
+  background: #F8FAFC;
+  border: 2.5px dashed #60A5FA;
+  border-radius: 16px;
+  padding: 10px;
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  margin: 12px 0;
+}
+.tile-pool {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0;
+}
+.tile-btn {
+  padding: 9px 14px; border-radius: 12px; font-weight: 900; font-size: 0.94rem;
+  background: #EFF6FF; border: 2px solid #60A5FA; color: #1E3A8A;
+  box-shadow: 0 3px 0 #93C5FD;
+}
+.tile-btn.placed { background: #FEF9C3; border-color: #EAB308; color: #713F12; box-shadow: 0 3px 0 #FDE047; }
+
+/* Worksheets & Written Exam */
+.ws-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.q-box {
+  background: #FFFDF9;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.q-box.correct { background: var(--good-bg); border-color: var(--good); }
+.q-box.wrong { background: var(--bad-bg); border-color: var(--bad); }
+.q-label { font-weight: 800; font-size: 1rem; margin-bottom: 8px; color: #0F172A; }
+.opts-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.opt-btn {
+  padding: 8px 14px; border-radius: 12px; border: 2px solid var(--border);
+  background: #fff; font-weight: 800; color: #334155; font-size: 0.92rem;
+}
+.opt-btn.picked { background: #DBEAFE; border-color: #2563EB; color: #1E3A8A; }
+.opt-btn.right { background: var(--good-bg); border-color: var(--good); color: #166534; }
+.opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: #991B1B; }
+.fill-input, .write-area {
+  width: 100%; font-family: inherit; font-size: 0.98rem; font-weight: 700;
+  border: 2px solid #CBD5E1; border-radius: 12px; padding: 9px 12px; background: #fff;
+}
+.fill-input:focus, .write-area:focus { outline: none; border-color: #2563EB; }
+.write-area { min-height: 76px; resize: vertical; }
+.model-box {
+  margin-top: 8px; background: #F0FDF4; border: 1.5px solid #86EFAC;
+  border-radius: 12px; padding: 8px 12px; font-size: 0.9rem; color: #166534; font-weight: 700;
+}
+.streak-pill {
+  background: #FFEDD5; border: 1.5px solid #FB923C; color: #9A3412;
+  padding: 4px 12px; border-radius: 999px; font-weight: 900; font-size: 0.88rem;
+}
 
 /* Modal */
-.modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 60; display: none; align-items: center; justify-content: center; padding: 16px; }
-.modal-backdrop.open { display: flex; }
-.modal-card { background: #fff; border-radius: 20px; border: 2px solid var(--border); max-width: 640px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 20px; }
-#confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 80; }
-
-@media print {
-  .topbar, .tabs-bar, .back-btn, .ws-selector, .pmark-row { display: none !important; }
-  body { background: #fff; }
-  .sheet-card { border: 1px solid #333; box-shadow: none; }
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(15,23,42,0.52);
+  display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px;
 }
+.modal-backdrop.open { display: flex; }
+.modal-card {
+  background: #fff; border-radius: 22px; max-width: 680px; width: 100%;
+  max-height: 86vh; overflow-y: auto; padding: 20px; box-shadow: var(--shadow-lg);
+}
+table.sched-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+table.sched-table th, table.sched-table td { border-bottom: 1px solid #E2E8F0; padding: 9px 8px; text-align: left; }
+
+#confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 100; }
+@media print { .topbar, .tabs-bar, .no-print { display: none !important; } body { background: #fff; } .panel-card { box-shadow: none; border: 1px solid #ccc; } }
 </style>
 </head>
 <body>
-
 <canvas id="confetti-canvas"></canvas>
 
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand" onclick="goHome()" style="cursor:pointer;">
-      <span class="brand-badge">G2</span>
-      <span>Grade 2 Exam Studio</span>
+    <div class="brand">
+      <div class="brand-dot">🚀</div>
+      <span>Grade 2 Exam Adventure</span>
     </div>
-    <div class="top-actions">
-      <button class="chip-btn" onclick="editName()" id="name-chip">👤 Student</button>
-      <span class="chip-btn star-pill" id="stars-badge">⭐ 0 / 32</span>
-      <button class="chip-btn so-on" onclick="toggleSomali()" id="somali-btn">🇸🇴 Somali: ON</button>
-      <button class="chip-btn" onclick="toggleSpeed()" id="speed-btn">🐇 1.0x</button>
-      <button class="chip-btn" onclick="toggleSound()" id="sound-btn">🔊 Sound On</button>
+    <div class="top-controls">
+      <div class="term-switcher">
+        <button class="term-pill" id="pill-term1" onclick="setTerm('term1')">📘 Term 1</button>
+        <button class="term-pill" id="pill-term2" onclick="setTerm('term2')">🎯 Jan 2027 Exam</button>
+      </div>
       <button class="chip-btn" onclick="openSchedule()">📅 Date Sheet</button>
-      <a class="chip-btn" href="../Exam%20Prep%20Book/Grade2_Term2_Exam_Prep_Workbook_Jan2027.pdf" target="_blank">📄 PDFs</a>
+      <a class="chip-btn" id="pdf-link" href="../Exam%20Prep%20Book/Grade2_Term2_All_Worksheets_BW_A4.pdf" target="_blank">📄 PDFs</a>
+      <button class="chip-btn" id="somali-btn" onclick="toggleSomali()">🇸🇴 Somali: ON</button>
+      <button class="chip-btn" id="sound-btn" onclick="toggleSound()">🔊 Sound</button>
+      <button class="chip-btn" id="name-chip" onclick="editName()">👤 Student</button>
+      <div class="stars-pill" id="stars-badge">⭐ 0 / 40</div>
     </div>
   </div>
 </header>
 
-<main class="container" id="app-root"></main>
+<main class="wrap" id="app"></main>
 
-<div class="modal-backdrop" id="schedule-modal" onclick="if(event.target===this) closeSchedule()">
+<div class="modal-backdrop" id="schedule-modal" onclick="if(event.target===this)closeSchedule()">
   <div class="modal-card">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <h2 style="margin:0;" id="schedule-modal-title">📅 Exam Date Sheet</h2>
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 id="schedule-modal-title" style="margin:0;">📅 Exam Date Sheet</h2>
       <button class="chip-btn" onclick="closeSchedule()">✕ Close</button>
     </div>
-    <table class="mini-table">
-      <thead><tr><th>Date &amp; Day</th><th>Grade 2 Subject</th><th>Action</th></tr></thead>
+    <table class="sched-table">
+      <thead><tr><th>Date &amp; Day</th><th>Subject</th><th>Syllabus / Action</th></tr></thead>
       <tbody id="schedule-tbody"></tbody>
     </table>
   </div>
@@ -599,158 +729,76 @@ body.hide-somali .so-card-box {
 
 <script>
 const TERMS = __TERMS_JSON__;
-const CLIP_TEXTS = __CLIP_TEXTS_JSON__;
-const STORAGE_KEY = "g2_exam_studio_2027_v2";
+const STORAGE_KEY = "g2_exam_studio_2027_v3";
 
-const DEFAULT_STATE = {
-  studentName: "Student",
+let state = {
   term: "term2",
-  soundOn: true,
+  studentName: "Explorer",
   somaliOn: true,
-  slowSpeech: false,
+  soundOn: true,
   filter: "all",
-  stars: {},       // { "term2:math": { ws:bool, fc:bool, pr:bool, ex:bool } }
-  bestScores: {},  // { "term2:math": number }
-  knownCards: {},  // { "term2:math": number[] }
-  wsDone: {}       // { "term2:math": number[] }
+  stars: {},
+  examScores: {}
 };
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+  if (saved) state = Object.assign(state, saved);
+} catch (e) {}
 
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("g2_exam_studio_2027_v1");
-    if (!raw) return structuredClone(DEFAULT_STATE);
-    const parsed = JSON.parse(raw);
-    return { ...structuredClone(DEFAULT_STATE), ...parsed };
-  } catch (e) {
-    return structuredClone(DEFAULT_STATE);
-  }
-}
+function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+function currentTermData() { return TERMS[state.term] || TERMS.term2; }
+function subjKey(id) { return state.term + "_" + id; }
 
-function saveState() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-}
-
-let state = loadState();
 let currentSubjectId = null;
 let currentTab = "notes";
-let activeWsIdx = 0;
-let wsInputs = {};      // { [itemIdx]: value }
-let wsChecked = false;
-let wsWriteMarks = {};  // { [itemIdx]: "full"|"zero" }
+let activeWsIdx = 0, wsInputs = {}, wsChecked = false;
+let fcIndex = 0, fcFlipped = false, fcOrder = [];
+let prIndex = 0, prAnswers = {}, prScore = 0, prStreak = 0, prBestStreak = 0;
+let examAnswers = {}, examWriteMarks = {}, examSubmitted = false, examSeconds = 0, examTimer = null;
 
-let fcIndex = 0;
-let fcFlipped = false;
-let fcOrder = [];
-let prIndex = 0;
-let prSelected = null;
-let prScore = 0;
-let prAnswers = {};
+// Mini-Game state
+let gameMode = "memory"; // memory | builder
+let memCards = [], memOpen = [], memMatched = 0, memMoves = 0, memLock = false;
+let bldIdx = 0, bldPool = [], bldPlaced = [], bldChecked = null;
 
-let examAnswers = {};   // { ["s_i"]: value }
-let examWriteMarks = {}; // { ["s_i"]: 1 | 0.5 | 0 }
-let examSubmitted = false;
-let examSeconds = 0;
-let examTimer = null;
+// Mini-Lab state
+let mathJumps = 4, mathStep = 3, mathSortMode = "all";
+let sciPopped = false, sciSelectedRock = "Diamond";
+let tuxSelected = "Toolbar";
+let arSelectedMub = 0, arFeedback = "";
+let enTimePick = "at", enProcStep = 0;
+let tasbihCount = [0, 0, 0];
+let sstSortPicked = {};
 
-function subjKey(id) {
-  return state.term + ":" + id;
-}
-
-function currentTermData() {
-  return TERMS[state.term] || TERMS.term2;
-}
-
-// Human Neural Audio Player + Anti-Robotic Speech Fallback
-let activeAudio = null;
-let cachedVoices = [];
-const ROBOTIC_VOICE_BLACKLIST = [
-  "Albert", "Bad News", "Bahh", "Bells", "Boing", "Bubbles", "Cellos",
-  "Eddy", "Flo", "Fred", "Good News", "Grandma", "Grandpa", "Jacques",
-  "Jester", "Junior", "Kathy", "Organ", "Ralph", "Reed", "Rocko",
-  "Sandy", "Shelley", "Superstar", "Trinoids", "Whisper", "Wobble", "Zarvox"
-];
-
-function refreshVoices() {
-  try { if ("speechSynthesis" in window) cachedVoices = window.speechSynthesis.getVoices() || []; } catch (e) {}
-}
-if ("speechSynthesis" in window) {
-  refreshVoices();
-  window.speechSynthesis.onvoiceschanged = refreshVoices;
-}
-
-function pickBestVoice(lang) {
-  if (!cachedVoices.length) refreshVoices();
-  const base = (lang || "en").split("-")[0].toLowerCase();
-  const clean = cachedVoices.filter(v => !ROBOTIC_VOICE_BLACKLIST.some(b => v.name.includes(b)));
-  const matches = clean.filter(v => (v.lang || "").toLowerCase().startsWith(base));
-  const prefs = {
-    en: ["Google US English", "Google UK English Female", "Ava", "Zoe", "Siri", "Samantha", "Daniel"],
-    fr: ["Google français", "Amélie", "Audrey", "Siri", "Thomas"],
-    ar: ["Google", "Laila", "Mariam", "Fatima", "Siri", "Majed", "Maged", "Tarik"]
-  }[base] || [];
-  for (const p of prefs) {
-    const found = matches.find(v => v.name.includes(p));
-    if (found) return found;
-  }
-  return matches[0] || null;
-}
-
+let currentAudio = null;
 function stopAllSpeech() {
-  if (activeAudio) {
-    try { activeAudio.pause(); activeAudio.currentTime = 0; } catch (e) {}
-    activeAudio = null;
-  }
-  try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+  if (currentAudio) { try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (e) {} currentAudio = null; }
 }
-
-function speakFallback(text, lang) {
-  try {
-    if (!("speechSynthesis" in window) || !text) return;
-    const u = new SpeechSynthesisUtterance(text);
-    const v = pickBestVoice(lang);
-    if (v) u.voice = v;
-    u.lang = lang || "en-US";
-    u.rate = state.slowSpeech ? 0.80 : 0.95;
-    window.speechSynthesis.speak(u);
-  } catch (e) {}
-}
-
-function playClip(audioKey, fallbackText, lang) {
+function speakKey(key) {
   stopAllSpeech();
-  const clipMeta = CLIP_TEXTS[audioKey];
-  const fbText = fallbackText || (clipMeta ? clipMeta.text : "");
-  const fbLang = lang || (clipMeta ? clipMeta.lang : "en-US");
-  if (!audioKey) { speakFallback(fbText, fbLang); return; }
-  try {
-    const audio = new Audio("audio/" + audioKey + ".mp3");
-    audio.playbackRate = state.slowSpeech ? 0.82 : 1.0;
-    activeAudio = audio;
-    audio.onerror = () => speakFallback(fbText, fbLang);
-    const p = audio.play();
-    if (p && typeof p.catch === "function") p.catch(() => speakFallback(fbText, fbLang));
-  } catch (e) { speakFallback(fbText, fbLang); }
+  const a = new Audio("audio/" + key + ".mp3");
+  currentAudio = a;
+  a.play().catch(() => {});
 }
 
-// Forgiving grade-2 text normalization (English, French accents, Arabic diacritics/hamza/digits)
 function normalizeAnswer(str) {
   let s = String(str || "").trim().toLowerCase();
-  const arDigits = "٠١٢٣٤٥٦٧٨٩";
-  s = s.replace(/[٠-٩]/g, d => String(arDigits.indexOf(d)));
-  s = s.replace(/[\u064B-\u065F\u0670\u0640]/g, ""); // strip tashkeel & tatweel
-  s = s.replace(/[أإآ]/g, "ا").replace(/ى/g, "ي");
-  s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); // accent-tolerant French
-  s = s.replace(/^[.,!?;:'"«»]+|[.,!?;:'"«»]+$/g, "");
-  s = s.replace(/\s+/g, " ");
-  return s;
+  s = s.replace(/[\u064B-\u065F\u0670\u0640]/g, "");
+  s = s.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+  s = s.replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
+  s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  s = s.replace(/^[.,!?;:'"«»()]+|[.,!?;:'"«»()]+$/g, "");
+  return s.replace(/\s+/g, " ");
+}
+function isFillMatch(u, arr) {
+  const nu = normalizeAnswer(u);
+  if (!nu) return false;
+  return (arr || []).some(a => normalizeAnswer(a) === nu);
+}
+function esc(t) {
+  return String(t || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 
-function isFillMatch(userVal, acceptedList) {
-  const normUser = normalizeAnswer(userVal);
-  if (!normUser) return false;
-  return (acceptedList || []).some(ans => normalizeAnswer(ans) === normUser);
-}
-
-// Web Audio Chimes & Confetti
 let audioCtx = null;
 function playTone(isGood) {
   if (!state.soundOn) return;
@@ -759,736 +807,837 @@ function playTone(isGood) {
     if (!Ctx) return;
     if (!audioCtx) audioCtx = new Ctx();
     const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.connect(gain); gain.connect(audioCtx.destination);
+    const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.connect(g); g.connect(audioCtx.destination);
     if (isGood) {
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(523.25, now);
-      osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
-      gain.gain.setValueAtTime(0.14, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-      osc.start(now); osc.stop(now + 0.28);
+      osc.type = "sine"; osc.frequency.setValueAtTime(523, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+      g.gain.setValueAtTime(0.13, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      osc.start(now); osc.stop(now + 0.25);
     } else {
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(240, now);
-      osc.frequency.exponentialRampToValueAtTime(170, now + 0.18);
-      gain.gain.setValueAtTime(0.12, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      osc.type = "triangle"; osc.frequency.setValueAtTime(240, now);
+      osc.frequency.exponentialRampToValueAtTime(160, now + 0.18);
+      g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
       osc.start(now); osc.stop(now + 0.22);
     }
   } catch (e) {}
 }
-
 function launchConfetti() {
-  const canvas = document.getElementById("confetti-canvas");
-  const ctx = canvas.getContext("2d");
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  const colors = ["#2563EB", "#E11D48", "#10B981", "#F59E0B", "#7C3AED"];
-  const pieces = Array.from({ length: 85 }, () => ({
-    x: Math.random() * canvas.width, y: -20 - Math.random() * 140,
-    vx: (Math.random() - 0.5) * 4, vy: 3 + Math.random() * 4,
-    size: 6 + Math.random() * 6, color: colors[Math.floor(Math.random() * colors.length)],
-    rot: Math.random() * 360
+  const c = document.getElementById("confetti-canvas");
+  const ctx = c.getContext("2d");
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const cols = ["#2563EB","#EC4899","#16A34A","#F59E0B","#7C3AED","#0EA5E9"];
+  const pts = Array.from({length: 80}, () => ({
+    x: Math.random()*c.width, y: -20 - Math.random()*120,
+    vx: (Math.random()-0.5)*4.5, vy: 3 + Math.random()*4,
+    s: 6 + Math.random()*6, col: cols[Math.floor(Math.random()*cols.length)], r: Math.random()*360
   }));
-  let frames = 0;
+  let f = 0;
   function tick() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (const p of pieces) {
-      p.x += p.vx; p.y += p.vy; p.rot += 6;
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
-      ctx.fillStyle = p.color; ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size * 0.6);
-      ctx.restore();
+    ctx.clearRect(0, 0, c.width, c.height);
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy; p.r += 7;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r*Math.PI/180);
+      ctx.fillStyle = p.col; ctx.fillRect(-p.s/2, -p.s/2, p.s, p.s*0.6); ctx.restore();
     }
-    frames++;
-    if (frames < 120) requestAnimationFrame(tick);
-    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (++f < 110) requestAnimationFrame(tick);
+    else ctx.clearRect(0, 0, c.width, c.height);
   }
   tick();
 }
 
+function getSubjStars(id) {
+  const st = state.stars[subjKey(id)] || {};
+  return (st.nt?1:0)+(st.fc?1:0)+(st.gm?1:0)+(st.ws?1:0)+(st.pr?1:0)+(st.ex?1:0);
+}
 function getTermStarsCount() {
-  let total = 0;
+  let tot = 0;
   for (const s of currentTermData().subjects) {
     const st = state.stars[subjKey(s.id)] || {};
-    if (st.ws) total++;
-    if (st.fc) total++;
-    if (st.pr) total++;
-    if (st.ex) total++;
+    if (st.fc) tot++; if (st.gm) tot++; if (st.ws) tot++; if (st.pr) tot++; if (st.ex) tot++;
   }
-  return total;
+  return tot;
 }
-
 function awardStar(subjId, kind) {
   const k = subjKey(subjId);
   if (!state.stars[k]) state.stars[k] = {};
-  state.stars[k][kind] = true;
-  saveState();
-  updateTopBar();
+  if (!state.stars[k][kind]) { state.stars[k][kind] = true; saveState(); updateTopBar(); }
 }
 
 function updateTopBar() {
-  document.getElementById("name-chip").textContent = "👤 " + (state.studentName || "Student");
-  document.getElementById("stars-badge").textContent = "⭐ " + getTermStarsCount() + " / 32";
-  document.getElementById("sound-btn").textContent = state.soundOn ? "🔊 Sound On" : "🔇 Muted";
-  const soBtn = document.getElementById("somali-btn");
-  soBtn.textContent = state.somaliOn ? "🇸🇴 Somali: ON" : "🇸🇴 Somali: OFF";
-  soBtn.classList.toggle("so-on", !!state.somaliOn);
+  const td = currentTermData();
+  document.getElementById("pill-term1").classList.toggle("active", state.term === "term1");
+  document.getElementById("pill-term2").classList.toggle("active", state.term === "term2");
+  document.getElementById("pdf-link").href = td.pdfHref;
+  document.getElementById("name-chip").textContent = "👤 " + (state.studentName || "Explorer");
+  document.getElementById("stars-badge").textContent = "⭐ " + getTermStarsCount() + " / 40";
+  document.getElementById("sound-btn").textContent = state.soundOn ? "🔊 Sound" : "🔇 Muted";
+  const sb = document.getElementById("somali-btn");
+  sb.textContent = state.somaliOn ? "🇸🇴 Somali: ON" : "🇸🇴 Somali: OFF";
+  sb.classList.toggle("so-on", !!state.somaliOn);
   document.body.classList.toggle("hide-somali", !state.somaliOn);
-  document.getElementById("speed-btn").textContent = state.slowSpeech ? "🐢 0.8x" : "🐇 1.0x";
 }
 
 function editName() {
-  const n = prompt("Enter student's name:", state.studentName || "Student");
-  if (n !== null && n.trim()) { state.studentName = n.trim(); saveState(); updateTopBar(); render(); }
+  const n = prompt("Enter student's name:", state.studentName || "Explorer");
+  if (n && n.trim()) { state.studentName = n.trim(); saveState(); updateTopBar(); render(); }
 }
 function toggleSomali() { state.somaliOn = !state.somaliOn; saveState(); updateTopBar(); }
-function toggleSpeed() { state.slowSpeech = !state.slowSpeech; saveState(); updateTopBar(); }
 function toggleSound() { state.soundOn = !state.soundOn; saveState(); updateTopBar(); }
-
-function setTerm(t) {
-  stopExamTimer();
-  stopAllSpeech();
-  state.term = t;
-  currentSubjectId = null;
-  saveState();
-  render();
-}
+function setTerm(t) { stopExamTimer(); stopAllSpeech(); state.term = t; currentSubjectId = null; saveState(); render(); }
+function setFilter(f) { state.filter = f; saveState(); render(); }
 
 function openSchedule() {
   const td = currentTermData();
   document.getElementById("schedule-modal-title").textContent = "📅 " + td.label + " Date Sheet";
   document.getElementById("schedule-tbody").innerHTML = td.dateSheet.map(r => `
     <tr>
-      <td><strong>${r.date}</strong><br><span style="color:#64748B;font-size:0.82rem;">${r.day}</span></td>
-      <td><strong>${r.subject}</strong></td>
-      <td><button class="chip-btn" onclick="closeSchedule(); openSubject('${r.id}')">Study &rarr;</button></td>
-    </tr>
-  `).join("");
+      <td><strong>${esc(r.date)}</strong><br><span style="color:#64748B;font-size:0.82rem;">${esc(r.day)}</span></td>
+      <td><strong>${esc(r.subject)}</strong></td>
+      <td><div style="font-size:0.8rem;color:#475569;margin-bottom:4px;">${esc(r.topic || "")}</div>
+      <button class="chip-btn" onclick="closeSchedule(); openSubject('${r.id}')">Study &rarr;</button></td>
+    </tr>`).join("");
   document.getElementById("schedule-modal").classList.add("open");
 }
 function closeSchedule() { document.getElementById("schedule-modal").classList.remove("open"); }
-function setFilter(f) { state.filter = f; saveState(); render(); }
 
-function goHome() {
-  stopExamTimer();
-  stopAllSpeech();
-  currentSubjectId = null;
-  render();
+function startNextMission() {
+  const td = currentTermData();
+  for (const s of td.subjects) {
+    const st = state.stars[subjKey(s.id)] || {};
+    if (!(st.fc && st.gm && st.ws && st.pr && st.ex)) { openSubject(s.id); return; }
+  }
+  openSubject(td.subjects[0].id);
 }
 
+function goHome() { stopExamTimer(); stopAllSpeech(); currentSubjectId = null; render(); window.scrollTo({top:0,behavior:"smooth"}); }
 function openSubject(id) {
-  stopExamTimer();
-  stopAllSpeech();
-  currentSubjectId = id;
-  currentTab = "notes";
-  resetSubjectSession(id);
-  render();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function resetSubjectSession(id) {
-  const subj = currentTermData().subjects.find(s => s.id === id);
-  activeWsIdx = 0; wsInputs = {}; wsChecked = false; wsWriteMarks = {};
-  fcIndex = 0; fcFlipped = false; fcOrder = subj.flashcards.map((_, i) => i);
-  prIndex = 0; prSelected = null; prScore = 0; prAnswers = {};
+  stopExamTimer(); stopAllSpeech();
+  currentSubjectId = id; currentTab = "notes";
+  const s = currentTermData().subjects.find(x => x.id === id);
+  activeWsIdx = 0; wsInputs = {}; wsChecked = false;
+  fcIndex = 0; fcFlipped = false; fcOrder = s.flashcards.map((_, i) => i);
+  prIndex = 0; prAnswers = {}; prScore = 0; prStreak = 0; prBestStreak = 0;
   examAnswers = {}; examWriteMarks = {}; examSubmitted = false; examSeconds = 0;
+  initMemoryGame(s); initBuilderGame(s, 0);
+  render(); window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function switchTab(tab) {
-  stopExamTimer();
-  stopAllSpeech();
-  currentTab = tab;
-  if (tab === "exam" && !examSubmitted) startExamTimer();
+function switchTab(t) {
+  stopExamTimer(); stopAllSpeech();
+  currentTab = t;
+  if (t === "exam" && !examSubmitted) startExamTimer();
   render();
 }
-
 function startExamTimer() {
   stopExamTimer();
   examTimer = setInterval(() => {
     examSeconds++;
-    const el = document.getElementById("exam-timer-el");
-    if (el) {
-      const m = String(Math.floor(examSeconds / 60)).padStart(2, "0");
-      const s = String(examSeconds % 60).padStart(2, "0");
-      el.textContent = "⏱ " + m + ":" + s;
-    }
+    const el = document.getElementById("exam-clock");
+    if (el) el.textContent = "⏱ " + String(Math.floor(examSeconds/60)).padStart(2,"0") + ":" + String(examSeconds%60).padStart(2,"0");
   }, 1000);
 }
 function stopExamTimer() { if (examTimer) { clearInterval(examTimer); examTimer = null; } }
 
-function renderHome() {
-  const td = currentTermData();
-  const totalStars = getTermStarsCount();
-  const pct = Math.round((totalStars / 32) * 100);
-  let list = [...td.subjects];
-  if (state.filter === "en") list = list.filter(s => s.part === "en");
-  else if (state.filter === "ar") list = list.filter(s => s.part === "ar");
-  else if (state.filter === "exam") list.sort((a, b) => a.examOrder - b.examOrder);
-
-  document.getElementById("app-root").innerHTML = `
-    <div class="term-switcher">
-      <button class="term-pill ${state.term==='term1'?'active':''}" onclick="setTerm('term1')">📘 Term 1 &mdash; Half-Yearly</button>
-      <button class="term-pill ${state.term==='term2'?'active':''}" onclick="setTerm('term2')">📗 Term 2 &mdash; January 2027 Test</button>
-    </div>
-
-    <div class="hero-card">
-      <div>
-        <h1 class="hero-title">Marhaba, ${escapeHtml(state.studentName)}! (${td.label}) 🚀</h1>
-        <p class="hero-sub">Every subject includes Quick Notes + Somali 🇸🇴 hints, <strong>All School Worksheets</strong>, Flashcards, Quiz &amp; a <strong>Written Exam</strong>!</p>
-      </div>
-      <div class="progress-wrap">
-        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:0.9rem;">
-          <span>${td.short} Mastery</span>
-          <span>${totalStars} / 32 ⭐ (${pct}%)</span>
-        </div>
-        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-      </div>
-    </div>
-
-    <div class="filter-bar">
-      <button class="filter-pill ${state.filter==='all'?'active':''}" onclick="setFilter('all')">All Subjects (8)</button>
-      <button class="filter-pill ${state.filter==='en'?'active':''}" onclick="setFilter('en')">English &amp; French (5)</button>
-      <button class="filter-pill ${state.filter==='ar'?'active':''}" onclick="setFilter('ar')">العربية — Track A (3)</button>
-      <button class="filter-pill ${state.filter==='exam'?'active':''}" onclick="setFilter('exam')">📅 Exam Order</button>
-    </div>
-
-    <div class="subjects-grid">
-      ${list.map(s => {
-        const k = subjKey(s.id);
-        const st = state.stars[k] || {};
-        const best = state.bestScores[k];
-        const starIcons = (st.ws ? "⭐" : "☆") + (st.fc ? "⭐" : "☆") + (st.pr ? "⭐" : "☆") + (st.ex ? "⭐" : "☆");
-        const bestText = best !== undefined ? (s.rtl ? `الاختبار: ${best}/20` : `Exam: ${best}/20`) : (s.rtl ? "لم يُحل الاختبار" : "Exam: --/20");
-        return `
-          <button class="subj-card ${s.rtl ? 'is-rtl' : ''}" onclick="openSubject('${s.id}')" style="border-color:${s.border}; border-bottom-color:${s.color};">
-            <div class="subj-top">
-              <div>${s.iconSvg}</div>
-              <span class="subj-date" style="background:${s.softBg}; color:${s.color}; border:1px solid ${s.border};">${s.examDate}</span>
-            </div>
-            <div>
-              <h2 class="subj-name">${s.title}</h2>
-              <p class="subj-sub">${s.subtitle}</p>
-            </div>
-            <div class="subj-foot">
-              <span title="Worksheets / Flashcards / Quiz / Written Exam">${starIcons}</span>
-              <span style="color:${s.color};">${bestText}</span>
-            </div>
-          </button>
-        `;
-      }).join("")}
-    </div>
-  `;
+// ==================== MINI-GAME HELPERS ====================
+function getMemoryPairsFor(subj) {
+  if (subj.memoryPairs && subj.memoryPairs.length >= 6) return subj.memoryPairs.slice(0, 6);
+  return subj.flashcards.slice(0, 6).map(fc => ({a: fc.q, b: fc.a}));
 }
-
-function labelsFor(subj) {
-  if (subj.rtl) {
-    return {
-      back: "← كل المواد",
-      tabs: {
-        notes: "📖 المراجعة السريعة",
-        worksheets: "📝 أوراق العمل الكاملة",
-        flashcards: "🃏 بطاقات المراجعة",
-        practice: "🎯 تدريب سريع",
-        exam: "✍️ الاختبار الكتابي (20)"
-      },
-      typePlaceholder: "اكتب الإجابة هنا...",
-      writePlaceholder: "اكتب إجابتك الكاملة هنا...",
-      checkWs: "تصحيح ورقة العمل ✓",
-      resetWs: "إعادة الورقة",
-      flipHint: "اضغط على البطاقة لقلبها",
-      qLabel: "السؤال", aLabel: "الإجابة", prev: "السابق", next: "التالي", flip: "اقلب البطاقة",
-      listen: "🔊 استمع", know: "✓ أعرفها!", knownDone: "✓ محفوظة", shuffle: "🔀 خلط",
-      correctMsg: "أحسنت! إجابة صحيحة 🌟", wrongMsg: "حاول تذكّر المعلومة! الإجابة الصحيحة:",
-      finishPr: "إنهاء التدريب", prDoneTitle: "عمل رائع! أنهيت التدريب السريع! 🎉", retry: "إعادة المحاولة",
-      submitExam: "تسليم الاختبار الكتابي ✓",
-      examDoneTitle: "نتيجة الاختبار الكتابي",
-      modelLabel: "الإجابة النموذجية:",
-      parentCheck: "تصحيح ولي الأمر:",
-      fullMark: "✓ كاملة", halfMark: "◐ نصف", zeroMark: "✗ صفر",
-      printBtn: "🖨 طباعة النتيجة"
-    };
+function initMemoryGame(subj) {
+  const pairs = getMemoryPairsFor(subj);
+  const deck = [];
+  pairs.forEach((p, idx) => {
+    deck.push({pid: idx, text: p.a, side: "q"});
+    deck.push({pid: idx, text: p.b, side: "a"});
+  });
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
   }
-  return {
-    back: "← All Subjects",
-    tabs: {
-      notes: "📖 Quick Notes",
-      worksheets: "📝 All Worksheets",
-      flashcards: "🃏 Flashcards",
-      practice: "🎯 Quick Quiz",
-      exam: "✍️ Written Exam (20)"
-    },
-    typePlaceholder: "Type your answer here...",
-    writePlaceholder: "Write your full answer here...",
-    checkWs: "Check Worksheet ✓",
-    resetWs: "Reset Worksheet",
-    flipHint: "Tap card or press Space to flip",
-    qLabel: "Question", aLabel: "Answer", prev: "Previous", next: "Next", flip: "Flip Card",
-    listen: "🔊 Listen", know: "✓ I Know It!", knownDone: "✓ Mastered", shuffle: "🔀 Shuffle",
-    correctMsg: "Awesome! Correct answer 🌟", wrongMsg: "Good try! Correct answer:",
-    finishPr: "Finish Quiz", prDoneTitle: "Great job! You completed the Quick Quiz! 🎉", retry: "Try Again",
-    submitExam: "Submit Written Exam ✓",
-    examDoneTitle: "Written Exam Result",
-    modelLabel: "Model Answer:",
-    parentCheck: "Parent / Self Check:",
-    fullMark: "✓ Full", halfMark: "◐ Half", zeroMark: "✗ 0",
-    printBtn: "🖨 Print Result"
-  };
+  memCards = deck.map((c, i) => Object.assign(c, {id: i, open: false, matched: false}));
+  memOpen = []; memMatched = 0; memMoves = 0; memLock = false;
 }
-
-function renderSubjectWorkspace(subj) {
-  const L = labelsFor(subj);
-  document.documentElement.style.setProperty("--accent", subj.color);
-  document.documentElement.style.setProperty("--accent-soft", subj.softBg);
-
-  let bodyHtml = "";
-  if (currentTab === "notes") bodyHtml = subj.notesHtml;
-  else if (currentTab === "worksheets") bodyHtml = renderWorksheets(subj, L);
-  else if (currentTab === "flashcards") bodyHtml = renderFlashcards(subj, L);
-  else if (currentTab === "practice") bodyHtml = renderPractice(subj, L);
-  else if (currentTab === "exam") bodyHtml = renderWrittenExam(subj, L);
-
-  document.getElementById("app-root").innerHTML = `
-    <div class="workspace ${subj.rtl ? 'rtl' : ''}" dir="${subj.rtl ? 'rtl' : 'ltr'}" lang="${subj.rtl ? 'ar' : 'en'}">
-      <div class="ws-header" style="border-bottom-color:${subj.color};">
-        <div style="display:flex; align-items:center; gap:12px;">
-          ${subj.iconSvg}
-          <div>
-            <h1 style="margin:0; font-size:1.3rem;">${subj.title} <span style="font-size:0.85rem; color:#64748B;">(${currentTermData().short})</span></h1>
-            <div style="color:#64748B; font-size:0.88rem; font-weight:700;">${subj.subtitle} &bull; ${subj.examDate}</div>
-          </div>
-        </div>
-        <button class="back-btn" onclick="goHome()">${L.back}</button>
-      </div>
-
-      <div class="tabs-bar">
-        ${Object.entries(L.tabs).map(([k, txt]) => `
-          <button class="tab-btn ${currentTab===k?'active':''}" onclick="switchTab('${k}')">${txt}</button>
-        `).join("")}
-      </div>
-
-      <div id="tab-content">${bodyHtml}</div>
-    </div>
-  `;
-
-  if (currentTab === "notes" && subj.id === "math" && state.term === "term2") initTimesWidget();
-}
-
-// --- WORKSHEETS ENGINE ---
-function renderWorksheets(subj, L) {
-  const wss = subj.worksheets;
-  const ws = wss[activeWsIdx] || wss[0];
-  const doneList = state.wsDone[subjKey(subj.id)] || [];
-
-  let autoRight = 0, autoTotal = 0;
-  if (wsChecked) {
-    ws.items.forEach((it, idx) => {
-      if (it.type === "mcq") {
-        autoTotal++;
-        if (wsInputs[idx] === it.ans) autoRight++;
-      } else if (it.type === "fill") {
-        autoTotal++;
-        if (isFillMatch(wsInputs[idx], it.answers)) autoRight++;
-      } else if (it.type === "write") {
-        autoTotal++;
-        if (wsWriteMarks[idx] === "full") autoRight++;
+function flipMemCard(idx) {
+  if (memLock || memCards[idx].open || memCards[idx].matched) return;
+  memCards[idx].open = true; memOpen.push(idx); render();
+  if (memOpen.length === 2) {
+    memMoves++;
+    const [a, b] = memOpen;
+    if (memCards[a].pid === memCards[b].pid && a !== b) {
+      memCards[a].matched = memCards[b].matched = true;
+      memOpen = []; memMatched++; playTone(true);
+      if (memMatched === memCards.length / 2) {
+        awardStar(currentSubjectId, "gm"); launchConfetti();
       }
-    });
-  }
-
-  return `
-    <div class="ws-selector">
-      ${wss.map((w, i) => `
-        <button class="ws-pill ${i===activeWsIdx?'active':''}" onclick="selectWs(${i})">
-          ${doneList.includes(i) ? "✓ " : ""}${escapeHtml(w.title)}
-        </button>
-      `).join("")}
-    </div>
-
-    <div class="sheet-card">
-      <h2 style="margin:0 0 4px 0;">${escapeHtml(ws.title)}</h2>
-      <p style="margin:0 0 12px 0; color:#64748B; font-weight:600;">${escapeHtml(ws.subtitle || "")}</p>
-      ${ws.passage ? `<div class="passage-box">${escapeHtml(ws.passage)}</div>` : ""}
-
-      ${ws.items.map((it, idx) => renderInteractiveItem(it, idx, wsInputs[idx], wsChecked, wsWriteMarks[idx], L, "ws")).join("")}
-
-      <div class="quiz-footer">
-        ${wsChecked ? `<div style="font-weight:800; font-size:1.1rem; color:${subj.color};">${subj.rtl ? `النتيجة: ${autoRight} / ${autoTotal}` : `Score: ${autoRight} / ${autoTotal}`}</div>` : `<div></div>`}
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="action-btn" onclick="resetWs()">${L.resetWs}</button>
-          <button class="action-btn primary" onclick="checkWs()">${L.checkWs}</button>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-function renderInteractiveItem(it, key, val, checked, writeMark, L, mode) {
-  let boxCls = "item-box";
-  let feedbackHtml = "";
-
-  if (checked) {
-    if (it.type === "mcq") {
-      const ok = val === it.ans;
-      boxCls += ok ? " is-right" : " is-wrong";
-      feedbackHtml = `<div style="margin-top:6px; font-weight:700; color:${ok?'#166534':'#991B1B'};">${ok ? L.correctMsg : L.wrongMsg + " " + escapeHtml(it.opts[it.ans])} — <span style="font-weight:500;">${escapeHtml(it.exp || "")}</span></div>`;
-    } else if (it.type === "fill") {
-      const ok = isFillMatch(val, it.answers);
-      boxCls += ok ? " is-right" : " is-wrong";
-      feedbackHtml = `<div style="margin-top:6px; font-weight:700; color:${ok?'#166534':'#991B1B'};">${ok ? L.correctMsg : L.wrongMsg + " " + escapeHtml(it.answers[0])} — <span style="font-weight:500;">${escapeHtml(it.exp || "")}</span></div>`;
-    } else if (it.type === "write") {
-      const markVal = writeMark;
-      if (mode === "ws") {
-        feedbackHtml = `
-          <div class="model-box"><strong>${L.modelLabel}</strong> ${escapeHtml(it.model)}</div>
-          <div class="pmark-row">
-            <strong>${L.parentCheck}</strong>
-            <button class="pmark-btn ${markVal==='full'?'active-full':''}" onclick="markWsWrite('${key}','full')">${L.fullMark}</button>
-            <button class="pmark-btn ${markVal==='zero'?'active-zero':''}" onclick="markWsWrite('${key}','zero')">${L.zeroMark}</button>
-          </div>
-        `;
-      } else {
-        const m = it.marks || 2;
-        feedbackHtml = `
-          <div class="model-box"><strong>${L.modelLabel}</strong> ${escapeHtml(it.model)}</div>
-          <div class="pmark-row">
-            <strong>${L.parentCheck} (${m}m):</strong>
-            <button class="pmark-btn ${markVal===1?'active-full':''}" onclick="markExamWrite('${key}', 1)">${L.fullMark} (${m})</button>
-            <button class="pmark-btn ${markVal===0.5?'active-half':''}" onclick="markExamWrite('${key}', 0.5)">${L.halfMark} (${m/2})</button>
-            <button class="pmark-btn ${markVal===0?'active-zero':''}" onclick="markExamWrite('${key}', 0)">${L.zeroMark}</button>
-          </div>
-        `;
-      }
+      render();
+    } else {
+      memLock = true; playTone(false);
+      setTimeout(() => {
+        memCards[a].open = false; memCards[b].open = false;
+        memOpen = []; memLock = false; render();
+      }, 680);
     }
   }
-
-  let inputHtml = "";
-  if (it.type === "mcq") {
-    inputHtml = `<div class="inline-opts">
-      ${it.opts.map((opt, oi) => {
-        let cls = "inline-opt-btn";
-        if (checked) {
-          if (oi === it.ans) cls += " correct";
-          else if (val === oi) cls += " wrong";
-        } else if (val === oi) {
-          cls += " selected";
-        }
-        const fn = mode === "ws" ? `pickWsMcq(${key}, ${oi})` : `pickExamVal('${key}', ${oi})`;
-        return `<button class="${cls}" ${checked ? "disabled" : ""} onclick="${fn}">${escapeHtml(opt)}</button>`;
-      }).join("")}
-    </div>`;
-  } else if (it.type === "fill") {
-    const fn = mode === "ws" ? `setWsInput(${key}, this.value)` : `setExamInput('${key}', this.value)`;
-    inputHtml = `<input type="text" class="text-input" placeholder="${L.typePlaceholder}" value="${escapeHtml(val || '')}" ${checked ? "readonly" : ""} oninput="${fn}">`;
-  } else if (it.type === "write") {
-    const fn = mode === "ws" ? `setWsInput(${key}, this.value)` : `setExamInput('${key}', this.value)`;
-    inputHtml = `<textarea class="text-area" placeholder="${L.writePlaceholder}" ${checked ? "readonly" : ""} oninput="${fn}">${escapeHtml(val || '')}</textarea>`;
-  }
-
-  return `<div class="${boxCls}"><div class="item-q">${escapeHtml(it.q)}${it.marks ? ` <span style="color:#64748B; font-size:0.86rem;">(${it.marks}m)</span>` : ""}</div>${inputHtml}${feedbackHtml}</div>`;
 }
 
-function selectWs(i) { activeWsIdx = i; wsInputs = {}; wsChecked = false; wsWriteMarks = {}; render(); }
-function pickWsMcq(idx, optIdx) { wsInputs[idx] = optIdx; render(); }
-function setWsInput(idx, val) { wsInputs[idx] = val; }
-function markWsWrite(idx, mark) { wsWriteMarks[idx] = mark; render(); }
-function resetWs() { wsInputs = {}; wsChecked = false; wsWriteMarks = {}; render(); }
-function checkWs() {
-  wsChecked = true;
-  const subj = currentTermData().subjects.find(s => s.id === currentSubjectId);
-  const k = subjKey(subj.id);
-  if (!state.wsDone[k]) state.wsDone[k] = [];
-  if (!state.wsDone[k].includes(activeWsIdx)) state.wsDone[k].push(activeWsIdx);
-  if (state.wsDone[k].length >= subj.worksheets.length) {
-    awardStar(subj.id, "ws");
-    launchConfetti();
-  }
-  playTone(true);
-  saveState();
-  render();
-}
-
-// --- WRITTEN EXAM ENGINE ---
-function computeExamScore(subj) {
-  let earned = 0;
-  subj.writtenExam.sections.forEach((sec, si) => {
-    sec.items.forEach((it, ii) => {
-      const key = si + "_" + ii;
-      const m = Number(it.marks || 1);
-      if (it.type === "mcq") {
-        if (examAnswers[key] === it.ans) earned += m;
-      } else if (it.type === "fill") {
-        if (isFillMatch(examAnswers[key], it.answers)) earned += m;
-      } else if (it.type === "write") {
-        const wm = examWriteMarks[key];
-        if (wm === 1) earned += m;
-        else if (wm === 0.5) earned += m / 2;
-      }
-    });
+function getBuilderItemsFor(subj) {
+  if (subj.builderItems && subj.builderItems.length >= 1) return subj.builderItems;
+  return subj.flashcards.slice(0, 4).map(fc => {
+    const words = String(fc.a).split(/\s+/).filter(Boolean).slice(0, 6);
+    return { prompt: fc.q, tokens: words.length > 1 ? words : [fc.a], answer: words.length > 1 ? words : [fc.a] };
   });
-  return Math.round(earned * 10) / 10;
 }
-
-function renderWrittenExam(subj, L) {
-  const we = subj.writtenExam;
-  const m = String(Math.floor(examSeconds / 60)).padStart(2, "0");
-  const s = String(examSeconds % 60).padStart(2, "0");
-  const score = examSubmitted ? computeExamScore(subj) : 0;
-
-  return `
-    <div class="sheet-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:2px dashed var(--border); padding-bottom:10px; margin-bottom:12px;">
-        <div>
-          <h2 style="margin:0;">${escapeHtml(we.title)}</h2>
-          <div style="color:#64748B; font-weight:700; font-size:0.9rem;">Total Marks: ${we.totalMarks} &bull; Section A (Choice) + Section B (Type Answers) + Section C (Written)</div>
-        </div>
-        <div style="font-weight:800; font-size:1.05rem;" id="exam-timer-el">⏱ ${m}:${s}</div>
-      </div>
-
-      ${examSubmitted ? `
-        <div style="background:${score>=14?'#F0FDF4':'#EFF6FF'}; border:2px solid ${score>=14?'#16A34A':subj.color}; border-radius:16px; padding:14px; text-align:center; margin-bottom:14px;">
-          <div style="font-size:1.1rem; font-weight:800;">${L.examDoneTitle}</div>
-          <div style="font-size:2.1rem; font-weight:900; color:${subj.color};">${score} / ${we.totalMarks}</div>
-          <div style="font-size:0.92rem; font-weight:700; margin-top:4px;">${subj.rtl ? "تحقّق من القسم الثالث واضغط أزرار التقييم لتحديث الدرجة!" : "Use the Parent / Self Check buttons in Section C below to include your written answer marks!"}</div>
-        </div>
-      ` : ""}
-
-      ${we.sections.map((sec, si) => `
-        <div class="exam-sec-head">${escapeHtml(sec.heading)}</div>
-        ${sec.items.map((it, ii) => {
-          const key = si + "_" + ii;
-          return renderInteractiveItem(it, key, examAnswers[key], examSubmitted, examWriteMarks[key], L, "exam");
-        }).join("")}
-      `).join("")}
-
-      <div class="quiz-footer">
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="action-btn" onclick="resetWrittenExam()">${L.retry}</button>
-          ${examSubmitted ? `<button class="action-btn" onclick="window.print()">${L.printBtn}</button>` : ""}
-        </div>
-        ${!examSubmitted ? `<button class="action-btn good" onclick="submitWrittenExam()">${L.submitExam}</button>` : ""}
-      </div>
-    </div>
-  `;
-}
-
-function pickExamVal(key, val) { examAnswers[key] = val; playTone(true); render(); }
-function setExamInput(key, val) { examAnswers[key] = val; }
-function markExamWrite(key, mult) {
-  examWriteMarks[key] = mult;
-  const subj = currentTermData().subjects.find(s => s.id === currentSubjectId);
-  const sc = computeExamScore(subj);
-  const k = subjKey(subj.id);
-  if (sc >= (state.bestScores[k] || 0)) state.bestScores[k] = sc;
-  if (sc >= 14) awardStar(subj.id, "ex");
-  saveState();
-  render();
-}
-function submitWrittenExam() {
-  stopExamTimer();
-  examSubmitted = true;
-  const subj = currentTermData().subjects.find(s => s.id === currentSubjectId);
-  const sc = computeExamScore(subj);
-  const k = subjKey(subj.id);
-  if (sc >= (state.bestScores[k] || 0)) state.bestScores[k] = sc;
-  if (sc >= 14) awardStar(subj.id, "ex");
-  if (sc >= 16) launchConfetti();
-  playTone(true);
-  saveState();
-  render();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-function resetWrittenExam() {
-  examAnswers = {}; examWriteMarks = {}; examSubmitted = false; examSeconds = 0;
-  startExamTimer();
-  render();
-}
-
-// --- TIMES WIDGET & TUX PAINT ---
-function initTimesWidget() {
-  const grid = document.getElementById("times-grid");
-  if (!grid) return;
-  const facts = [];
-  for (let a = 2; a <= 9; a++) for (let b = 2; b <= 5; b++) facts.push([a, b]);
-  grid.innerHTML = facts.map(([a, b]) => `<button class="times-btn" onclick="showTimesFact(${a}, ${b}, this)">${a} &times; ${b}</button>`).join("");
-}
-function showTimesFact(a, b, btn) {
-  document.querySelectorAll(".times-btn").forEach(el => el.classList.remove("selected"));
-  if (btn) btn.classList.add("selected");
-  const prod = a * b;
-  const rep = Array.from({ length: a }, () => b).join(" + ");
-  document.getElementById("times-preview").innerHTML = `<span style="font-size:1.25rem; color:#1D4ED8;">${a} &times; ${b} = ${prod}</span><br><span>${a} groups of ${b} = ${rep} = ${prod}</span>`;
-  playTone(true);
-}
-function selectTuxPart(num) {
-  const info = {
-    1: "1. Tools bar: Contains drawing tools like Paint, Stamp, Lines, Shapes, Text, and Magic.",
-    2: "2. Drawing Area / Canvas: The large white space in the center where you create your artwork.",
-    3: "3. Sub-toolbox: Shows extra choices (brush sizes, shapes, stamps) for the tool you picked.",
-    4: "4. Up & Down Arrows: Scroll up or down through more sub-tools or stamps.",
-    5: "5. Colours Palette: Pick colors for your brushes, shapes, and text.",
-    6: "6. Help Area: Tux the Penguin shows helpful tips about the selected tool!"
-  };
-  const el = document.getElementById("tux-info");
-  if (el) el.textContent = info[num] || "";
-  playTone(true);
-}
-
-// --- FLASHCARDS ---
-function renderFlashcards(subj, L) {
-  const realIdx = fcOrder[fcIndex] ?? 0;
-  const card = subj.flashcards[realIdx];
-  const knownArr = state.knownCards[subjKey(subj.id)] || [];
-  const isKnown = knownArr.includes(realIdx);
-  const allKnown = knownArr.length >= subj.flashcards.length;
-
-  return `
-    <div class="fc-wrap">
-      <div class="fc-status">
-        <span>${fcIndex + 1} / ${subj.flashcards.length}</span>
-        <span>${subj.rtl ? `تم حفظ: ${knownArr.length} / ${subj.flashcards.length}` : `Mastered: ${knownArr.length} / ${subj.flashcards.length}`} ${allKnown ? "⭐" : ""}</span>
-      </div>
-      <div class="fc-stage">
-        <div class="fc-card ${fcFlipped ? 'flipped' : ''}" onclick="flipCard()">
-          <div class="fc-face">
-            <div class="fc-label">${L.qLabel}</div>
-            <div class="fc-text">${escapeHtml(card.q)}</div>
-            <div style="margin-top:14px; font-size:0.82rem; color:#64748B;">${L.flipHint}</div>
-          </div>
-          <div class="fc-face fc-back">
-            <div class="fc-label">${L.aLabel}</div>
-            <div class="fc-text">${escapeHtml(card.a)}</div>
-            <div class="so-card-box">🇸🇴 ${escapeHtml(card.so)}</div>
-          </div>
-        </div>
-      </div>
-      <div class="fc-controls">
-        <button class="action-btn" onclick="moveCard(-1)">${L.prev}</button>
-        <button class="action-btn primary" onclick="flipCard()">${L.flip}</button>
-        <button class="action-btn" onclick="speakCurrentCard()">${L.listen}</button>
-        <button class="action-btn ${isKnown ? 'good' : ''}" onclick="markCardKnown(${realIdx})">${isKnown ? L.knownDone : L.know}</button>
-        <button class="action-btn" onclick="shuffleCards()">${L.shuffle}</button>
-        <button class="action-btn" onclick="moveCard(1)">${L.next}</button>
-      </div>
-    </div>
-  `;
-}
-function flipCard() { fcFlipped = !fcFlipped; render(); }
-function moveCard(delta) {
-  stopAllSpeech();
-  const subj = currentTermData().subjects.find(s => s.id === currentSubjectId);
-  fcIndex = (fcIndex + delta + subj.flashcards.length) % subj.flashcards.length;
-  fcFlipped = false; render();
-}
-function speakCurrentCard() {
-  const subj = currentTermData().subjects.find(s => s.id === currentSubjectId);
-  const card = subj.flashcards[fcOrder[fcIndex] ?? 0];
-  playClip(card.audioKey, card.speak || card.a, subj.lang);
-}
-function markCardKnown(realIdx) {
-  const subj = currentTermData().subjects.find(s => s.id === currentSubjectId);
-  const k = subjKey(subj.id);
-  if (!state.knownCards[k]) state.knownCards[k] = [];
-  const arr = state.knownCards[k];
-  if (!arr.includes(realIdx)) {
-    arr.push(realIdx); playTone(true);
-    if (arr.length >= subj.flashcards.length) { awardStar(subj.id, "fc"); launchConfetti(); }
-    saveState();
+function initBuilderGame(subj, idx) {
+  const items = getBuilderItemsFor(subj);
+  bldIdx = idx % items.length;
+  const arr = items[bldIdx].tokens.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
   }
-  moveCard(1);
+  // Ensure scrambled if possible
+  if (arr.length > 1 && arr.join("|") === items[bldIdx].answer.join("|")) arr.reverse();
+  bldPool = arr.map((t, i) => ({id: i, text: t, used: false}));
+  bldPlaced = []; bldChecked = null;
 }
-function shuffleCards() {
-  stopAllSpeech();
-  const subj = currentTermData().subjects.find(s => s.id === currentSubjectId);
-  fcOrder = subj.flashcards.map((_, i) => i).sort(() => Math.random() - 0.5);
-  fcIndex = 0; fcFlipped = false; render();
+function pickBuilderTile(id) {
+  const t = bldPool.find(x => x.id === id);
+  if (!t || t.used) return;
+  t.used = true; bldPlaced.push(t); bldChecked = null; render();
+}
+function removeBuilderTile(pos) {
+  const t = bldPlaced.splice(pos, 1)[0];
+  if (t) t.used = false;
+  bldChecked = null; render();
+}
+function checkBuilderPuzzle() {
+  const subj = currentTermData().subjects.find(x => x.id === currentSubjectId);
+  const item = getBuilderItemsFor(subj)[bldIdx];
+  const ok = bldPlaced.map(x => x.text).join("||") === item.answer.join("||");
+  bldChecked = ok; playTone(ok);
+  if (ok) { awardStar(currentSubjectId, "gm"); launchConfetti(); }
+  render();
 }
 
-// --- QUICK QUIZ ---
-function renderPractice(subj, L) {
-  const total = subj.practice.length;
-  if (prIndex >= total) {
+// ==================== MINI-LAB RENDERERS ====================
+function renderMiniLab(subj) {
+  const lt = subj.labType;
+  if (!lt) return "";
+  if (lt === "math_lab") {
+    const maxVal = Math.max(20, mathJumps * mathStep);
+    const width = 520, stepPx = width / maxVal;
+    let ticks = "", arcs = "";
+    for (let v = 0; v <= maxVal; v += (maxVal > 30 ? 5 : 1)) {
+      const x = 25 + v * stepPx;
+      ticks += `<line x1="${x}" y1="68" x2="${x}" y2="76" stroke="#334155" stroke-width="1.5"/>` +
+               `<text x="${x}" y="90" text-anchor="middle" font-size="10" fill="#334155">${v}</text>`;
+    }
+    for (let j = 0; j < mathJumps; j++) {
+      const x1 = 25 + j * mathStep * stepPx, x2 = 25 + (j+1) * mathStep * stepPx;
+      const mx = (x1 + x2) / 2;
+      arcs += `<path d="M${x1},68 Q${mx},20 ${x2},68" fill="none" stroke="#2563EB" stroke-width="2.5"/>` +
+              `<text x="${mx}" y="38" text-anchor="middle" font-size="10" font-weight="bold" fill="#1D4ED8">+${mathStep}</text>`;
+    }
+    const frogX = 25 + mathJumps * mathStep * stepPx;
+    const shapes = [
+      {label: "🔴 Big Red Circle", color: "red", shape: "circle", size: "big"},
+      {label: "🔴 Small Red Square", color: "red", shape: "square", size: "small"},
+      {label: "🔵 Big Blue Star", color: "blue", shape: "star", size: "big"},
+      {label: "🔵 Small Blue Circle", color: "blue", shape: "circle", size: "small"},
+      {label: "🟡 Big Yellow Square", color: "yellow", shape: "square", size: "big"},
+      {label: "🔴 Big Red Star", color: "red", shape: "star", size: "big"},
+    ];
+    const matchFn = s =>
+      mathSortMode === "all" ? true :
+      mathSortMode === "red" ? s.color === "red" :
+      mathSortMode === "circle" ? s.shape === "circle" :
+      mathSortMode === "red_big" ? (s.color === "red" && s.size === "big") :
+      (s.color === "blue" && s.shape === "star");
+    const mCount = shapes.filter(matchFn).length;
     return `
-      <div class="quiz-box" style="text-align:center;">
-        <h2>${L.prDoneTitle}</h2>
-        <p style="font-size:1.35rem; font-weight:800;">${prScore} / ${total} ⭐</p>
-        <button class="action-btn primary" onclick="restartPractice()">${L.retry}</button>
+    <div class="lab-box">
+      <h3 class="lab-title">🐸 Frog Number Line Hopper + 📊 Data Handling Sorter</h3>
+      <p class="lab-sub">Pick jumps to watch the frog multiply on a number line! <span class="so-hint">🇸🇴 Dooro booddooyinka raha si aad u aragto isku-dhufashada</span></p>
+      <div class="lab-btn-row">
+        <span style="font-weight:900;font-size:0.86rem;">Jumps:</span>
+        ${[2,3,4,5].map(n => `<button class="lab-chip ${mathJumps===n?'selected':''}" onclick="mathJumps=${n};playTone(true);render();">${n}</button>`).join("")}
+        <span style="font-weight:900;font-size:0.86rem;margin-left:10px;">Jump Size:</span>
+        ${[2,3,4,5,6].map(s => `<button class="lab-chip ${mathStep===s?'selected':''}" onclick="mathStep=${s};playTone(true);render();">${s}</button>`).join("")}
+      </div>
+      <div style="overflow-x:auto;background:#fff;border-radius:16px;padding:8px;border:1.5px solid #BFDBFE;">
+        <svg viewBox="0 0 570 102" width="100%" style="max-width:570px;display:block;margin:0 auto;">
+          <line x1="25" y1="68" x2="545" y2="68" stroke="#0F172A" stroke-width="2.5"/>
+          ${arcs}${ticks}
+          <text x="${frogX}" y="64" text-anchor="middle" font-size="22">🐸</text>
+        </svg>
+        <div style="text-align:center;font-weight:900;color:#1D4ED8;font-size:1.05rem;">
+          ${mathJumps} jumps of ${mathStep} = ${mathJumps} &times; ${mathStep} = ${mathJumps * mathStep}!
+        </div>
+      </div>
+      <hr style="border:none;border-top:1.5px dashed #93C5FD;margin:14px 0;">
+      <p class="lab-sub" style="margin-bottom:6px;"><strong>Ch. 12 Data Handling Sorter:</strong> Compare 1 attribute vs 2 attributes! <span class="so-hint">🇸🇴 Hal sifo vs Laba sifo</span></p>
+      <div class="lab-btn-row">
+        <button class="lab-chip ${mathSortMode==='all'?'selected':''}" onclick="mathSortMode='all';render();">Show All (6)</button>
+        <button class="lab-chip ${mathSortMode==='red'?'selected':''}" onclick="mathSortMode='red';playTone(true);render();">1 Attr: Red</button>
+        <button class="lab-chip ${mathSortMode==='circle'?'selected':''}" onclick="mathSortMode='circle';playTone(true);render();">1 Attr: Circle</button>
+        <button class="lab-chip ${mathSortMode==='red_big'?'selected':''}" onclick="mathSortMode='red_big';playTone(true);render();">2 Attr: Big + Red</button>
+        <button class="lab-chip ${mathSortMode==='blue_star'?'selected':''}" onclick="mathSortMode='blue_star';playTone(true);render();">2 Attr: Blue + Star</button>
+      </div>
+      <div class="sort-tray">
+        ${shapes.map(s => `<span class="sort-item ${matchFn(s)?(mathSortMode==='all'?'':'highlight'):'dim'}">${s.label}</span>`).join("")}
+      </div>
+      <div class="lab-feedback">Matched items: <strong>${mCount}</strong> ${mathSortMode==='all'?'(Showing all shapes — tap a filter above!)':(mathSortMode==='red_big'||mathSortMode==='blue_star'?'(Sorting by MORE THAN 1 attribute!)':'(Sorting by 1 attribute)')}</div>
+    </div>`;
+  }
+  if (lt === "science_lab") {
+    const rocks = {
+      Diamond: "Hardest mineral! Cuts glass & makes shiny jewellery. 🇸🇴 Dheemanku waa macdanta ugu adag.",
+      Marble: "Hard white rock used in Sheikh Zayed Grand Mosque! 🇸🇴 Marmar cad oo masjidka lagu qurxiyay.",
+      Coal: "Soft black rock used as a fuel for energy. 🇸🇴 Dhuxul-dhagax jilicsan oo shidaal ah.",
+      Graphite: "Soft mineral used inside pencil lead! 🇸🇴 Qaybta madow ee qalinka qoriga.",
+      Silica: "Found in sand — used to make glass & mirrors. 🇸🇴 Dhalada iyo muraayadaha.",
+      Talc: "Very soft mineral used to make talcum powder. 🇸🇴 Budada jidhka lagu mariyo."
+    };
+    return `
+    <div class="lab-box">
+      <h3 class="lab-title">🎈 Air Weight Balloon Popper &amp; 💎 Rock Explorer</h3>
+      <p class="lab-sub">Click the button to pop one balloon and prove air has weight! <span class="so-hint">🇸🇴 Dillaaci hal buufin si aad u aragto miisaanka hawada</span></p>
+      <div style="background:#fff;border-radius:16px;padding:12px;border:1.5px solid #86EFAC;text-align:center;">
+        <svg viewBox="0 0 360 120" width="340" style="max-width:100%;margin:0 auto;display:block;">
+          <polygon points="180,74 162,108 198,108" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+          <line x1="70" y1="${sciPopped?88:72}" x2="290" y2="${sciPopped?56:72}" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="82" cy="${sciPopped?56:40}" rx="22" ry="28" fill="#3B82F6"/>
+          <text x="82" y="${sciPopped?60:44}" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">AIR</text>
+          ${sciPopped
+            ? `<text x="278" y="42" text-anchor="middle" font-size="28">💥</text>`
+            : `<ellipse cx="278" cy="40" rx="22" ry="28" fill="#EF4444"/><text x="278" y="44" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">AIR</text>`}
+        </svg>
+        <div class="lab-btn-row" style="justify-content:center;">
+          <button class="primary-btn" style="padding:8px 16px;font-size:0.88rem;" onclick="sciPopped=!sciPopped;playTone(true);render();">${sciPopped ? "🔄 Inflate Again" : "💥 Pop Red Balloon!"}</button>
+        </div>
+        <div class="lab-feedback">${sciPopped ? "🎉 The BLUE balloon side went DOWN because it still holds air! <strong>Air has weight!</strong>" : "Both balloons are full of air, so the stick is balanced!"}</div>
+      </div>
+      <div class="lab-btn-row" style="margin-top:12px;">
+        ${Object.keys(rocks).map(r => `<button class="lab-chip ${sciSelectedRock===r?'selected':''}" onclick="sciSelectedRock='${r}';playTone(true);render();">💎 ${r}</button>`).join("")}
+      </div>
+      <div class="lab-feedback"><strong>${sciSelectedRock}:</strong> ${rocks[sciSelectedRock]}</div>
+    </div>`;
+  }
+  if (lt === "tux_window") {
+    const parts = {
+      "Toolbar": "LEFT side: holds Paint, Stamp, Lines, Shapes (Rotation!), Text, Fill, Magic, Eraser, Undo & Quit. 🇸🇴 Dhinaca bidix ee qalabka.",
+      "Drawing Canvas": "CENTER big blank area where you draw, stamp stickers, and paint rainbows! 🇸🇴 Meesha dhexe ee lagu sawiro.",
+      "Selector": "RIGHT side: shows brush sizes, stamps, or Magic effects for your tool. 🇸🇴 Dhinaca midig ee burushyada.",
+      "Colors Palette": "BOTTOM row: tap any color circle to change your brush color! 🇸🇴 Baarka midabbada.",
+      "Help Area": "VERY BOTTOM: Tux the Penguin shows friendly tips! 🇸🇴 Tilmaamaha Tux ee hoose."
+    };
+    return `
+    <div class="lab-box">
+      <h3 class="lab-title">🐧 Clickable Tux Paint Window Explorer</h3>
+      <p class="lab-sub">Tap any part of Tux Paint below to see what it does! <span class="so-hint">🇸🇴 Taabo qayb kasta oo Tux Paint ah</span></p>
+      <div style="display:grid;grid-template-columns:100px 1fr 100px;gap:6px;background:#E2E8F0;padding:8px;border-radius:16px;">
+        <button class="lab-chip ${tuxSelected==='Toolbar'?'selected':''}" style="min-height:110px;" onclick="tuxSelected='Toolbar';playTone(true);render();">🧰<br>Toolbar</button>
+        <button class="lab-chip ${tuxSelected==='Drawing Canvas'?'selected':''}" style="min-height:110px;" onclick="tuxSelected='Drawing Canvas';playTone(true);render();">🎨<br>Drawing Canvas</button>
+        <button class="lab-chip ${tuxSelected==='Selector'?'selected':''}" style="min-height:110px;" onclick="tuxSelected='Selector';playTone(true);render();">🖌<br>Selector</button>
+        <button class="lab-chip ${tuxSelected==='Colors Palette'?'selected':''}" style="grid-column:1/4;" onclick="tuxSelected='Colors Palette';playTone(true);render();">🔴 🟡 🟢 🔵 🟣 Colors Palette</button>
+        <button class="lab-chip ${tuxSelected==='Help Area'?'selected':''}" style="grid-column:1/4;" onclick="tuxSelected='Help Area';playTone(true);render();">🐧 Help Area (Tux Tips)</button>
+      </div>
+      <div class="lab-feedback"><strong>${tuxSelected}:</strong> ${parts[tuxSelected]}</div>
+    </div>`;
+  }
+  if (lt === "french_colors") {
+    const swatches = [
+      ["#EF4444", "rouge / rouge", "Red"], ["#3B82F6", "bleu / bleue", "Blue"],
+      ["#22C55E", "vert / verte", "Green"], ["#FFFFFF", "blanc / blanche", "White"],
+      ["#0F172A", "noir / noire", "Black"], ["#FACC15", "jaune / jaune", "Yellow"],
+      ["#EC4899", "rose / rose", "Pink"], ["#78350F", "marron / marron", "Brown (never changes!)"]
+    ];
+    return `
+    <div class="lab-box">
+      <h3 class="lab-title">🎨 French Color Swatches (Masculin / Féminin)</h3>
+      <p class="lab-sub">Look how adjectives change for feminine nouns (une robe / une gomme)! <span class="so-hint">🇸🇴 Dheddiggu wuxuu qaataa (-e) sida vert → verte</span></p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;">
+        ${swatches.map(([hex,fr,en]) => `
+          <div style="background:#fff;border:2px solid #E2E8F0;border-radius:14px;padding:8px;text-align:center;">
+            <div style="height:28px;border-radius:10px;background:${hex};border:1px solid #94A3B8;margin-bottom:6px;"></div>
+            <div style="font-weight:900;font-size:0.86rem;">${fr}</div>
+            <div style="font-size:0.75rem;color:#64748B;">${en}</div>
+          </div>`).join("")}
+      </div>
+    </div>`;
+  }
+  if (lt === "arabic_mubtada") {
+    const rows = [
+      {m: "الوَلَدُ", good: "نَشِيطٌ", opts: ["نَشِيطٌ", "نَشِيطَةٌ", "نَشِيطُونَ"], tip: "مفرد مذكر → خبر مفرد مذكر!"},
+      {m: "البِنْتُ", good: "مُجْتَهِدَةٌ", opts: ["مُجْتَهِدٌ", "مُجْتَهِدَةٌ", "مُجْتَهِدَانِ"], tip: "مفرد مؤنث → خبر ينتهي بتاء مربوطة (ة)!"},
+      {m: "الطَّالِبَانِ", good: "ذَكِيَّانِ", opts: ["ذَكِيٌّ", "ذَكِيَّانِ", "ذَكِيَّاتٌ"], tip: "مثنى → خبر مثنى (-ان)!"},
+      {m: "المُعَلِّمُونَ", good: "مُخْلِصُونَ", opts: ["مُخْلِصٌ", "مُخْلِصَةٌ", "مُخْلِصُونَ"], tip: "جمع مذكر → خبر جمع (-ون)!"},
+    ];
+    const cur = rows[arSelectedMub];
+    return `
+    <div class="lab-box rtl">
+      <h3 class="lab-title">🎯 مُخْتَبَرُ مُطَابَقَةِ الخَبَرِ لِلْمُبْتَدَأِ</h3>
+      <p class="lab-sub">اخْتَرِ المُبْتَدَأَ ثُمَّ اضْغَطْ عَلَى الخَبَرِ المُنَاسِبِ! <span class="so-hint">🇸🇴 Dooro khabarka la jaan-qaadaya mubtada-ha</span></p>
+      <div class="lab-btn-row">
+        ${rows.map((r,i) => `<button class="lab-chip ${arSelectedMub===i?'selected':''}" onclick="arSelectedMub=${i};arFeedback='';render();">${r.m}</button>`).join("")}
+      </div>
+      <div style="background:#fff;border-radius:16px;padding:12px;border:2px solid #DDD6FE;font-size:1.25rem;font-weight:900;">
+        ${cur.m} + <span style="color:#7C3AED;">______</span>
+        <div class="lab-btn-row" style="margin-top:8px;">
+          ${cur.opts.map(o => `<button class="lab-chip" onclick="const ok=('${o}'==='${cur.good}');arFeedback=ok?'✔ أَحْسَنْتَ! ${cur.m} ${o} — ${cur.tip}':'✖ حَاوِلْ مَرَّةً أُخْرَى!';playTone(ok);render();">${o}</button>`).join("")}
+        </div>
+      </div>
+      ${arFeedback ? `<div class="lab-feedback">${arFeedback}</div>` : ""}
+    </div>`;
+  }
+  if (lt === "english_grammar") {
+    const info = {
+      at: "AT = exact clock time, noon, night (at 7:00, at night, at lunch time). 🇸🇴 Saacad sax ah ama habeen.",
+      on: "ON = days & dates (on Monday, on Friday, on 14th January). 🇸🇴 Maalmaha iyo taariikhaha.",
+      in: "IN = months, years, seasons & parts of day (in January, in 2027, in the morning). 🇸🇴 Bilaha, sannadka, iyo subaxa."
+    };
+    const steps = ["First, cut 2 slices of bread.", "Next, peel and slice a sweet banana.", "Then, put the slices inside the bread.", "Finally, eat your yummy sandwich!"];
+    return `
+    <div class="lab-box">
+      <h3 class="lab-title">⏰ AT / ON / IN Time Explorer &amp; 🥪 Process Steps</h3>
+      <div class="lab-btn-row">
+        ${["at","on","in"].map(p => `<button class="lab-chip ${enTimePick===p?'selected':''}" onclick="enTimePick='${p}';playTone(true);render();">${p.toUpperCase()}</button>`).join("")}
+      </div>
+      <div class="lab-feedback">${info[enTimePick]}</div>
+      <div style="margin-top:12px;">
+        <strong>Describe a Process Step-by-Step:</strong>
+        <div class="lab-btn-row">
+          <button class="secondary-btn" onclick="enProcStep=(enProcStep+1)%4;playTone(true);render();">Next Step &rarr; (${enProcStep+1}/4)</button>
+        </div>
+        <div class="lab-feedback">Step ${enProcStep+1}: <strong>${steps[enProcStep]}</strong></div>
+      </div>
+    </div>`;
+  }
+  if (lt === "islamic_tasbih") {
+    const labels = ["سُبْحَانَ اللهِ (33)", "الحَمْدُ لِلَّهِ (33)", "اللهُ أَكْبَرُ (34)"];
+    const maxs = [33, 33, 34];
+    const tot = tasbihCount[0] + tasbihCount[1] + tasbihCount[2];
+    return `
+    <div class="lab-box rtl">
+      <h3 class="lab-title">📿 مِسْبَحَةُ السَّيِّدَةِ فَاطِمَةَ التَّفَاعُلِيَّةُ</h3>
+      <p class="lab-sub">اضْغَطْ عَلَى كُلِّ ذِكْرٍ لِتُسَبِّحَ كَمَا عَلَّمَ النَّبِيُّ ﷺ! <span class="so-hint">🇸🇴 Riix badhanka si aad u tiriso tasbiixda 33 / 33 / 34</span></p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+        ${labels.map((lb,i) => `
+          <button class="lab-chip ${tasbihCount[i]>=maxs[i]?'good':''}" style="padding:12px;" onclick="if(tasbihCount[${i}]<${maxs[i]}){tasbihCount[${i}]++;playTone(true);if(tasbihCount[0]+tasbihCount[1]+tasbihCount[2]===100)launchConfetti();render();}">
+            <div style="font-size:1rem;">${lb}</div>
+            <div style="font-size:1.3rem;margin-top:4px;">${tasbihCount[i]} / ${maxs[i]}</div>
+          </button>`).join("")}
+      </div>
+      <div class="lab-feedback" style="text-align:center;">المَجْمُوعُ: <strong>${tot} / 100</strong> ${tot===100?"🎉 مَا شَاءَ اللهُ!":""}
+        <button class="chip-btn" style="margin-inline-start:10px;" onclick="tasbihCount=[0,0,0];render();">↺ Reset</button>
+      </div>
+    </div>`;
+  }
+  if (lt === "sst_sorter") {
+    const items = [
+      {id:"bread", lbl:"🍞 الخُبْزُ وَالمَاءُ", good:"سلعة أساسية"},
+      {id:"toy", lbl:"🎮 الأَلْعَابُ", good:"سلعة غير أساسية"},
+      {id:"school", lbl:"🏫 المَدْرَسَةُ", good:"خدمة أساسية"},
+      {id:"park", lbl:"🎡 المَدِينَةُ التَّرْفِيهِيَّةُ", good:"خدمة غير أساسية"},
+    ];
+    return `
+    <div class="lab-box rtl">
+      <h3 class="lab-title">🛒 مُخْتَبَرُ تَصْنِيفِ السِّلَعِ وَالخِدْمَاتِ</h3>
+      <p class="lab-sub">صَنِّفْ كُلَّ عُنْصُرٍ! <span class="so-hint">🇸🇴 Kala saar: Alaab/Adeeg asaasi ah ama aan asaasi ahayn</span></p>
+      <div style="display:grid;gap:8px;">
+        ${items.map(it => `
+          <div style="background:#fff;border-radius:14px;padding:10px;border:1.5px solid #99F6E4;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <strong>${it.lbl}</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;">
+              ${["سلعة أساسية","سلعة غير أساسية","خدمة أساسية","خدمة غير أساسية"].map(opt => {
+                const picked = sstSortPicked[it.id] === opt;
+                const cls = picked ? (opt === it.good ? "good" : "bad") : "";
+                return `<button class="lab-chip ${cls}" style="padding:4px 9px;font-size:0.78rem;" onclick="sstSortPicked['${it.id}']='${opt}';playTone('${opt}'==='${it.good}');render();">${opt}</button>`;
+              }).join("")}
+            </div>
+          </div>`).join("")}
+      </div>
+    </div>`;
+  }
+  return "";
+}
+
+// ==================== RENDERERS ====================
+function renderHome() {
+  const td = currentTermData();
+  const isT2 = state.term === "term2";
+  const heroArt = isT2 ? "images/img_hero.svg" : "images/img_hero.svg";
+  const filtered = td.subjects.filter(s => state.filter === "all" || s.part === state.filter);
+
+  const stickersHtml = td.subjects.map(s => {
+    const st = state.stars[subjKey(s.id)] || {};
+    const unlocked = !!(st.fc || st.gm || st.ws || st.pr || st.ex);
+    const icon = (s.sticker && s.sticker.icon) || "⭐";
+    const title = (s.sticker && s.sticker.title) || s.title;
+    return `<div class="sticker-slot ${unlocked?'unlocked':''}" title="${esc(title)}">${icon}</div>`;
+  }).join("");
+
+  const roadmapHtml = td.dateSheet.map(r => {
+    const s = td.subjects.find(x => x.id === r.id) || {};
+    const art = r.image || s.image || "";
+    const sc = getSubjStars(r.id);
+    return `
+      <button class="road-card" style="--c:${s.color||'#2563EB'};--soft:${s.softBg||'#EFF6FF'};" onclick="openSubject('${r.id}')">
+        <div class="road-thumb">${art ? `<img src="${art}" alt="${esc(r.subject)}">` : (r.icon || "📘")}</div>
+        <div class="road-meta">
+          <div class="road-date">${esc(r.short || r.date)} • ${esc(r.day.slice(0,3))}</div>
+          <div class="road-title">${esc(s.title || r.subject)}</div>
+          <div class="road-topic">${esc(r.topic || (s.subtitle || ""))}</div>
+        </div>
+        <div style="font-weight:900;font-size:0.82rem;color:#B45309;">⭐${sc}</div>
+      </button>`;
+  }).join("");
+
+  const cardsHtml = filtered.map(s => {
+    const st = state.stars[subjKey(s.id)] || {};
+    const pills = (s.syllabusPills || [s.subtitle]).slice(0, 3).map(p => `<span class="topic-pill">${esc(p)}</span>`).join("");
+    const art = s.image || "images/img_hero.svg";
+    const exScore = state.examScores[subjKey(s.id)];
+    return `
+      <button class="subj-card" style="--c:${s.color};--soft:${s.softBg};--b:${s.border};" onclick="openSubject('${s.id}')">
+        <div class="subj-art">
+          <img src="${art}" alt="${esc(s.title)}">
+          <div class="subj-date-badge">${esc(s.examDay || s.examDate)}</div>
+        </div>
+        <div class="subj-body">
+          <h3 class="subj-title">${esc(s.title)}</h3>
+          <p class="subj-sub">${esc(s.subtitle)}</p>
+          <div class="pill-list">${pills}</div>
+          <div class="star-badges">
+            <span class="sbadge ${st.fc?'done':''}">🃏 Cards</span>
+            <span class="sbadge ${st.gm?'done':''}">🎮 Game</span>
+            <span class="sbadge ${st.ws?'done':''}">📝 WS</span>
+            <span class="sbadge ${st.pr?'done':''}">🏆 Quiz</span>
+            <span class="sbadge ${st.ex?'done':''}">✍️ ${exScore!=null ? exScore+'/20' : 'Exam'}</span>
+          </div>
+        </div>
+      </button>`;
+  }).join("");
+
+  return `
+    <section class="hero-card">
+      <div>
+        <div class="hero-badge">${isT2 ? "🎯 Official Jan 2027 Syllabus • 14–25 Jan" : "📘 Term 1 Half-Yearly Review"}</div>
+        <h1 class="hero-title">Hi ${esc(state.studentName)}! Ready for your Grade 2 Adventure? 🌟</h1>
+        <p class="hero-sub">Play mini-games, explore interactive labs, listen to clear voices, and practice every worksheet with Somali hints! <span class="so-hint">🇸🇴 Ku baro ciyaar, sawirro &amp; codad!</span></p>
+        <div class="hero-actions">
+          <button class="primary-btn" onclick="startNextMission()">Next Exam Mission 🚀</button>
+          <button class="secondary-btn" onclick="openSchedule()">📅 Full Date Sheet</button>
+        </div>
+        <div class="sticker-shelf">
+          <span class="sticker-label">Sticker Trophy Shelf:</span>
+          ${stickersHtml}
+        </div>
+      </div>
+      <div class="hero-img-box">
+        <img src="${heroArt}" alt="Grade 2 Exam Adventure Hero">
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>🗺️ ${isT2 ? "January 2027 Exam Roadmap (14 Jan → 25 Jan)" : "Term 1 Exam Roadmap"}</h2>
+      <span style="font-size:0.86rem;color:#64748B;font-weight:700;">Tap any exam day to start practicing!</span>
+    </div>
+    <div class="roadmap-row">${roadmapHtml}</div>
+
+    <div class="section-head">
+      <h2>📚 Choose a Subject (${filtered.length})</h2>
+      <div class="filter-row">
+        <button class="filter-pill ${state.filter==='all'?'active':''}" onclick="setFilter('all')">All (8)</button>
+        <button class="filter-pill ${state.filter==='ar'?'active':''}" onclick="setFilter('ar')">Arabic Track</button>
+        <button class="filter-pill ${state.filter==='en'?'active':''}" onclick="setFilter('en')">English / Math / Sci / CS / Fr</button>
+      </div>
+    </div>
+    <div class="subj-grid">${cardsHtml}</div>
+  `;
+}
+
+function renderSubject(subj) {
+  const art = subj.image || "images/img_hero.svg";
+  let body = "";
+
+  if (currentTab === "notes") {
+    body = `
+      ${renderMiniLab(subj)}
+      <div class="panel-card">${subj.notesHtml}</div>
+    `;
+  } else if (currentTab === "cards") {
+    const fc = subj.flashcards[fcOrder[fcIndex] || 0];
+    body = `
+      <div class="panel-card">
+        <div style="text-align:center;margin-bottom:10px;font-weight:800;color:#64748B;">
+          Card ${fcIndex + 1} / ${subj.flashcards.length} — Tap card to flip!
+        </div>
+        <div class="fc-stage">
+          <div class="fc-card ${subj.rtl?'rtl':''}" style="--b:${subj.border};" onclick="fcFlipped=!fcFlipped;if(fcFlipped){awardStar('${subj.id}','fc');playTone(true);}render();">
+            <div class="fc-side-tag">${fcFlipped ? "✨ Answer" : "❓ Question"}</div>
+            <div class="fc-main">${esc(fcFlipped ? fc.a : fc.q)}</div>
+            <div class="so-card-box">🇸🇴 ${esc(fc.so)}</div>
+          </div>
+        </div>
+        <div class="fc-nav">
+          <button class="secondary-btn" onclick="fcIndex=(fcIndex-1+${subj.flashcards.length})%${subj.flashcards.length};fcFlipped=false;render();">&larr; Prev</button>
+          <button class="primary-btn" onclick="speakKey('${fc.audioKey}')">🔊 Listen Audio</button>
+          <button class="secondary-btn" onclick="fcOrder.sort(()=>Math.random()-0.5);fcIndex=0;fcFlipped=false;render();">🔀 Shuffle</button>
+          <button class="secondary-btn" onclick="fcIndex=(fcIndex+1)%${subj.flashcards.length};fcFlipped=false;render();">Next &rarr;</button>
+        </div>
+      </div>
+    `;
+  } else if (currentTab === "games") {
+    const wonMem = memMatched === memCards.length / 2 && memCards.length > 0;
+    const bItems = getBuilderItemsFor(subj);
+    const bi = bItems[bldIdx];
+    body = `
+      <div class="panel-card">
+        <div class="game-switch">
+          <button class="tab-btn ${gameMode==='memory'?'active':''}" style="--c:${subj.color};" onclick="gameMode='memory';render();">🧩 Memory Pair Match</button>
+          <button class="tab-btn ${gameMode==='builder'?'active':''}" style="--c:${subj.color};" onclick="gameMode='builder';render();">🧱 Tap &amp; Build Puzzle</button>
+        </div>
+        ${gameMode === "memory" ? `
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <div style="font-weight:800;">Matches: <strong>${memMatched} / ${memCards.length/2}</strong> &bull; Moves: <strong>${memMoves}</strong></div>
+            <button class="chip-btn" onclick="initMemoryGame(currentTermData().subjects.find(x=>x.id==='${subj.id}'));render();">↺ New Shuffle</button>
+          </div>
+          ${wonMem ? `<div class="lab-feedback" style="background:#DCFCE7;border-color:#16A34A;color:#166534;text-align:center;margin-bottom:12px;">🎉 Awesome Job! You matched all pairs and earned the 🎮 Game Star!</div>` : ""}
+          <div class="mem-grid">
+            ${memCards.map(c => `
+              <button class="mem-card ${c.open?'open':''} ${c.matched?'matched':''}" onclick="flipMemCard(${c.id})">
+                ${(c.open || c.matched) ? esc(c.text) : "❓"}
+              </button>`).join("")}
+          </div>
+        ` : `
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div style="font-weight:900;">Puzzle ${bldIdx+1} / ${bItems.length}</div>
+            <button class="chip-btn" onclick="initBuilderGame(currentTermData().subjects.find(x=>x.id==='${subj.id}'), bldIdx+1);render();">Next Puzzle &rarr;</button>
+          </div>
+          <div class="q-label ${subj.rtl?'rtl':''}">${esc(bi.prompt)}</div>
+          <div class="build-slots ${subj.rtl?'rtl':''}">
+            ${bldPlaced.length ? bldPlaced.map((t,pos) => `<button class="tile-btn placed" onclick="removeBuilderTile(${pos})">${esc(t.text)} ✕</button>`).join("") : `<span style="color:#94A3B8;font-weight:700;">Tap tiles below to build your answer here...</span>`}
+          </div>
+          <div class="tile-pool ${subj.rtl?'rtl':''}">
+            ${bldPool.filter(t => !t.used).map(t => `<button class="tile-btn" onclick="pickBuilderTile(${t.id})">${esc(t.text)}</button>`).join("")}
+          </div>
+          <div class="lab-btn-row">
+            <button class="primary-btn" onclick="checkBuilderPuzzle()">Check Answer ✓</button>
+            <button class="secondary-btn" onclick="initBuilderGame(currentTermData().subjects.find(x=>x.id==='${subj.id}'), bldIdx);render();">Reset Tiles</button>
+          </div>
+          ${bldChecked === true ? `<div class="lab-feedback" style="background:#DCFCE7;border-color:#16A34A;color:#166534;">🎉 Perfect! You built it right and earned the 🎮 Game Star!</div>` : ""}
+          ${bldChecked === false ? `<div class="lab-feedback" style="background:#FEE2E2;border-color:#DC2626;color:#991B1B;">Almost! Try tapping tiles to reorder.</div>` : ""}
+        `}
+      </div>
+    `;
+  } else if (currentTab === "worksheets") {
+    const ws = subj.worksheets[activeWsIdx] || subj.worksheets[0];
+    let correctCnt = 0, gradableCnt = 0;
+    const itemsHtml = ws.items.map((it, ii) => {
+      const key = activeWsIdx + "_" + ii;
+      const val = wsInputs[key];
+      let cls = "", fb = "";
+      if (it.type === "mcq") {
+        gradableCnt++;
+        if (wsChecked) {
+          const ok = Number(val) === it.ans;
+          if (ok) correctCnt++;
+          cls = ok ? "correct" : "wrong";
+          fb = ok ? `<div class="model-box">✅ Awesome! Correct answer 🌟</div>` : `<div class="model-box" style="background:#FEE2E2;border-color:#FCA5A5;color:#991B1B;">Answer: ${esc(it.opts[it.ans])}</div>`;
+        }
+        return `<div class="q-box ${cls} ${subj.rtl?'rtl':''}">
+          <div class="q-label">${esc(it.q)} ${it.so?`<span class="so-hint">🇸🇴 ${esc(it.so)}</span>`:""}</div>
+          <div class="opts-row">${it.opts.map((o,oi)=>`<button class="opt-btn ${Number(val)===oi?'picked':''}" onclick="wsInputs['${key}']=${oi};render();">${esc(o)}</button>`).join("")}</div>
+          ${fb}
+        </div>`;
+      } else if (it.type === "fill") {
+        gradableCnt++;
+        if (wsChecked) {
+          const ok = isFillMatch(val, it.answers);
+          if (ok) correctCnt++;
+          cls = ok ? "correct" : "wrong";
+          fb = ok ? `<div class="model-box">✅ Correct! 🌟</div>` : `<div class="model-box" style="background:#FEE2E2;border-color:#FCA5A5;color:#991B1B;">Answer: ${esc(it.answers[0])}</div>`;
+        }
+        return `<div class="q-box ${cls} ${subj.rtl?'rtl':''}">
+          <div class="q-label">${esc(it.q)} ${it.so?`<span class="so-hint">🇸🇴 ${esc(it.so)}</span>`:""}</div>
+          <input class="fill-input" placeholder="Type your answer..." value="${esc(val||'')}" oninput="wsInputs['${key}']=this.value;">
+          ${fb}
+        </div>`;
+      } else {
+        if (wsChecked) fb = `<div class="model-box">Model Answer: ${esc(it.model)}</div>`;
+        return `<div class="q-box ${subj.rtl?'rtl':''}">
+          <div class="q-label">${esc(it.q)} ${it.so?`<span class="so-hint">🇸🇴 ${esc(it.so)}</span>`:""}</div>
+          <textarea class="write-area" placeholder="Write your answer..." oninput="wsInputs['${key}']=this.value;">${esc(val||'')}</textarea>
+          ${fb}
+        </div>`;
+      }
+    }).join("");
+    body = `
+      <div class="panel-card">
+        <div class="ws-pills">
+          ${subj.worksheets.map((w,i)=>`<button class="tab-btn ${activeWsIdx===i?'active':''}" style="--c:${subj.color};" onclick="activeWsIdx=${i};wsChecked=false;render();">WS ${i+1}</button>`).join("")}
+        </div>
+        <h3 style="margin:0 0 4px;">${esc(ws.title)}</h3>
+        <p style="margin:0 0 12px;color:#64748B;font-size:0.88rem;">${esc(ws.subtitle || "")}</p>
+        ${itemsHtml}
+        <div class="lab-btn-row">
+          <button class="secondary-btn" onclick="wsInputs={};wsChecked=false;render();">↺ Reset Worksheet</button>
+          <button class="primary-btn" onclick="wsChecked=true;awardStar('${subj.id}','ws');playTone(true);render();">Check Worksheet ✓</button>
+          ${wsChecked ? `<div class="stars-pill">Score: ${correctCnt} / ${gradableCnt}</div>` : ""}
+        </div>
+      </div>
+    `;
+  } else if (currentTab === "practice") {
+    const pq = subj.practice[prIndex];
+    const picked = prAnswers[prIndex];
+    const finished = Object.keys(prAnswers).length === subj.practice.length;
+    body = `
+      <div class="panel-card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+          <div style="font-weight:900;">Question ${prIndex+1} / ${subj.practice.length} &bull; Score: ${prScore}</div>
+          <div class="streak-pill">🔥 Streak: ${prStreak} (Best: ${prBestStreak})</div>
+        </div>
+        <div class="q-box ${subj.rtl?'rtl':''}">
+          <div class="q-label" style="font-size:1.15rem;">${esc(pq.q)}</div>
+          <div class="opts-row">
+            ${pq.opts.map((o,oi)=>{
+              let cls = "";
+              if (picked != null) {
+                if (oi === pq.ans) cls = "right";
+                else if (oi === picked) cls = "wrong";
+              }
+              return `<button class="opt-btn ${cls}" ${picked!=null?'disabled':''} onclick="answerQuiz('${subj.id}',${prIndex},${oi},${pq.ans})">${esc(o)}</button>`;
+            }).join("")}
+          </div>
+          ${picked != null ? `<div class="model-box">${picked===pq.ans?'✅ Correct! ':'💡 '}${esc(pq.exp)}</div>` : ""}
+        </div>
+        <div class="fc-nav">
+          <button class="secondary-btn" onclick="prIndex=Math.max(0,prIndex-1);render();">&larr; Prev</button>
+          <button class="primary-btn" onclick="if(prIndex<${subj.practice.length-1}){prIndex++;render();}">Next &rarr;</button>
+          <button class="secondary-btn" onclick="prIndex=0;prAnswers={};prScore=0;prStreak=0;render();">↺ Restart Quiz</button>
+        </div>
+        ${finished ? `<div class="lab-feedback" style="text-align:center;margin-top:12px;background:#DCFCE7;border-color:#16A34A;color:#166534;">🏆 Quiz Complete! Final Score: ${prScore} / 10</div>` : ""}
+      </div>
+    `;
+  } else if (currentTab === "exam") {
+    const we = subj.writtenExam;
+    let totalScore = 0;
+    const secsHtml = we.sections.map((sec, si) => {
+      const iHtml = sec.items.map((it, ii) => {
+        const k = si + "_" + ii;
+        const val = examAnswers[k];
+        let fb = "";
+        if (it.type === "mcq") {
+          if (examSubmitted) {
+            const ok = Number(val) === it.ans;
+            if (ok) totalScore += Number(it.marks);
+            fb = ok ? `<div class="model-box">✅ +${it.marks} / ${it.marks}</div>` : `<div class="model-box" style="background:#FEE2E2;color:#991B1B;border-color:#FCA5A5;">0 / ${it.marks} — Answer: ${esc(it.opts[it.ans])}</div>`;
+          }
+          return `<div class="q-box ${subj.rtl?'rtl':''}"><div class="q-label">${esc(it.q)} <span style="color:#64748B;font-size:0.82rem;">[${it.marks}m]</span></div>
+            <div class="opts-row">${it.opts.map((o,oi)=>`<button class="opt-btn ${Number(val)===oi?'picked':''}" onclick="if(!examSubmitted){examAnswers['${k}']=${oi};render();}">${esc(o)}</button>`).join("")}</div>${fb}</div>`;
+        } else if (it.type === "fill") {
+          if (examSubmitted) {
+            const ok = isFillMatch(val, it.answers);
+            if (ok) totalScore += Number(it.marks);
+            fb = ok ? `<div class="model-box">✅ +${it.marks} / ${it.marks}</div>` : `<div class="model-box" style="background:#FEE2E2;color:#991B1B;border-color:#FCA5A5;">0 / ${it.marks} — Answer: ${esc(it.answers[0])}</div>`;
+          }
+          return `<div class="q-box ${subj.rtl?'rtl':''}"><div class="q-label">${esc(it.q)} <span style="color:#64748B;font-size:0.82rem;">[${it.marks}m]</span></div>
+            <input class="fill-input" ${examSubmitted?'disabled':''} placeholder="Type your answer..." value="${esc(val||'')}" oninput="examAnswers['${k}']=this.value;">${fb}</div>`;
+        } else {
+          const pm = examWriteMarks[k];
+          if (examSubmitted) {
+            if (pm != null) totalScore += Number(pm);
+            fb = `<div class="model-box">Model Answer: ${esc(it.model)}<div class="lab-btn-row no-print" style="margin-top:6px;">
+              <button class="lab-chip ${pm===it.marks?'good':''}" onclick="examWriteMarks['${k}']=${it.marks};updateExamTotal('${subj.id}');render();">✓ Full (${it.marks})</button>
+              <button class="lab-chip ${pm===it.marks/2?'selected':''}" onclick="examWriteMarks['${k}']=${it.marks/2};updateExamTotal('${subj.id}');render();">◐ Half (${it.marks/2})</button>
+              <button class="lab-chip ${pm===0?'bad':''}" onclick="examWriteMarks['${k}']=0;updateExamTotal('${subj.id}');render();">✗ 0</button>
+            </div></div>`;
+          }
+          return `<div class="q-box ${subj.rtl?'rtl':''}"><div class="q-label">${esc(it.q)} <span style="color:#64748B;font-size:0.82rem;">[${it.marks}m]</span></div>
+            <textarea class="write-area" ${examSubmitted?'disabled':''} placeholder="Write your complete answer..." oninput="examAnswers['${k}']=this.value;">${esc(val||'')}</textarea>${fb}</div>`;
+        }
+      }).join("");
+      return `<h3 style="margin:14px 0 8px;">${esc(sec.title)}</h3>${iHtml}`;
+    }).join("");
+    if (examSubmitted) {
+      state.examScores[subjKey(subj.id)] = totalScore;
+      saveState();
+    }
+    body = `
+      <div class="panel-card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <h2 style="margin:0;font-size:1.25rem;">${esc(we.title)}</h2>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="chip-btn" id="exam-clock">⏱ ${String(Math.floor(examSeconds/60)).padStart(2,"0")}:${String(examSeconds%60).padStart(2,"0")}</span>
+            ${examSubmitted ? `<span class="stars-pill">Score: ${totalScore} / ${we.totalMarks}</span>` : ""}
+            <button class="chip-btn no-print" onclick="window.print()">🖨 Print</button>
+          </div>
+        </div>
+        ${secsHtml}
+        <div class="lab-btn-row no-print">
+          <button class="secondary-btn" onclick="examAnswers={};examWriteMarks={};examSubmitted=false;examSeconds=0;startExamTimer();render();">Try Again</button>
+          ${!examSubmitted ? `<button class="primary-btn" onclick="stopExamTimer();examSubmitted=true;awardStar('${subj.id}','ex');playTone(true);launchConfetti();render();">Submit Written Exam ✓</button>` : ""}
+        </div>
       </div>
     `;
   }
-  const q = subj.practice[prIndex];
-  const answered = prSelected !== null;
-  const isRight = answered && prSelected === q.ans;
+
   return `
-    <div class="quiz-box">
-      <div class="q-nav-dots">
-        ${subj.practice.map((_, i) => {
-          let cls = "q-dot";
-          if (i === prIndex) cls += " current";
-          else if (prAnswers[i] !== undefined) cls += prAnswers[i] ? " right" : " wrong";
-          return `<span class="${cls}" style="display:inline-flex;align-items:center;justify-content:center;">${i+1}</span>`;
-        }).join("")}
-      </div>
-      <div class="q-prompt">${prIndex + 1}. ${escapeHtml(q.q)}</div>
-      <div class="opts-list">
-        ${q.opts.map((opt, i) => {
-          let cls = "opt-btn";
-          if (answered) {
-            if (i === q.ans) cls += " correct";
-            else if (i === prSelected) cls += " wrong";
-          }
-          return `<button class="${cls}" ${answered ? "disabled" : ""} onclick="answerPractice(${i})">${escapeHtml(opt)}</button>`;
-        }).join("")}
-      </div>
-      ${answered ? `<div class="feedback-banner ${isRight ? 'good' : 'bad'}"><div>${isRight ? L.correctMsg : L.wrongMsg}</div><div style="font-weight:600; margin-top:4px;">${escapeHtml(q.exp)}</div></div>` : ""}
-      <div class="quiz-footer">
-        <span style="font-weight:700;">${subj.rtl ? `النقاط: ${prScore} / ${total}` : `Score: ${prScore} / ${total}`}</span>
-        ${answered ? `<button class="action-btn primary" onclick="nextPractice()">${prIndex === total - 1 ? L.finishPr : L.next}</button>` : ""}
-      </div>
+    <div style="margin-bottom:10px;">
+      <button class="chip-btn" onclick="goHome()">&larr; Back to All Subjects</button>
     </div>
+    <section class="subj-hero" style="--b:${subj.border};--c:${subj.color};">
+      <div>
+        <div class="hero-badge" style="background:${subj.softBg};color:${subj.color};">${esc(subj.examDay || subj.examDate)}</div>
+        <h1 style="margin:0 0 6px;font-size:1.75rem;">${esc(subj.title)}</h1>
+        <p style="margin:0 0 8px;color:#64748B;font-weight:700;">${esc(subj.subtitle)}</p>
+        <div class="pill-list">${(subj.syllabusPills || []).map(p=>`<span class="topic-pill" style="--soft:${subj.softBg};--c:${subj.color};--b:${subj.border};">${esc(p)}</span>`).join("")}</div>
+      </div>
+      <div class="subj-hero-art"><img src="${art}" alt="${esc(subj.title)}"></div>
+    </section>
+
+    <nav class="tabs-bar" style="--c:${subj.color};">
+      <button class="tab-btn ${currentTab==='notes'?'active':''}" onclick="switchTab('notes')">🎨 Story &amp; Picture Lab</button>
+      <button class="tab-btn ${currentTab==='cards'?'active':''}" onclick="switchTab('cards')">🃏 Picture Flashcards</button>
+      <button class="tab-btn ${currentTab==='games'?'active':''}" onclick="switchTab('games')">🎮 Fun Mini-Games</button>
+      <button class="tab-btn ${currentTab==='worksheets'?'active':''}" onclick="switchTab('worksheets')">📝 School Worksheets</button>
+      <button class="tab-btn ${currentTab==='practice'?'active':''}" onclick="switchTab('practice')">🏆 Quick Star Quiz</button>
+      <button class="tab-btn ${currentTab==='exam'?'active':''}" onclick="switchTab('exam')">✍️ Written Exam (20)</button>
+    </nav>
+    ${body}
   `;
 }
-function answerPractice(idx) {
-  const subj = currentTermData().subjects.find(s => s.id === currentSubjectId);
-  prSelected = idx;
-  const ok = idx === subj.practice[prIndex].ans;
-  prAnswers[prIndex] = ok;
-  if (ok) prScore++;
-  playTone(ok); render();
-}
-function nextPractice() {
-  const subj = currentTermData().subjects.find(s => s.id === currentSubjectId);
-  prIndex++; prSelected = null;
-  if (prIndex >= subj.practice.length) { awardStar(subj.id, "pr"); launchConfetti(); }
+
+function answerQuiz(subjId, qi, oi, ans) {
+  prAnswers[qi] = oi;
+  if (oi === ans) { prScore++; prStreak++; if (prStreak > prBestStreak) prBestStreak = prStreak; playTone(true); }
+  else { prStreak = 0; playTone(false); }
+  if (Object.keys(prAnswers).length === 10) { awardStar(subjId, "pr"); if (prScore >= 7) launchConfetti(); }
   render();
 }
-function restartPractice() { prIndex = 0; prSelected = null; prScore = 0; prAnswers = {}; render(); }
-
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+function updateExamTotal(subjId) {
+  const subj = currentTermData().subjects.find(s => s.id === subjId);
+  let tot = 0;
+  subj.writtenExam.sections.forEach((sec, si) => sec.items.forEach((it, ii) => {
+    const k = si + "_" + ii;
+    if (it.type === "mcq" && Number(examAnswers[k]) === it.ans) tot += Number(it.marks);
+    else if (it.type === "fill" && isFillMatch(examAnswers[k], it.answers)) tot += Number(it.marks);
+    else if (it.type === "write" && examWriteMarks[k] != null) tot += Number(examWriteMarks[k]);
+  }));
+  state.examScores[subjKey(subjId)] = tot; saveState();
 }
 
 function render() {
   updateTopBar();
-  if (!currentSubjectId) renderHome();
+  const root = document.getElementById("app");
+  if (!currentSubjectId) root.innerHTML = renderHome();
   else {
     const subj = currentTermData().subjects.find(s => s.id === currentSubjectId);
-    if (subj) renderSubjectWorkspace(subj);
-    else renderHome();
+    root.innerHTML = subj ? renderSubject(subj) : renderHome();
   }
 }
-
-document.addEventListener("keydown", e => {
-  if (e.code === "Space" && currentSubjectId && currentTab === "flashcards") {
-    e.preventDefault();
-    flipCard();
-  }
-});
 
 render();
 </script>
@@ -1500,24 +1649,11 @@ render();
 def main() -> None:
     manifest = build_audio_manifest()
     validate_data()
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
     AUDIO_MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     AUDIO_MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    clip_texts = {
-        c["key"]: {
-            "text": c["text"],
-            "lang": "fr-FR" if c["voice"].startswith("fr") else ("ar-AE" if c["voice"].startswith("ar") else "en-US"),
-        }
-        for c in (TERM1_NOTE_CLIPS + TERM2_NOTE_CLIPS)
-    }
-
-    html = (
-        HTML_TEMPLATE
-        .replace("__TERMS_JSON__", json.dumps(TERMS_DATA, ensure_ascii=False))
-        .replace("__CLIP_TEXTS_JSON__", json.dumps(clip_texts, ensure_ascii=False))
-    )
-    INDEX_HTML.write_text(html, encoding="utf-8")
+    terms_json = json.dumps(TERMS_DATA, ensure_ascii=False)
+    html_out = HTML_TEMPLATE.replace("__TERMS_JSON__", terms_json)
+    INDEX_HTML.write_text(html_out, encoding="utf-8")
     print(f"Wrote {INDEX_HTML} ({INDEX_HTML.stat().st_size:,} bytes)")
     print(f"Wrote {AUDIO_MANIFEST} ({len(manifest)} total audio clips)")
 

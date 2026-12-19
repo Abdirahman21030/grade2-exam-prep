@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="uaesky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="65%" stop-color="#BAE6FD"/>
+      <stop offset="100%" stop-color="#FEF3C7"/>
+    </linearGradient>
+    <linearGradient id="sand1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="sand2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCD34D"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="dallah" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="50%" stop-color="#EAB308"/>
+      <stop offset="100%" stop-color="#A16207"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#uaesky)"/>
+  <!-- Warm sun -->
+  <circle cx="520" cy="88" r="48" fill="#FEF08A"/>
+  <!-- Soft skyline silhouette -->
+  <g fill="#60A5FA" opacity="0.45">
+    <rect x="420" y="185" width="32" height="90" rx="2"/>
+    <rect x="462" y="150" width="28" height="125" rx="2"/>
+    <polygon points="502,275 516,78 530,275"/>
+    <rect x="542" y="175" width="36" height="100" rx="2"/>
+    <rect x="588" y="200" width="30" height="75" rx="2"/>
+  </g>
+  <!-- Desert dunes -->
+  <path d="M0,255 Q170,195 360,250 T640,235 L640,400 L0,400 Z" fill="url(#sand1)"/>
+  <path d="M0,295 Q220,245 450,295 T640,280 L640,400 L0,400 Z" fill="url(#sand2)"/>
+  <!-- Waving UAE Flag -->
+  <g transform="translate(110,85)">
+    <rect x="0" y="0" width="8" height="225" rx="3" fill="#475569"/>
+    <circle cx="4" cy="0" r="8" fill="#FACC15"/>
+    <g transform="translate(8,10)">
+      <path d="M0,0 Q55,-12 115,0 T190,0 L190,34 Q135,44 75,34 T0,34 Z" fill="#16A34A"/>
+      <path d="M0,34 Q55,22 115,34 T190,34 L190,68 Q135,78 75,68 T0,68 Z" fill="#FFFFFF"/>
+      <path d="M0,68 Q55,56 115,68 T190,68 L190,102 Q135,112 75,102 T0,102 Z" fill="#0F172A"/>
+      <rect x="0" y="0" width="46" height="102" fill="#DC2626"/>
+    </g>
+  </g>
+  <!-- Date Palm Tree -->
+  <g transform="translate(55,310)">
+    <path d="M0,0 Q15,-70 8,-140" stroke="#92400E" stroke-width="18" stroke-linecap="round" fill="none"/>
+    <g fill="#15803D">
+      <path d="M8,-140 Q-45,-175 -70,-125 Q-25,-140 8,-132 Z"/>
+      <path d="M8,-140 Q-15,-200 28,-182 Q15,-150 8,-132 Z"/>
+      <path d="M8,-140 Q68,-178 90,-120 Q45,-142 8,-132 Z"/>
+      <path d="M8,-140 Q-55,-125 -42,-88 Q-12,-120 8,-132 Z"/>
+    </g>
+    <circle cx="-4" cy="-120" r="6" fill="#B45309"/><circle cx="14" cy="-118" r="6" fill="#B45309"/>
+  </g>
+  <!-- Hospitality tray with Golden Dallah, Finjan & Dates -->
+  <g transform="translate(365,285)">
+    <!-- Brass tray -->
+    <ellipse cx="45" cy="58" rx="145" ry="28" fill="#D97706" stroke="#78350F" stroke-width="4"/>
+    <ellipse cx="45" cy="52" rx="135" ry="22" fill="#FDE047" opacity="0.55"/>
+    <!-- Dallah -->
+    <g transform="translate(-5,-92)">
+      <ellipse cx="0" cy="112" rx="34" ry="24" fill="url(#dallah)" stroke="#92400E" stroke-width="3"/>
+      <path d="M-24,95 Q0,45 24,95 Z" fill="url(#dallah)" stroke="#92400E" stroke-width="3"/>
+      <path d="M-16,58 L16,58 L10,32 L-10,32 Z" fill="url(#dallah)" stroke="#92400E" stroke-width="3"/>
+      <path d="M0,32 L0,8" stroke="#92400E" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="0" cy="6" r="5" fill="#FEF08A" stroke="#92400E" stroke-width="2"/>
+      <!-- Curved spout -->
+      <path d="M22,95 Q68,78 62,38 Q48,55 24,80 Z" fill="url(#dallah)" stroke="#92400E" stroke-width="2.5"/>
+      <!-- Handle -->
+      <path d="M-22,90 C-68,85 -62,135 -18,125" fill="none" stroke="#B45309" stroke-width="9" stroke-linecap="round"/>
+    </g>
+    <!-- Small Arabic coffee cup (finjan) -->
+    <g transform="translate(88,20)">
+      <path d="M0,0 L30,0 L24,28 L6,28 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+      <rect x="3" y="8" width="24" height="5" fill="#DC2626"/>
+    </g>
+    <!-- Bowl of golden dates -->
+    <g transform="translate(-86,18)">
+      <ellipse cx="0" cy="24" rx="30" ry="12" fill="#92400E"/>
+      <ellipse cx="-10" cy="14" rx="9" ry="6" fill="#78350F"/><ellipse cx="6" cy="12" rx="9" ry="6" fill="#451A03"/>
+      <ellipse cx="16" cy="16" rx="8" ry="5" fill="#78350F"/><ellipse cx="-2" cy="8" rx="8" ry="5" fill="#92400E"/>
+    </g>
+  </g>
+</svg>
