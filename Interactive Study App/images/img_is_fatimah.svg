@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260">
+  <defs>
+    <linearGradient id="bgIF" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/><stop offset="65%" stop-color="#1E3A5F"/><stop offset="100%" stop-color="#065F46"/>
+    </linearGradient>
+    <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="260" fill="url(#bgIF)"/>
+  <!-- Crescent moon -->
+  <circle cx="525" cy="70" r="36" fill="#FDE047"/>
+  <circle cx="540" cy="60" r="31" fill="#132645"/>
+  <!-- Stars -->
+  <g fill="#FEF08A">
+    <circle cx="80" cy="48" r="3"/><circle cx="240" cy="36" r="3.5"/><circle cx="400" cy="52" r="3"/>
+    <circle cx="595" cy="120" r="3"/><circle cx="45" cy="124" r="3"/>
+  </g>
+  <!-- Glowing lanterns -->
+  <circle cx="170" cy="108" r="68" fill="url(#lanternGlow)"/>
+  <circle cx="470" cy="118" r="56" fill="url(#lanternGlow)"/>
+  <g transform="translate(170,108)">
+    <line x1="0" y1="-108" x2="0" y2="-40" stroke="#FACC15" stroke-width="4"/>
+    <path d="M-24,-22 Q0,-50 24,-22 L20,30 Q0,44 -20,30 Z" fill="#FDE047" stroke="#B45309" stroke-width="4"/>
+    <rect x="-12" y="-12" width="24" height="32" rx="6" fill="#FFFBEB"/>
+  </g>
+  <g transform="translate(470,118)">
+    <line x1="0" y1="-118" x2="0" y2="-34" stroke="#FACC15" stroke-width="4"/>
+    <path d="M-20,-18 Q0,-42 20,-18 L16,24 Q0,36 -16,24 Z" fill="#FDE047" stroke="#B45309" stroke-width="4"/>
+    <rect x="-10" y="-10" width="20" height="26" rx="5" fill="#FFFBEB"/>
+  </g>
+  <!-- Giving heart & basket of dates in center -->
+  <path d="M268,188 L372,188 L356,232 L284,232 Z" fill="#D97706" stroke="#78350F" stroke-width="4"/>
+  <ellipse cx="304" cy="184" rx="16" ry="11" fill="#78350F"/>
+  <ellipse cx="336" cy="184" rx="16" ry="11" fill="#92400E"/>
+  <ellipse cx="320" cy="172" rx="16" ry="11" fill="#78350F"/>
+  <!-- Golden kindness heart above basket -->
+  <path d="M320,148 C292,126 276,102 296,84 C308,74 320,86 320,86 C320,86 332,74 344,84 C364,102 348,126 320,148 Z" fill="#34D399" stroke="#FFFFFF" stroke-width="4"/>
+</svg>

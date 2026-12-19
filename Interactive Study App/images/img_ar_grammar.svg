@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260">
+  <defs>
+    <linearGradient id="bgAG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5F3FF"/><stop offset="100%" stop-color="#DDD6FE"/>
+    </linearGradient>
+    <linearGradient id="goldAG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDE047"/><stop offset="100%" stop-color="#CA8A04"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="260" fill="url(#bgAG)"/>
+  <circle cx="95" cy="60" r="36" fill="#C4B5FD" opacity="0.45"/>
+  <circle cx="555" cy="200" r="52" fill="#A78BFA" opacity="0.3"/>
+  <!-- Golden balance stand -->
+  <rect x="245" y="214" width="150" height="22" rx="10" fill="#92400E"/>
+  <rect x="309" y="64" width="22" height="154" rx="8" fill="url(#goldAG)" stroke="#92400E" stroke-width="3"/>
+  <rect x="135" y="68" width="370" height="18" rx="9" fill="url(#goldAG)" stroke="#92400E" stroke-width="3"/>
+  <circle cx="320" cy="64" r="18" fill="#7C3AED" stroke="#FFFFFF" stroke-width="4"/>
+  <!-- Chains -->
+  <line x1="175" y1="86" x2="130" y2="162" stroke="#92400E" stroke-width="4"/>
+  <line x1="175" y1="86" x2="220" y2="162" stroke="#92400E" stroke-width="4"/>
+  <line x1="465" y1="86" x2="420" y2="162" stroke="#92400E" stroke-width="4"/>
+  <line x1="465" y1="86" x2="510" y2="162" stroke="#92400E" stroke-width="4"/>
+  <!-- Pans -->
+  <path d="M105,162 Q175,204 245,162 Z" fill="#FACC15" stroke="#92400E" stroke-width="4"/>
+  <path d="M395,162 Q465,204 535,162 Z" fill="#FACC15" stroke="#92400E" stroke-width="4"/>
+  <!-- Left pan: happy matching boy icon -->
+  <circle cx="175" cy="134" r="24" fill="#A1623F" stroke="#5C311A" stroke-width="3"/>
+  <path d="M151,126 Q175,102 199,126 Z" fill="#2563EB"/>
+  <circle cx="167" cy="134" r="3" fill="#1E293B"/><circle cx="183" cy="134" r="3" fill="#1E293B"/>
+  <path d="M167,144 Q175,152 183,144" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- Right pan: matching glowing star + green checkmark cube -->
+  <rect x="438" y="106" width="54" height="54" rx="14" fill="#16A34A" stroke="#14532D" stroke-width="3"/>
+  <path d="M450,134 L461,146 L481,122" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Floating twin hearts/stars indicating agreement -->
+  <polygon points="320,120 326,136 343,137 330,147 334,163 320,154 306,163 310,147 297,137 314,136" fill="#F59E0B" stroke="#FFFFFF" stroke-width="3"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260">
+  <defs>
+    <linearGradient id="bgEP" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ECFDF5"/><stop offset="100%" stop-color="#D1FAE5"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="260" fill="url(#bgEP)"/>
+  <!-- Glowing big open storybook -->
+  <g transform="translate(115,62)">
+    <path d="M0,140 Q102,110 205,144 Q308,110 410,140 L410,20 Q308,-10 205,24 Q102,-10 0,20 Z" fill="#FFFFFF" stroke="#059669" stroke-width="6"/>
+    <line x1="205" y1="24" x2="205" y2="144" stroke="#6EE7B7" stroke-width="5"/>
+    <!-- Left page lines -->
+    <path d="M34,46 L168,46 M34,68 L174,68 M34,90 L152,90 M34,112 L166,112" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+    <!-- Right page palm + banana icon -->
+    <circle cx="310" cy="64" r="24" fill="#FDE047"/>
+    <rect x="302" y="88" width="16" height="36" rx="4" fill="#92400E"/>
+    <path d="M310,90 Q276,68 264,90 M310,90 Q346,68 358,90" stroke="#16A34A" stroke-width="8" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- Big golden magnifying glass checking clues -->
+  <g transform="translate(300,126)">
+    <circle cx="0" cy="0" r="46" fill="#BAE6FD" fill-opacity="0.48" stroke="#F59E0B" stroke-width="10"/>
+    <line x1="34" y1="34" x2="86" y2="86" stroke="#92400E" stroke-width="16" stroke-linecap="round"/>
+    <path d="M-22,-18 Q-8,-28 8,-22" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

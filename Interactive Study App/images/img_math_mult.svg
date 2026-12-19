@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260">
+  <defs>
+    <linearGradient id="bgMM" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E3A8A"/><stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="260" fill="url(#bgMM)"/>
+  <!-- Tiny stars -->
+  <g fill="#FEF08A" opacity="0.8">
+    <circle cx="48" cy="40" r="3"/><circle cx="210" cy="28" r="4"/><circle cx="430" cy="36" r="3"/>
+    <circle cx="590" cy="54" r="4"/><circle cx="140" cy="230" r="3"/><circle cx="520" cy="228" r="3"/>
+  </g>
+  <!-- 3 rocket pods each carrying 4 glowing golden stars -->
+  <g transform="translate(115,130)">
+    <rect x="-78" y="-78" width="156" height="156" rx="28" fill="#FFFFFF" fill-opacity="0.14" stroke="#93C5FD" stroke-width="4" stroke-dasharray="10 6"/>
+    <polygon points="-32,-38 -25,-21 -7,-20 -21,-9 -16,9 -32,-1 -48,9 -43,-9 -57,-20 -39,-21" fill="#FDE047"/>
+    <polygon points="32,-38 39,-21 57,-20 43,-9 48,9 32,-1 16,9 21,-9 7,-20 25,-21" fill="#FDE047"/>
+    <polygon points="-32,16 -25,33 -7,34 -21,45 -16,63 -32,53 -48,63 -43,45 -57,34 -39,33" fill="#34D399"/>
+    <polygon points="32,16 39,33 57,34 43,45 48,63 32,53 16,63 21,45 7,34 25,33" fill="#34D399"/>
+  </g>
+  <g transform="translate(320,130)">
+    <rect x="-78" y="-78" width="156" height="156" rx="28" fill="#FFFFFF" fill-opacity="0.14" stroke="#FDE047" stroke-width="4" stroke-dasharray="10 6"/>
+    <polygon points="-32,-38 -25,-21 -7,-20 -21,-9 -16,9 -32,-1 -48,9 -43,-9 -57,-20 -39,-21" fill="#FB923C"/>
+    <polygon points="32,-38 39,-21 57,-20 43,-9 48,9 32,-1 16,9 21,-9 7,-20 25,-21" fill="#FB923C"/>
+    <polygon points="-32,16 -25,33 -7,34 -21,45 -16,63 -32,53 -48,63 -43,45 -57,34 -39,33" fill="#FDE047"/>
+    <polygon points="32,16 39,33 57,34 43,45 48,63 32,53 16,63 21,45 7,34 25,33" fill="#FDE047"/>
+  </g>
+  <g transform="translate(525,130)">
+    <rect x="-78" y="-78" width="156" height="156" rx="28" fill="#FFFFFF" fill-opacity="0.14" stroke="#6EE7B7" stroke-width="4" stroke-dasharray="10 6"/>
+    <polygon points="-32,-38 -25,-21 -7,-20 -21,-9 -16,9 -32,-1 -48,9 -43,-9 -57,-20 -39,-21" fill="#F472B6"/>
+    <polygon points="32,-38 39,-21 57,-20 43,-9 48,9 32,-1 16,9 21,-9 7,-20 25,-21" fill="#F472B6"/>
+    <polygon points="-32,16 -25,33 -7,34 -21,45 -16,63 -32,53 -48,63 -43,45 -57,34 -39,33" fill="#38BDF8"/>
+    <polygon points="32,16 39,33 57,34 43,45 48,63 32,53 16,63 21,45 7,34 25,33" fill="#38BDF8"/>
+  </g>
+  <!-- Cute multiplication cross badges between pods -->
+  <circle cx="217" cy="130" r="18" fill="#FACC15"/><path d="M209,122 L225,138 M225,122 L209,138" stroke="#1E3A8A" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="422" cy="130" r="18" fill="#FACC15"/><path d="M414,122 L430,138 M430,122 L414,138" stroke="#1E3A8A" stroke-width="5" stroke-linecap="round"/>
+</svg>

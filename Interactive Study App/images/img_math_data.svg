@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260">
+  <defs>
+    <linearGradient id="bgMD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFF6FF"/><stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="260" fill="url(#bgMD)"/>
+  <!-- Bar chart in background -->
+  <rect x="64" y="130" width="44" height="90" rx="8" fill="#93C5FD" opacity="0.6"/>
+  <rect x="122" y="88" width="44" height="132" rx="8" fill="#60A5FA" opacity="0.6"/>
+  <rect x="180" y="52" width="44" height="168" rx="8" fill="#3B82F6" opacity="0.6"/>
+  <!-- Left sorting box (Red circles) -->
+  <rect x="260" y="128" width="160" height="98" rx="18" fill="#FEE2E2" stroke="#EF4444" stroke-width="5"/>
+  <circle cx="306" cy="96" r="24" fill="#EF4444" stroke="#FFFFFF" stroke-width="4"/>
+  <circle cx="372" cy="106" r="17" fill="#EF4444" stroke="#FFFFFF" stroke-width="4"/>
+  <circle cx="340" cy="176" r="22" fill="#EF4444" stroke="#FFFFFF" stroke-width="4"/>
+  <!-- Right sorting box (Blue stars) -->
+  <rect x="448" y="128" width="160" height="98" rx="18" fill="#DBEAFE" stroke="#2563EB" stroke-width="5"/>
+  <polygon points="496,56 504,76 525,77 509,90 514,111 496,99 478,111 483,90 467,77 488,76" fill="#2563EB" stroke="#FFFFFF" stroke-width="3"/>
+  <polygon points="562,68 568,84 585,85 572,96 576,112 562,102 548,112 552,96 539,85 556,84" fill="#3B82F6" stroke="#FFFFFF" stroke-width="3"/>
+  <polygon points="528,148 536,168 557,169 541,182 546,202 528,191 510,202 515,182 499,169 520,168" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="3"/>
+  <!-- Magnifying glass icon -->
+  <circle cx="110" cy="86" r="28" fill="#FFFFFF" fill-opacity="0.7" stroke="#1E3A8A" stroke-width="6"/>
+  <line x1="130" y1="106" x2="154" y2="132" stroke="#1E3A8A" stroke-width="8" stroke-linecap="round"/>
+</svg>
